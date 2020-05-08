@@ -25,7 +25,7 @@ ___
 ~~cancel line~~
 <u>line</u>
 
-## 3 spaces   line break! ##
+3 spaces   line break!
 
 [link keyword][id]
 [id]: URL "Optional Title here"
