@@ -124,7 +124,7 @@ __5. Tail node__
 ```
 - Drawback
     1) display function 혹은 loop 에서 temp로 인해 NULL을 역참조하게 될 경우 
-       temp->data = // ((*temp).data) 와 동일
+       temp->data // ((*temp).data) 와 동일
        process가 바로 죽게 된다. (매우 위험한 code!) 
 
 - Solution
@@ -224,6 +224,8 @@ __7. reserve function__
 ```
 
 ```c
+
+##### 다시 해보기 !! 
  26 void reverse(NODE *head)
  27 {
  28     NODE *prev = head;
