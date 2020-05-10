@@ -24,8 +24,10 @@ ___
 **double asterisks or underscores**
 ~~cancel line~~
 <u>line</u>
+`not` 
 
-3 spaces   line break!
+3 spaces   line break! or <br/>
+&nbsp; space !!! 
 
 [link keyword][id]
 [id]: URL "Optional Title here"
