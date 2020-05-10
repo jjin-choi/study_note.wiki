@@ -2,20 +2,20 @@
 =============
 
 __1. Intro__  
-```python
-# Linked List node
+```c
+// Linked List node
 typedef struct _node
 {
     int data;
     struct _node *next;
 } NODE;
 
-# global variable. 전체 Linked List의 head 
-NODE *head; # node pointer
+// global variable. 전체 Linked List의 head 
+NODE *head; // node pointer
 ```
 
-```python
-# insert front function
+```c
+// insert front function
 void insert_data(int data)
 {
     NODE *temp;
@@ -27,13 +27,13 @@ void insert_data(int data)
 ```
 
 __2. Display function__
-```python
+```c
 void display(void)
 {
     NODE *temp;
     system("clear");
     printf("head");
-    # until temp is NULL
+    // until temp is NULL
     for (temp=head;temp;temp=temp->next)
         printf("->[%d]", temp->data);
     printf("\n");
@@ -41,35 +41,211 @@ void display(void)
 }
 ```
 
-__3. Generalized insert function__<br/>
-    - Drawback<br/>
-        1) front insert 만 가능 혹은 맨 앞 삽입과 그렇지 않을 때 코드가 달라짐 <br/>
-        2) process 에 1개만 존재할 수 있음<br/>
-           insert function 에서 head가 hard coding 되어있음. <br/>
+__3. Generalized insert function__
+```
+- Drawback
+    1) front insert 만 가능 혹은 맨 앞 삽입과 그렇지 않을 때 코드가 달라짐 
+    2) process 에 1개만 존재할 수 있음
+       insert function 에서 head가 hard coding 되어있음. 
 
-    - Solution<br/>
-        1) NODE *head 를 NODE head 로 변경하기<br/>
-           NODE pointer 에서 NODE 로 변경하여 중간에 node를 삽입할 경우를 대비하여 code 일반화<br/><br/>
-        2) insert function 인자에 NODE pointer 추가 <br/>
-           여러 head가 존재할 수 있도록 지역 변수로 설정할 때에는 반드시 **`초기화`** 해주어야 함<br/>
-           ex) NODE head = {0, };<br/>
+- Solution
+    1) NODE *head 를 NODE head 로 변경하기
+       NODE pointer 에서 NODE 로 변경하여 중간에 node를 삽입할 경우를 대비하여 code 일반화
+    2) insert function 인자에 NODE pointer 추가
+       여러 head가 존재할 수 있도록 지역 변수로 설정할 때에는 반드시 `초기화` 해주어야 함
+       ex) NODE head = {0, };
+```
 
-__4. Memory dependency__<br/>
-    - Drawback<br/>
-        1) insert_data 에서 malloc을 사용하면 heap 에 잡으라고 강요하는 code<br/>
-    - Solution<br/>
-        1) memory 할당/해지를 user에게 위임. 
-           미리 NODE 로 배열선언하여 stack에 할당해둔다. 
+__4. Memory dependency__
+```
+- Drawback
+    1) insert_data 에서 malloc을 사용하면 heap 에 잡으라고 강요하는 code
 
->※ Stack vs. Heap
-Memory 영역 (code/data/stack/heap)
- - code: code, function, control statement
- - data: global variable, static
- - heap: dynamic
- - stack: local variable, parameter (매개변수)
+- Solution
+    1) memory 할당/해지를 user에게 위임. NODE로 배열 선언하여 stack에 할당해둔다.
+       (`memory pooling`: 미리 memory를 잡아둠으로써 속도 개선, 단 memory size가 정해짐.
+        하지만 현실 세계에서는 메모리 limit이 존재하기 때문에 그에 맞게 memory를 pooling 해두면 됨.)  
+```
 
-<img width="400" src="https://t1.daumcdn.net/cfile/tistory/2542C23C57166B3135" alt="memory" title="Memory domain">
+>※ Stack vs. Heap 
+> Memory 영역 (code/data/stack/heap)
+> - code: code, function, control statement
+> - data: global variable, static
+> - heap: dynamic (malloc, new) 속도가 매우 느림!
+> - stack: (temp) local variable, parameter (매개변수), return 
+>
+> <img width="400" src="https://t1.daumcdn.net/cfile/tistory/2542C23C57166B3135" alt="memory" title="Memory segment"><br/>
+> Link: [Memory_Segment](https://heurinbada.tistory.com/27, "memory segment") 
 
+```c
+  1 #include <stdio.h> 
+  2 #include <stdlib.h>
+  3  
+  4 typedef struct _node
+  5 {
+  6     int data;
+  7     struct _node *next;
+  8 } NODE;
+  9  
+ 10 void insert_data(NODE *temp, NODE *head)
+ 11 {
+ 12     temp->next = head->next;
+ 13     head->next = temp;
+ 14 }
+ 15  
+ 16 void display(NODE *head)
+ 17 {
+ 18     NODE *temp;
+ 19     printf("[HEAD]");
+ 20     for(temp=head->next;temp;temp=temp->next)
+ 21         printf("->[%d]", temp->data);
+ 22     printf("\n");
+ 23 }
+ 24  
+ 25 int main()
+ 26 {
+ 27     int i;
+ 28     NODE head = {0, };
+ 29     NODE temps[7];
+ 30  
+ 31     for(i=0;i<7;i++)
+ 32     {
+ 33         temps[i].data = i+1;
+ 34         display(&head);
+ 35         insert_data(temps+i, &head);
+ 36         getchar();
+ 37     }
+ 38     return 0;
+ 39 }
 
+```
 
+__5. Tail node__
+```
+- Drawback
+    1) display function 혹은 loop 에서 temp로 인해 NULL을 역참조하게 될 경우 
+       temp->data = // ((*temp).data) 와 동일
+       process가 바로 죽게 된다. (매우 위험한 code!) 
+
+- Solution
+    1) NULL 참조의 위험성을 배제하기 위해 dummy tail node를 도입하자 ! 
+       맨 처음에 head와 tail을 만들고, tail 자체가 자기 자신을 가리키도록 초기화 한다. 
+```
+
+```c
+  1 #include <stdio.h> 
+  2 #include <stdlib.h>
+  3  
+  4 typedef struct _node
+  5 {
+  6     int data;
+  7     struct _node *next;
+  8 } NODE;
+  9  
+ 10 void insert_data(NODE *temp, NODE *head)
+ 11 {
+ 12     temp->next = head->next;
+ 13     head->next = temp;
+ 14 }
+ 15  
+ 16 void display(NODE *head, NODE *tail)
+ 17 {
+ 18     NODE *temp;
+ 19     printf("[HEAD]");
+ 20     for(temp=head->next;temp!=tail;temp=temp->next) // check temp NODE 
+ 21         printf("->[%d]", temp->data);
+ 22     printf("->[TAIL]\n");
+ 23     getchar();
+ 24 }
+ 25  
+ 26 int main()
+ 27 {
+ 28     int i;
+ 29     NODE tail = {0, &tail};  // tail NODE 
+ 30     NODE head = {0, &tail};  
+ 31     NODE temps[7];
+ 32  
+ 33     for(i=0;i<7;i++)
+ 34     {
+ 35         temps[i].data = i+1;
+ 36         display(&head, &tail);
+ 37         insert_data(temps+i, &head);
+ 38     }
+ 39     return 0;
+ 40 }
+```
+
+__6. Circular Linked List__
+```
+- Drawback
+    1) 과연 tail이 필요한가? NODE의 크기가 커지면 tail 때문에 memory 낭비 발생하게 된다. 
+       tail이 없어도 tail과 동일한 역할을 하도록 head에게 tail 역할 부여 (tail을 없애기 위해 circular 도입) 
+
+- Solution
+    1) 맨 처음에 head을 만들고, head 자체가 자기 자신을 가리키도록 초기화 한다. 
+```
+
+```c
+ 16 void display(NODE *head)
+ 17 {
+ 18     NODE *temp;
+ 19     printf("[HEAD]");
+ 20     for(temp=head->next;temp!=head;temp=temp->next)
+ 21         printf("->[%d]", temp->data);
+ 22     printf("->[HEAD]\n");
+ 23     getchar();
+ 24 }
+ 25  
+
+ 26 int main()
+ 27 {
+ 28     int i;
+ 29     NODE head = {0, &head};
+ 30     NODE temps[7];
+ 31  
+ 32     for(i=0;i<7;i++)
+ 33     {
+ 34         temps[i].data = i+1;
+ 35         display(&head);
+ 36         insert_data(temps+i, &head);
+ 37     }
+ 38     return 0;
+ 39 }
+
+```
+
+__7. reserve function__
+```
+- Drawback
+    1) singular linked list 의 한계점 (reverse 방향)   
+
+- Solution
+    1) linked list를 reverse 하는 function 을 만들자 !  
+```
+
+```c
+ 26 void reverse(NODE *head)
+ 27 {
+ 28     NODE *prev = head;
+ 29     NODE *curr = prev->next;
+ 30     NODE *next;
+ 31    
+ 32     while(curr != head)
+ 33     {
+ 34         next = curr->next;
+ 35         curr->next = prev;
+ 36  
+ 37         prev = curr;
+ 38         curr = next;
+ 39     }
+ 40     curr->next = prev;
+ 41 }
+```
+
+__8. Double Linked List__
+```
+```
+
+__9. insert function for Double Linked List__
+```
 ```
