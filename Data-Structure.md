@@ -246,16 +246,6 @@ __7. reserve function__
 
 __8. Double Linked List__
 ```c
-// double Linked List 
-typedef struct _node 
-{
-    int data;
-    struct _node *next;
-    struct _node *prev;
-} NODE
-```
-
-```c
   1 #include <stdio.h>                                                                                                                                                                                            
   2  
   3 typedef struct _node
@@ -285,3 +275,5 @@ typedef struct _node
  27     __insert_data(head->prev, temp, head);
  28 }
 ```
+
+__9.AB__
