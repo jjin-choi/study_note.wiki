@@ -245,9 +245,43 @@ __7. reserve function__
 ```
 
 __8. Double Linked List__
-```
+```c
+// double Linked List 
+typedef struct _node 
+{
+    int data;
+    struct _node *next;
+    struct _node *prev;
+} NODE
 ```
 
-__9. insert function for Double Linked List__
-```
+```c
+  1 #include <stdio.h>                                                                                                                                                                                            
+  2  
+  3 typedef struct _node
+  4 {
+  5     int data;
+  6     struct _node *prev;
+  7     struct _node *next;
+  8 } NODE;
+  9  
+ 10 NODE node;
+ 11  
+ 12 void __insert_data(NODE *prev, NODE *temp, NODE *next)
+ 13 {
+ 14     temp->next = next;
+ 15     next->prev = temp;
+ 16     temp->prev = prev;
+ 17     prev->next = temp;
+ 18 }
+ 19  
+ 20 void insert_front(NODE *temp, NODE *head)
+ 21 {
+ 22     __insert_data(head, temp, head->next);
+ 23 }
+ 24  
+ 25 void insert_back(NODE *temp, NODE *head)
+ 26 {
+ 27     __insert_data(head->prev, temp, head);
+ 28 }
 ```
