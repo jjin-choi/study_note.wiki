@@ -276,4 +276,113 @@ __8. Double Linked List__
  28 }
 ```
 
-__9.AB__
+__9. Type dependency (void pointer)__
+```c
+typedef struct _node
+{
+    void *data;      // loose coupling
+    struct _node *prev;
+    struct _node *next;
+} NODE;
+
+NODE node;
+
+typedef struct 
+{
+    char name[20];
+} EMPLOYEE;
+
+// loose coupling 의 문제점
+// node가 먼저 없어지거나 (dangling pointer) data가 가리키는 정보가 먼저 없어지게 (null 참조) 될 경우
+// 문제가 발생할 수 있으므로 node와 data의 할당과 해지 시점을 항상 일치 시켜야 한다. 
+```
+
+> ※ loose coupling : Loose coupling is an approach to interconnecting the components in a system or network so that those components, also called elements, depend on each other to the least extent practicable. Coupling refers to the degree of direct knowledge that one element has of another. 
+>
+> Pros: The benefit is that it's much easier to swap other pieces of code/modules/objects/components when the pieces aren't dependent on one another.     
+>
+> Cons: Dangling pointers arise during object destruction, when an object that has an incoming reference is deleted or deallocated, without modifying the value of the pointer, so that the pointer still points to the memory location of the deallocated memory. 
+
+
+__10. Type dependency (sizeof)__
+```
+node에 data를 넣지 말고, data에 node를 넣어라 ! 
+그리하면 type dependency 도 없애고 memory 동기화 문제도 해결할 수 있을 것이다 ~ 
+
+data의 node (prev pointer, next pointer) 들은 서로의 node들을 가리킨다. 
+즉, node가 data를 가리킨 게 아니라 node 자체를 가리키기 때문에 data 의존성도 없어지고 
+data를 없앨 때 data를 없앨 때, node도 같이 없어지기 때문에 memory 동기화도 없어진다. 
+```
+
+
+```c
+#include <stdio.h>
+#define M 3
+
+typedef struct _node
+{
+    struct _node *prev;
+    struct _node *next;
+} NODE;
+
+NODE node;
+
+typedef struct 
+{
+    char name[20]; // padding -> maybe 8 byte 배수
+    NODE list;
+} EMPLOYEE;
+
+
+void __insert_data(NODE *prev, NODE *temp, NODE *next)
+{
+    temp->next = next;
+    next->prev = temp;
+    temp->prev = prev;
+    prev->next = temp;
+}
+
+void insert_front(NODE *temp, NODE *head)
+{
+    __insert_data(head, temp, head->next);
+}
+
+void insert_back(NODE *temp, NODE *head)
+{
+    __insert_data(head->prev, temp, head);
+}
+
+void display(NODE *head)
+{
+    EMPLOYEE *emp;
+    NODE *temp;
+
+    printf ("[HEAD]");
+    for (temp=head->next; temp != head; temp=temp->next) 
+    {
+        emp = (EMPLOYEE*)((char*)temp - (sizeof(EMPLOYEE) - sizeof(NODE)));
+        // (EMPLOYEE*) : emp 는 EMPLOYEE 의 pointer 이기 때문에 casting 해준다. 
+        // (char*)temp : 1 byte 단위로 빼기 위해서 char로 casting 해준다. 
+        // (sizeof(EMPLOYEE) - sizeof(NODE)) : EMPLOYEE data size
+        // temp 가 가리키는 NODE 의 pointer 위치에서 data size만큼을 빼주었기 때문에 data를 가리키는 pointer가 된다.
+        printf ("<->[%s]", emp);
+    }
+    printf("<->[HEAD]\n");
+}
+
+int main()
+{
+    NODE head = {&head, &head}; // dummy head 
+    EMPLOYEE emp[M] = { {"TEST1"}, {"TEST2"}, {"TEST3"} };
+
+    int i;
+
+    for (i=0;i<M;i++)
+    {
+        insert_back( &emp[i].list, &head );
+        display(&head);
+    }
+
+    return 0;
+}
+```
