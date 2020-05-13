@@ -278,19 +278,19 @@ __8. Double Linked List__
 
 __9. Type dependency (void pointer)__
 ```c
-typedef struct _node
-{
-    void *data;      // loose coupling
-    struct _node *prev;
-    struct _node *next;
-} NODE;
-
-NODE node;
-
-typedef struct 
-{
-    char name[20];
-} EMPLOYEE;
+  3 typedef struct _node
+  4 {
+  5     void *data;
+  6     struct _node *prev;
+  7     struct _node *next;
+  8 } NODE;
+  9  
+ 10 NODE node;
+ 11  
+ 12 typedef struct
+ 13 {
+ 14     char name[20];
+ 15 } EMPLOYEE;
 
 // loose coupling 의 문제점
 // node가 먼저 없어지거나 (dangling pointer) data가 가리키는 정보가 먼저 없어지게 (null 참조) 될 경우
@@ -314,75 +314,111 @@ data의 node (prev pointer, next pointer) 들은 서로의 node들을 가리킨�
 data를 없앨 때 data를 없앨 때, node도 같이 없어지기 때문에 memory 동기화도 없어진다. 
 ```
 
+```c
+  4 typedef struct _node
+  5 {
+  6     struct _node *prev;
+  7     struct _node *next;
+  8 } NODE;
+  9  
+ 10 NODE node;
+ 11  
+ 12 typedef struct 
+ 13 {
+ 14     char name[20]; // padding -> maybe 8 byte * x
+ 15     NODE list;
+ 16 } EMPLOYEE;
+ 17  
+
+ 37 void display(NODE *head)
+ 38 {
+ 39     EMPLOYEE *emp;
+ 40     NODE *temp;
+ 41  
+ 42     printf ("[HEAD]");
+ 43     for (temp=head->next; temp != head; temp=temp->next) 
+ 44     {
+ 45         emp = (EMPLOYEE*)((char*)temp - (sizeof(EMPLOYEE) - sizeof(NODE)));
+ 46         printf ("<->[%s]", emp);
+ 47     }
+ 48     printf("<->[HEAD]\n");
+ 49 }
+ 50  
+ 51 int main()
+ 52 {
+ 53     NODE head = {&head, &head}; // dummy head 
+ 54     EMPLOYEE emp[M] = { {"TEST1"}, {"TEST2"}, {"TEST3"} };
+ 55  
+ 56     int i;
+ 57  
+ 58     for (i=0;i<M;i++)
+ 59     {
+ 60         insert_back( &emp[i].list, &head );
+ 61         display(&head);
+ 62     }
+ 63  
+ 64     return 0;
+ 65 }   
+```
+
+
+__11. Type dependency (container_of)__
+```
+sizeof 를 사용하면 1개의 node에 1개의 list만 가질 수 있다. 
+※ pointer 를 숫자로 변경하고 싶으면 int 가 아닌 unsigned long 을 사용 해야 한다 ! (32bit 64bit 에서도 호환 가능)
+```
 
 ```c
-#include <stdio.h>
-#define M 3
+ 12 typedef struct
+ 13 {    
+ 14     char name[20];
+ 15     NODE list1;
+ 16     NODE list2;
+ 17      
+ 18 } EMPLOYEE;
 
-typedef struct _node
-{
-    struct _node *prev;
-    struct _node *next;
-} NODE;
-
-NODE node;
-
-typedef struct 
-{
-    char name[20]; // padding -> maybe 8 byte 배수
-    NODE list;
-} EMPLOYEE;
-
-
-void __insert_data(NODE *prev, NODE *temp, NODE *next)
-{
-    temp->next = next;
-    next->prev = temp;
-    temp->prev = prev;
-    prev->next = temp;
-}
-
-void insert_front(NODE *temp, NODE *head)
-{
-    __insert_data(head, temp, head->next);
-}
-
-void insert_back(NODE *temp, NODE *head)
-{
-    __insert_data(head->prev, temp, head);
-}
-
-void display(NODE *head)
-{
-    EMPLOYEE *emp;
-    NODE *temp;
-
-    printf ("[HEAD]");
-    for (temp=head->next; temp != head; temp=temp->next) 
-    {
-        emp = (EMPLOYEE*)((char*)temp - (sizeof(EMPLOYEE) - sizeof(NODE)));
-        // (EMPLOYEE*) : emp 는 EMPLOYEE 의 pointer 이기 때문에 casting 해준다. 
-        // (char*)temp : 1 byte 단위로 빼기 위해서 char로 casting 해준다. 
-        // (sizeof(EMPLOYEE) - sizeof(NODE)) : EMPLOYEE data size
-        // temp 가 가리키는 NODE 의 pointer 위치에서 data size만큼을 빼주었기 때문에 data를 가리키는 pointer가 된다.
-        printf ("<->[%s]", emp);
-    }
-    printf("<->[HEAD]\n");
-}
-
-int main()
-{
-    NODE head = {&head, &head}; // dummy head 
-    EMPLOYEE emp[M] = { {"TEST1"}, {"TEST2"}, {"TEST3"} };
-
-    int i;
-
-    for (i=0;i<M;i++)
-    {
-        insert_back( &emp[i].list, &head );
-        display(&head);
-    }
-
-    return 0;
-}
+ 39 void display(NODE *head)
+ 40 {    
+ 41     EMPLOYEE *emp;
+ 42     NODE *temp;
+ 43      
+ 44     printf ("[HEAD]");
+ 45     for (temp=head->next; temp != head; temp=temp->next) 
+ 46     {
+ 47         emp = (EMPLOYEE*)((char*)temp - (unsigned long)(&((EMPLOYEE*)0)->list2)); 
+ 48         printf ("<->[%s]", emp);
+ 49     }
+ 50     printf("<->[HEAD]\n");
+ 51 }   
 ```
+
+```c
+// container of - 일반화를 하기 위해 macro를 지원하자 ! 
+  1 #include <stdio.h>
+  2 #define container_of(ptr, type, member) \
+  3     (type*)((char*)ptr - (unsigned long)&((type*)0)->member)                                                                                                                                                  
+  4      
+  5 typedef struct
+  6 {    
+  7     int a;
+  8     int b;
+  9     int c;
+ 10 } AA;
+ 11      
+ 12 int main()
+ 13 {    
+ 14     AA aa = {1, 2, 3};
+ 15     int *temp = &aa.c;
+ 16      
+ 17     AA *p = container_of(temp, AA, c);
+ 18     // AA *p = (AA*)((char*)temp - (unsigned long)(&((AA*)0)->c));
+ 19      
+ 20     printf ("[TEST] a, b, c : %d %d %d\n", p->a, p->b, p->c);
+ 21     return 0;
+ 22 }    
+
+※ gcc -E 를 통해 전처리 확인할 수 있음
+```
+
+
+__12. open source example__
