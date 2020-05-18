@@ -422,3 +422,28 @@ sizeof 를 사용하면 1개의 node에 1개의 list만 가질 수 있다.
 
 
 __12. open source example__
+```
+macro는 const 를 사용할 수 없음. 
+macro에 사용되는 인자는 type을 지정할 수 없고 symbol만 지정할 수 있음
+
+→ const를 흉내내기 위해서 내장 macro를 사용하자 ! 
+```
+
+```c
+  1 #include <stdio.h>                                                                                                                                                                                            
+  2  
+  3 #define __FOO(x)                    \
+  4     printf("data = %d\n", *(x))
+  5  
+  6 #define FOO(x)                      \
+  7     const typeof(*(x)) *__x = x;    \
+  8     __FOO(__x)
+  9  
+```
+
+§ Hash
+=======
+
+__1. Intro__  
+```
+```
