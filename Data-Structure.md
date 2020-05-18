@@ -484,7 +484,7 @@ __2. Generic hash의 타입 설계 및 구현__
 ```
 
 ```c
-  1 #include <stdio.h>                                                                                                                                                                                            
+  1 #include <stdio.h>     
   2 #include <stdlib.h>
   3 #define MAX 8
   4         
@@ -558,4 +558,86 @@ __2. Generic hash의 타입 설계 및 구현__
  72  
  73     return 0;
  74 }                                  
+```
+
+```c
+// hash function
+  2 #define GOLDEN_RATIO_PRIME_32 0x9e370001UL 
+ ...
+ 32 unsigned int hash_32(unsigned int val, unsigned int bits)
+ 33 {    
+ 34     unsigned int hash = val * GOLDEN_RATIO_PRIME_32;
+ 35     return hash >> (32 - bits);
+ 36 }  
+```
+
+§ Binary Search Tree
+====================
+
+__1. Intro__  
+```
+- Terms 
+  + root : level = 0
+  + level 
+  + leaf : level = depth of tree
+  + degree : 최대 가지 수 
+- 하나의 node에서 다른 node로 가는 방법이 1개만 존재하면 tree, 2개 이상 존재할 경우에는 graph 라고 한다. 폐곡선 (circle) 이 1개라도 존재하면 graph 이다.
+```
+
+```c
+  1 #include <stdio.h>
+  2 #include <stdlib.h>
+  3      
+  4 typedef enum { LEFT, RIGHT } FLAG;
+  5      
+  6 typedef struct _node
+  7 {    
+  8     int data;
+  9     struct _node *left;
+ 10     struct _node *right;
+ 11 } NODE;
+ 12      
+ 13 NODE *root;
+ 14      
+ 15 void insert_data(int data, NODE *ref, FLAG flag)
+ 16 {    
+ 17     NODE *temp;
+ 18     temp=malloc(sizeof(NODE));
+ 19     temp->data = data;
+ 20     temp->left = 0;
+ 21     temp->right = 0;
+ 22      
+ 23     if(root == 0)
+ 24     {
+ 25         root = temp;
+ 26         return;
+ 27     }
+ 28     if (flag == LEFT) ref->left = temp;
+ 29     else if (flag == RIGHT) ref->right = temp;                                                                                                                                                                
+ 30 }    
+ 31      
+ 32 int main(void)
+ 33 {    
+ 34     insert_data(1, root, LEFT);
+ 35     insert_data(2, root, LEFT);
+ 36     insert_data(3, root, RIGHT);
+ 37      
+ 38     insert_data(4, root->left, LEFT);
+ 39     insert_data(5, root->left, RIGHT);
+ 40      
+ 41     insert_data(6, root->right, LEFT);
+ 42     insert_data(7, root->right, RIGHT);
+ 43      
+ 44     return 0;
+ 45 }    
+```
+
+__2. Tree order traverse__  
+```
+*** 사진 첨부하기 
+tree는 비선형 자료 구조이므로 전체 순회하기가 어렵다. 
+- pre order: root - left - right 
+  + 1 2 4 5 3 6 7 
+
+- 
 ```
