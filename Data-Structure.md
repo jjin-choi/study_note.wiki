@@ -436,10 +436,28 @@ macro에 사용되는 인자는 type을 지정할 수 없고 symbol만 지정할
   4     printf("data = %d\n", *(x))
   5  
   6 #define FOO(x)                      \
-  7     const typeof(*(x)) *__x = x;    \
+  7     const typeof(*(x)) *__x = x;    \ 
   8     __FOO(__x)
   9  
 ```
+
+```
+2줄 이상의 macro에서는 do while 문을 사용해야 하지만, 이를 macro에 사용할 경우 do while 문은 제어문이기 때문에 return 값을 받아올 수 없다. 
+
+→ return 값을 갖는 macro를 쓰자 ! do while 문 대신 소괄호를 사용하자 ({ ... }) 이용하기 
+그러면 최종 expression 값이 return 값이 된다. ! 
+
+최종 코드에는, 
+- macro 에서 안되는 const 에 대한 고려가 포함되어 있음
+- macro 에서 안되는 return 값이 안되는 소괄호 문법이 들어가 있음 
+```
+
+```c
+ 13 #define container_of(ptr, type, member) ({                  \ 
+ 14     const typeof( ((type*)0)->member ) *__mptr = (ptr);     \
+ 15     (type*)( (char*)__mptr - offsetof(type, member) );})    \ 
+```
+
 
 § Hash
 =======
