@@ -464,4 +464,98 @@ macro에 사용되는 인자는 type을 지정할 수 없고 symbol만 지정할
 
 __1. Intro__  
 ```
+- linked list의 문제점
+    1) 최악의 경우 Big O(N), N번 순회해야 한다. 
+- hash
+    1) bucket pointer로 나눈다. 
+    2) 각 node를 insert할 때 hash 값을 계산하여 해당되는 데에 넣는다. 
+    3) memory 를 더 사용함으로써 분산 배치를 이용하여 효율을 높인다. 
+    4) hash function 이 알고리즘의 성능을 좌지우지한다. 
+```
+
+__2. Generic hash의 타입 설계 및 구현__
+```
+- hash heads 
+  + 1중 포인터 *first (기본적으로 NULL) 
+
+- hash
+  + 1중 포인터 *next 
+  + 2중 포인터 **pprev  → why? pointer와 node를 같이 가리키기 위해서  
+```
+
+```c
+  1 #include <stdio.h>                                                                                                                                                                                            
+  2 #include <stdlib.h>
+  3 #define MAX 8
+  4         
+  5 #define container_of(ptr, type, member)     \
+  6     (type*)((char*)ptr - (unsigned long)&((type*)0)->member)
+  7         
+  8 struct hlist_head {
+  9     struct hlist_node *first;
+ 10 };      
+ 11         
+ 12 struct hlist_node {
+ 13     struct hlist_node *next, **pprev;
+ 14 };      
+ 15         
+ 16 typedef struct {
+ 17     int no;
+ 18     struct hlist_node hash;
+ 19 } data; 
+ 20         
+ 21         
+ 22 void hlist_add_head(struct hlist_node *n, struct hlist_head *h)
+ 23 {       
+ 24     struct hlist_node *first = h->first; 
+ 25         
+ 26     n->next = first;
+ 27     if (first)
+ 28         first->pprev = &n->next;
+ 29     h->first = n;
+ 30     n->pprev = &h->first;
+ 31         
+ 32 }       
+ 33         
+ 34 void display(struct hlist_head *h)
+ 35 {       
+ 36     int i;
+ 37     struct hlist_node *temp;
+ 38     data *d;
+ 39     system("clear");
+ 40         
+ 41     for (i=0; i<MAX; i++)
+ 42     {   
+ 43         printf ("[%d]", i);
+ 44         for(temp=h[i].first; temp; temp=temp->next)
+ 45         {
+ 46             d = container_of(temp, data, hash); 
+ 47             printf("<->[%d]", d->no);
+ 48         }
+ 49         printf ("\n");
+ 50     }
+ 51     getchar();
+ 52 }
+ 53  
+ 54 int hash_function(int n)
+ 55 {
+ 56     return n % MAX;
+ 57 }
+ 58  
+ 59 int main(void)
+ 60 {
+ 61     struct hlist_head heads[MAX] = {0,};
+ 62     data d[30] = {0,};
+ 63     int i, sno;
+ 64  
+ 65     for (i=0; i<30; i++) {
+ 66         sno = 1000 + i;
+ 67         d[i].no = sno;
+ 68         hlist_add_head( &d[i].hash, &heads[hash_function(sno)]);
+ 69         display(heads);
+ 70     }
+ 71  
+ 72  
+ 73     return 0;
+ 74 }                                  
 ```
