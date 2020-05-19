@@ -639,5 +639,148 @@ tree는 비선형 자료 구조이므로 전체 순회하기가 어렵다.
 - pre order: root - left - right 
   + 1 2 4 5 3 6 7 
 
-- 
+- in order: left - root - right 
+  + 4 2 5 1 6 3 7 
+
+- post order: left - right - root
+  + 4 5 2 6 7 3 1
 ```
+
+```c
+  32 // pre order 
+ 33 void pre_order(NODE *temp)
+ 34 {    
+ 35     if (temp == 0) return;
+ 36      
+ 37     printf ("%d\n", temp->data);
+ 38     pre_order(temp->left);
+ 39     pre_order(temp->right);
+ 40 }    
+ 41      
+ 42 // in order
+ 43 void in_order(NODE *temp)
+ 44 {    
+ 45     if (temp == 0) return;
+ 46      
+ 47     in_order(temp->left);
+ 48     printf("%d\n", temp->data);
+ 49     in_order(temp->right);
+ 50 }    
+ 51      
+ 52 // post order 
+ 53 void post_order(NODE *temp)
+ 54 {    
+ 55     if (temp == 0) return;
+ 56      
+ 57     post_order(temp->left);
+ 58     post_order(temp->right);
+ 59     printf("%d\n", temp->data);
+ 60 }   
+```
+
+__3. Tree display function__  
+```
+- in_order 순회를 하지만, display 가 거울에 뒤집힌 것처럼 되기 때문에 반대로 순회를 한다 ! 
+※ static : 함수 scope 제한적이지만, 전역 변수이기 때문에 함수에서 값을 계속 유지하게 됨.
+하지만 이 함수를 여러번 호출하게 되면 static 값이 계속 유지된다. 
+
+- 위 방법은, tree가 세로로 출력되므로 가로로 출력하려면 array 에 넣어주면 된다.
+이 때, display 함수와 __display 함수를 쓰게 되는데, 
+__display 는 배열에 값을 넣어주는 역할을 하며, return 값으로 2차원 배열을 넘겨준다. 
+이 때 int(* __function(type *var))[size] 이런 식으로 하면 2차원 배열을 return 값으로 설정 가능
+(고급 C문법 참조)
+
+- 하지만 마찬가지로 배열도 함수를 호출할때마다 초기화 되어야 하므로 static이 아닌 다른 걸 사용해보자 ! 
+call by address 로 넘겨주자
+
+```
+
+```c 
+ 63 // display  
+ 64 int (*__display(NODE *temp))[MAX]
+ 65 {    
+ 66     int i;
+ 67     static int row = -1;
+ 68     static int col = 0;
+ 69     static int tree[MAX][MAX] = {0,};
+ 70      
+ 71     if (temp == 0) return tree;
+ 72      
+ 73     ++row;
+ 74     __display(temp->left);
+ 75     tree[row][col++] = temp->data;
+ 76     __display(temp->right);
+ 77     --row; 
+ 78     return tree;
+ 79 }    
+ 80      
+ 81 void display(NODE *temp)
+ 82 {    
+ 83     int (*tree)[MAX];
+ 84     int i, j; 
+ 85     tree = __display(temp);
+ 86      
+ 87     system("clear");
+ 88     for(i=0; i<MAX; i++)
+ 89     {     
+ 90         for (j=0; j<MAX; j++)
+ 91         { 
+ 92             if (tree[i][j]) 
+ 93                 printf("%3d", tree[i][j]);
+ 94             else
+ 95                 printf("%3c", ' ');
+ 96         } 
+ 97         printf("\n");
+ 98     }     
+ 99     getchar();
+100 }    
+```
+
+```c
+ 63 // display final   
+ 64 void __display(NODE *temp, int (*tree)[MAX], int *row, int *col)
+ 65 {                 
+ 66     if (temp == 0) return;
+ 67                   
+ 68     ++*row;       
+ 69     __display(temp->left, tree, row, col);
+ 70     tree[*row][++*col] = temp->data;
+ 71     __display(temp->right, tree, row, col);
+ 72     --*row;       
+ 73 }                 
+ 74                   
+ 75 void display(NODE *temp)
+ 76 {                 
+ 77     int row = -1; 
+ 78     int col = 0;  
+ 79     int tree[MAX][MAX] = {0,};
+ 80     __display(temp, tree, &row, &col);
+ 81                   
+ 82     system("clear");
+ 83     int i, j;     
+ 84                   
+ 85     for(i=0; i<MAX; i++)
+ 86     {             
+ 87         for (j=0; j<MAX; j++)
+ 88         {         
+ 89             if (tree[i][j]) 
+ 90                 printf("%3d", tree[i][j]);
+ 91             else  
+ 92                 printf("%3c", ' ');
+ 93         }         
+ 94         printf("\n");
+ 95     }             
+ 96     getchar();    
+ 97 }                 
+```
+
+
+__4. Binary search tree__  
+```
+- 새로 들어오는 값이 root node 값보다 작으면 왼쪽, 크면 오른쪽에
+  + 이 경우 O(log2N)  
+ 
+- insert function
+  + 
+```
+
