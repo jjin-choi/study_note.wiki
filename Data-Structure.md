@@ -774,13 +774,22 @@ call by address 로 넘겨주자
  97 }                 
 ```
 
-
-__4. Binary search tree__  
+__4. Binary search tree insert__  
 ```
 - 새로 들어오는 값이 root node 값보다 작으면 왼쪽, 크면 오른쪽에
   + 이 경우 O(log2N)  
+  + 또한 중복을 허용하지 않으므로 같은 값이 들어오면 바로 return;
  
 - insert function
-  + 
+  + curr (pointer)을 root (pointer)부터 (*curr = root) 출발 
+  + 하지만 curr을 1중 포인터로 하게 되면 code redundancy 
+  + 결론 : curr을 2중 포인터로 한다 ! __**(**curr = &root)**__
+  + 즉, curr은 root 라는 pointer를 가리키는 pointer 가 된다.  
 ```
 
+__5. Binary search tree balance__  
+```
+- balance가 맞지 않는 tree는 최악의 경우 O(N) 이며 이는 linked list와 동일하다.
+- 따라서 값이 어떻게 들어오더라도, balance를 맞춰주는 게 필요하다.
+
+```
