@@ -791,5 +791,43 @@ __5. Binary search tree balance__
 ```
 - balance가 맞지 않는 tree는 최악의 경우 O(N) 이며 이는 linked list와 동일하다.
 - 따라서 값이 어떻게 들어오더라도, balance를 맞춰주는 게 필요하다.
-
+- 기존에 들어온 tree를 파괴하여 1차 배열로 정렬 후 다시 balance tree 만들어도 되는데, 이렇게 되면 실시간 balance가 아니다. 또 node가 10만개 되는 code에서는 tree를 다시 파괴하고 다시 만들기에는 overhead가 있다. 
+- 새로운 tree들이 연구되기 시작 ! 바로 RB tree 
 ```
+
+§ Red Black Tree
+====================
+
+__1. Intro__  
+- AVL tree : 가중치를 둬서 balance를 맞추는 tree
+- 2-3 tree /2-3-4 tree
+- B tree / B+ tree / B* tree
+- Read Black Tree!!
+
+__2. RB Tree insert rule__
+※ node 의 parent를 parent 라고 하고 그의 parent를 gparent, 그리고 gparent의 또다른 자식을 uncle 이라고 한다.  
+
+- ground rule !     
+  __**root 노드로부터 모든 단말 노드로 가는 경로의 검정노드의 수가 같으면 !! balance가 맞는 것으로 간주한다.**__
+ 
+- 첫째, 새로운 노드는 RED 이다. → root 노드 등장으로 둘째 룰로 밀려남. 
+- 첫째, root 노드는 언제나 BLACK 이다.  
+- 셋째, 부모가 RED 이면 회전한다. → 네번째
+  + color flip
+      parent color => BLACK 
+      gparent color => RED
+  + 경사를 본다. 
+      R-R 경사 => rotate_left(gparent)
+      (rotate 시 이미 자식 node가 있으면 입양을 하고 내려온다.)
+  + 셋째 룰은, uncle이 있을 경우 해결되지 않으므로 네번째 룰로 밀려난다.  
+- 셋째, parent도 RED, uncle도 RED이면 color flip 만 한다. 
+  + color filp
+      parent, uncle => BLACK
+      gparent => RED 
+
+정리하면, 
+ + 유사 밸런스 조건: 단말 노드까지 경로 중 BLACK 노드 수가 같으면 balance가 맞는 것으로 간주한다. 
+ + root 노드는 언제나 BLACK 이다.
+ + 새로운 노드는 RED 이다. 
+ + 부모가 RED, 삼촌도 RED 이면 color flip 만 한다. 
+ + 부모가 RED 이면 color flip 과 rotate 한다. 
