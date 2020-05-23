@@ -70,19 +70,62 @@ __2) Solving linear homogeneous recurrence relations (LHRR) with constant coeffi
    * r^n = c_1 * r^(n-1) + ... + c_k * r^(n-k)
    * divide by r^(n-k) 
    * r^k - c_1 * r^(k-1) _ ... - c_(k-1) * r - c_k = 0
+   * 위 식을 특성 방정식 이라고 하고 이 방정식의 근을 특성근 (characteristic root) 라고 한다. 
 
  - Second, linear combination of two solutions of LHRR is also a solution. 
 
- - Theorem 1. Let c_1 and c_2 be real numbers. Suppose that r^2 - c_1 * r - c_2 = 0 has two distinct roots r_1 and r_2. Then the sequence {a_n} is a solution of the RR a_n = c_1 * a_(n-1) + c_2 * a_(n-2) ⇔ a_n = a_1 * (r_1)^n + a_2 * (r_2)^n where a_1 and a_2 are constants.
+ - Theorem 1. Let c_1 and c_2 be real numbers. Suppose that r^2 - c_1 * r - c_2 = 0 has two distinct roots r_1 and r_2. Then the sequence {a_n} is a solution of the RR.
+ a_n = c_1 * a_(n-1) + c_2 * a_(n-2) ⇔ a_n = b_1 * (r_1)^n + b_2 * (r_2)^n where b_1 and b_2 are constants.
+ 
+ - 동차 선형 점화식 (LHRR) 의 일반항 a_n 이 있고, 이의 k차 특성 방정식의 서로 다른 특성근이 r_1, r_2 이면, 동차 선형점화식의 일반항 a_n 은 특성근들의 일차결합으로 나타낼 수 있다.  
+ - Link : [Recurrence Relation](https://mathpaper.tistory.com/29, "recurrence relation")
 
+ - example 3. LHRR
+   * a_n = a_(n-1) + 2 * a_(n-2) with a_0 = 2, a_1 = 7
+   * r^2 - r - 2 = 0 and roots are 2, -1. 
+   ∴ a_n = b_1 * 2^n + b_2 * (-1)^n 
+
+ - Theorem 2. Let c_1 and c_2 be real numbers with c_2 ≠ 0. Suppose that r^2 - c_1 * r - c_2 = 0 has only one root r_0. A sequence {a_n} is a solution of the recurrence relation 
+a_n = c_1 * a_(n-1) + c_2 * a_(n-2) ⇔ a_n = b_1 * (r_0)^n + b_2 * n * (r_1)^n where b_1 and b_2 are constants.
 
 
 __3. Divide-and-Conquer Algorithms and Recurrence Relations__
 -----------------------------------------------------------
 
-__1) __
+__1) Divide-and-Conquer RR__
+
+ - Divide-and-Conquer
+   * size n problem → a sub-problems * size (n/b)
+   * g(n) extra operations are required in the conquer step to combine the solutions of the sub-problems into a solution of the original problem.
+   * f(n) represents the # of operations required to solve the problems of size n
+    ∴ f(n) = a f(n/b) + g(n) 
+   * ex) merge sort, binary search, a^b 
 
  - example
+   * size n 을 2 분할로 나누다 보면 총 log_2 n 단계까지 나눠짐 (ex) 8개를 2개씩 나누면 3번)
+   * ① 나누어지는 문제의 개수 (a)
+   * ② 분할 후 문제의 크기 (n/b)
+   * ③ 각 문제마다 병합 혹은 정복 단계에서 걸리는 시간 (d) 
+
+> <img width="400" src="https://i.imgur.com/K9WrTvy.png" alt="divide-and-conquer" title="Divide-and-Conquer"><br/>
+> Link: [Divide-and-Conquer](https://ratsgo.github.io/data%20structure&algorithm/2017/09/11/recurrence/, "divide-and-conquer") 
+  * 한 개의 데이터를 처리하는데 필요한 시간이 c 이면 n 개 데이터 처리하는데는 cn
+  * b로 나눠서 i번 분기하면 분기횟수 i = log_b n 
+
+ - Theorem 1.      
+   Let f(n) = a f(n/b) + c
+   * f(n) = O( n^(log_b a) ) if a > 1
+   * f(n) = O( log n ) a = 1
+
+
+
+ - Theorem 2. Master theorem     
+   Let f(n) = a f(n/b) + c * n^d whenever n = b^k
+   * f(n) = O( n^d )            if a < b^d
+   * f(n) = O( n^d * log n )    if a = b^d
+   * f(n) = O( n^(log_b a) )    if a > b^d
+
+ - example 12. the closest-pair problem
 
 
 __4. Generating Functions__
