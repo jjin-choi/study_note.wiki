@@ -831,3 +831,6 @@ __2. RB Tree insert rule__
  + 새로운 노드는 RED 이다. 
  + 부모가 RED, 삼촌도 RED 이면 color flip 만 한다. 
  + 부모가 RED 이면 color flip 과 rotate 한다. 
+
+__3. RB Tree insert function__
+ + 
