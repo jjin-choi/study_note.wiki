@@ -117,8 +117,6 @@ __1) Divide-and-Conquer RR__
    * f(n) = O( n^(log_b a) ) if a > 1
    * f(n) = O( log n ) a = 1
 
-
-
  - Theorem 2. Master theorem     
    Let f(n) = a f(n/b) + c * n^d whenever n = b^k
    * f(n) = O( n^d )            if a < b^d
@@ -126,12 +124,21 @@ __1) Divide-and-Conquer RR__
    * f(n) = O( n^(log_b a) )    if a > b^d
 
  - example 12. the closest-pair problem
+   * brute-force : O(n^2) (∵ C(n,2) = n(n-1)/2 )
+   * for simplicity, n = 2^k
+   * when n=2, only one pair of points
+   * divide-and-conquer cases
+   * (1) both left → d_L (2) both right → d_R (3) one in left one in right
+   * d = min(d_L, d_R) 
 
 
 __4. Generating Functions__
 -----------------------------------------------------------
 
-__1)  __
+__1) Introduction__
+
+ - definition 1. Generating function (멱급수 형태)     
+  G(x) = a_0 + a_1 * x + ... a_k * x^k + ... = sum (a_k * x^k) (0 ≤ k ≤ ∞)
 
  - example
 
