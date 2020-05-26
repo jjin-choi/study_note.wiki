@@ -59,4 +59,120 @@ __6. Boyer-Moore__
  - bad character : bad character 가 다시 만날때까지의 최소 길이 
     * 맨 뒷칸을 기준으로 몇칸 떨어져 있는지 기록한 table이 bmBc[] 이다. 만약 pattern에 값이 없으면 
 
+
+§ Generic sort
+==============
+
+__1. generic swap__  
+ - swap 함수는 call by address로 구현하여 실제 값이 swap 될 수 있도록 한다. 
+ - 인자로 받아오는 type을 모두 지원해줘야 하는데, c에서는 함수 오버로딩을 지원하지 않으므로 
+ - 이때 쓸수 있는 technique 이 void pointer
+ - integer 4 byte / double 8 byte / char 4 byte 이기 때문에 int size 인자를 추가한다.
+
+```c
+void swap (char *a, char *b, int size) 
+{
+   int i;
+   char t;
+   for (i=0; i<size; i++) {
+      t = *a[i];
+      *a[i] = *b[i];
+      *b[i] = t;
+   }
+}
+
+// main
+int a, b;
+int ad, bd;
+
+swap (&a, &b, sizeof(a));
+swap(&ad, &bd, sizeof(ad);
+```
+
+ - caller 에서 warning이 많이 발생하기 때문에 이를 막기 위해서 명시적 casting을 해준다. 
+ - 즉 &a, &b 로 넘겨주는게 아니라, 함수의 인자 type에 맞게 casting 하여 넘겨준다. 
+
+```c
+swap( (char*)&a, (char*)&b, sizeof(a) )
+```
+
+ - 하지만 이렇게 되면 사용할때마다 캐스팅을 해주느라 쓰기 불편해진다. 
+ - 이를 해결하기 위해 void pointer을 사용하자 ! 
+ - 하지만 void pointer을 쓸때는 첨자를 사용할 수 없다. (ex. *a[i])
+ - 따라서 실제로 주소에 접근할 때 casting을 하여 컴파일러에게 얼마만큼 움직이면 될지를 알려주어야 한다. 
+
+```c
+void swap (void *a, void *b, int size) 
+{
+   int i;
+   char t;
+   char *aa = (char*)a;
+   char *bb = (char*)b;
+
+   for (i=0; i<size; i++) {
+      t = *aa[i];
+      *aa[i] = *bb[i];
+      *bb[i] = t;
+   }
+}
+```
+
+```c
+void generic_swap(void *a, void *b, int size)
+{
+   char t;
+   do {
+      t = *(char *)a;
+      *(char *)a++ = *(char *)b;
+      *(char *)b++ = t;
+   } while (--size >0);
+// 실제 generic swap 함수
+// size를 0과 비교하기 때문에 (우리가 짠 코드는 i과 size 비교) 좀더 유리하다
+```
+
+
+
+}
+```
+
+__1. generic sort__  
+ -  
+ - 
+
+
+```c
+void bubble(int *a, int n)
+{
+
+int i, j;
+for (i=0; i<n-1; i++)
+for (j=0;j<n-1-i; j++)
+if (a[j] > a[j+1])
+generic_swap(a+j, a=j+1, sizeof(a[0]));
+
+}
+
+
+
+int main()
+{
+int a[] = {4, 3, 5, 2, 7, 1, 6};
+int i;
+
+bubble(a, 7);
+for (i=0; i<7;t++)
+printf("%4d", a[i]);
+printf("\n");
+return 0;
+}
+
+```
+
+ - 값이 필요한 알고리즘은 일반화 할 수 없다. 
+ - 즉, sort에서는 값을 비교하기 위해 값이 필요하므로 sorting, 검색 등은 일반화 할 수 없다. 
+ - void 포인터만으로는 짤 수 없다. → 일반화를 위한 ! "비교"를 유저에게 위임하자. 
+ - 함수 포인터를 사용
+
+
+
 ref ) https://github.com/imguru-mooc/opensource-datastructure-algorithm
