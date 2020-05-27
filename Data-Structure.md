@@ -834,3 +834,33 @@ __2. RB Tree insert rule__
 
 __3. RB Tree insert function__
  + 
+
+
+§ Augment Tree
+====================
+
+__1. Intro__
+ - 질문 : 알파벳 순서상 5번째 사람은 ? 
+ - 문제점 : 총 N개 중 N에 가까운 사람을 찾을때에는 시간이 더 오래 걸린다 (최악의 경우 O(N))
+ - 해결책 : 증강값을 추가한다 ! (augment) : size 라고 부른다. 
+   * leaf node 에는 augment = 1 로 setting
+   * parent node 에는 child node 들의 augment의 합 + 1 을 넣는다. 
+ - 찾고자 하는 index i, i와 비교하는 기준점 k (초기값은 왼쪽 sub-tree의 augment + 1) 
+ - 기준점 k 보다 i가 작을 때에는 왼쪽으로 이동 
+   * 왼쪽으로 이동할 때에는 i는 그대로 있고, k는 다시 왼쪽 sub tree의 augment + 1 로 다시 setting 
+ - 기준점 k 보다 i가 클 때에는 오른쪽으로 이동
+   * 오른쪽으로 이동할 때에는 i := i - k, k 는 왼쪽 sub tree의 augment + 1 로 setting (null 이면 0으로 봄) 
+ - 기준점 k 와 i가 같을 때 바로 찾고자 하는 곳 !! 
+ - 이렇게 만들어진 tree를 동적 통계 tree 라고 한다. 
+ - 이런 알고리즘을 select 알고리즘 이라고 한다. 
+
+```
+추가해주어야 함
+```
+
+§ Flexible Array 
+====================
+
+__1. Intro__
+ - flexible array 를 pointer로 잡아서, 동적으로 memory 할당
+ - 
