@@ -128,31 +128,20 @@ void generic_swap(void *a, void *b, int size)
    } while (--size >0);
 // 실제 generic swap 함수
 // size를 0과 비교하기 때문에 (우리가 짠 코드는 i과 size 비교) 좀더 유리하다
-```
-
-
-
 }
 ```
 
-__1. generic sort__  
- -  
- - 
-
+__2. generic sort__  
 
 ```c
 void bubble(int *a, int n)
 {
-
-int i, j;
-for (i=0; i<n-1; i++)
-for (j=0;j<n-1-i; j++)
-if (a[j] > a[j+1])
-generic_swap(a+j, a=j+1, sizeof(a[0]));
-
+   int i, j;
+   for (i=0; i<n-1; i++)
+      for (j=0;j<n-1-i; j++)
+         if (a[j] > a[j+1])
+            generic_swap(a+j, a=j+1, sizeof(a[0]));
 }
-
-
 
 int main()
 {
@@ -161,17 +150,142 @@ int i;
 
 bubble(a, 7);
 for (i=0; i<7;t++)
-printf("%4d", a[i]);
+   printf("%4d", a[i]);
 printf("\n");
 return 0;
 }
-
 ```
 
  - 값이 필요한 알고리즘은 일반화 할 수 없다. 
  - 즉, sort에서는 값을 비교하기 위해 값이 필요하므로 sorting, 검색 등은 일반화 할 수 없다. 
  - void 포인터만으로는 짤 수 없다. → 일반화를 위한 ! "비교"를 유저에게 위임하자. 
  - 함수 포인터를 사용
+
+
+§ Bit algorithm
+===============
+
+__1. find first set__
+ - 단순히 << shift를 이용해 비교를 하면 최악의 경우 O(n) search 해야 한다. 
+ - __ffs 함수를 사용하게 되면 bit를 절반씩 쪼개서 bit mask 로 비교를 하므로 O(log2n) search 만 하면 된다. 
+ - 하지만 아래 코드는 최상위 bit가 0이거나 1일때 결과가 같아지게 된다. 
+ - 먼저 word가 0 인지 아닌지부터 체크하고 ffs 하면 된다.
+ 
+```c
+ // for int (32 bit)   
+ 14 int __ffs(int word)
+ 15 {
+ 16     int num = 0;
+ 17  
+ 18     if ( (word & 0xffff) == 0 ) {
+ 19         // 00000000 00000000 11111111 1111111
+ 20         // if == 0 --> at least 16 bit
+ 21         num += 16;
+ 22         word >>= 16;
+ 23     }
+ 24  
+ 25     if ( (word & 0xff) == 0 ) {
+ 26         // 00000000 1111111
+ 27         // if == 0 -->  +8
+ 28         num += 8;
+ 29         word >>= 8;
+ 30     }
+ 31  
+ 32     if ( (word & 0xf) == 0 ) {
+ 33         // 00000000
+ 34         num += 4;
+ 35         word >>= 4;
+ 36     }
+ 37  
+ 38     if ( (word & 0x3) == 0 ) {
+ 39         // 0011
+ 40         num += 2;
+ 41         word >>= 2;
+ 42     }
+ 43  
+ 44     if ( (word & 0x1) == 0)
+ 45         num += 1;
+ 46  
+ 47     return num;
+ 48 }      
+```
+
+__2. find next bit__
+ - 확장 bitmap search 
+
+```c
+int bitmap[4] = {0, };
+bitmap[3] |= 1 << 4;
+// bitmap[100/32] |= 1 << 100%32;
+
+// 하면 100번째에 들어간다. 
+// 100 = 32 * 3 + 4
+```
+
+ - example
+   * real time (RT) process : 0 ~ 99
+   * normal process : 100 ~ 139
+   * 만약 normal process 구간에서만 search를 하고 싶다면, 부분 bit열 search를 위한 logic 이 find_next_bit 라고 한다. 
+
+ - find_next_bit ( input, 유효 bit 수, 유효 bit 시작점 )
+
+__3.hamming weight__
+ - example
+   * input : 0x12345678 
+   * input : 0001 0010 0011 0100 0101 0110 0111 1000
+   * mask1 : 0101 0101 0101 0101 0101 0101 0101 0101
+   * (x & m1) + ((x >> 1) & m1) output : 0001 0001 0010 0100 0101 0101 0110 0100
+   * compare    
+     + 00 01 00 10 00 11 01 00 01 01 01 10 01 11 10 00 (input)
+     + 00 01 00 01 00 10 01 00 01 01 01 01 01 10 01 00 (output)
+     + 즉, 2 bit씩 나눠서 보면 mask1 의 결과는 2 bit끼리의 bit의 개수가 기록된다. 
+
+   * mask2 : 0011 0011 0011 0011 0011 0011 0011 0011
+   * input : 0001 0010 0011 0100 0101 0110 0111 1000
+   * out   : 0001 0001 0010 0001 0010 0010 0011 0001
+     + 이번에는 4 bit씩 나눠서 보면 mask2 의 결과는 4 bit끼리의 bit 개수가 기록된다.
+
+```c
+  3 const int m1    = 0x55555555; // 01010101 ...
+  4 const int m2    = 0x33333333; // 00110011 ...
+  5 const int m4    = 0x0f0f0f0f;
+  6 const int m8    = 0x00ff00ff;
+  7 const int m16   = 0x0000ffff;
+  8 const int h01   = 0x01010101;
+  9      
+ 10 int popcount_a(int x)
+ 11 {    
+ 12     x = (x & m1) + ((x >> 1) & m1); // 2bit count
+ 13     x = (x & m2) + ((x >> 2) & m2); // 4bit count 
+ 14     x = (x & m4) + ((x >> 4) & m4);
+ 15     x = (x & m8) + ((x >> 8) & m8);  
+ 16     x = (x & m16) + ((x >> 16) & m8);
+ 17      
+ 18     return x;
+ 19 }    
+```
+
+ - popcount_a 가 O(log2n) 으로 계산을 줄였지만, 연산자가 많다. 
+   * 연산자가 한 줄에 4개나 쓰여서 CPU 속도가 느려지게 된다. 
+ 
+ - popcount_b 
+   * 2bit 의 경우의 수는 00 01 10 11 밖에 없다. 
+   * 이 때의 bit count 세면 00 01 01 10 이 된다. 
+   * popcount_b 에서 m1에 대한 식은, 원본 bit에서 앞의 bit의 밀어서 count 한거를 원본에서 뺀게 count 라는 것 
+     + 원본 - 앞 bit = count
+     + 00 - 0 = 00
+     + 01 - 0 = 01
+     + 10 - 1 = 01
+     + 11 - 1 = 10
+
+``` 
+c 버전 d 버전도 해야함 
+```
+
+__4. bit reverse__
+ - lookup table
+ - 2^8 = 256 개 (16 x 16 matrix 를 만들어 미리 계산해둔다.)
+ - 0x12 를 넣으면 1행 2열을 읽어온다. 
 
 
 
