@@ -130,6 +130,7 @@ __1) Divide-and-Conquer RR__
    * divide-and-conquer cases
    * (1) both left → d_L (2) both right → d_R (3) one in left one in right
    * d = min(d_L, d_R) 
+   * 
 
 
 __4. Generating Functions__
@@ -141,22 +142,7 @@ __1) Introduction__
   G(x) = a_0 + a_1 * x + ... a_k * x^k + ... = sum (a_k * x^k) (0 ≤ k ≤ ∞)
 
  - example
-
-
-__5. Inclusion-Exclusion__
------------------------------------------------------------
-
-__1) __
-
- - example
-
-
-__6. Applications of Inclusion-Exclusion__
------------------------------------------------------------
-
-__1) __
-
- - example
+   * n개의 서로 다른 종류 중 r개 선택하기 (단, each kind 마다 최소 1개는 반드시 골라야 함)  
 
 
 ref : discrete mathematics and its applications 
