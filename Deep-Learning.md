@@ -38,3 +38,30 @@ __Understanding mini-batch gradient descent__
 __Understanding exponentially weighted averages (지수적 가중 평균)__ 
  - Exponentially weighted averages
    +
+
+
+
+Sequence models
+===============
+
+Recurrent Neural Networks
+-------------------------
+
+__Notation__
+ - x^<t> : 어떤 sequence의 t 위치에 있는 것을 의미
+ - T_x : 입력 sequence의 길이 
+ - T_y : 출력 sequence의 길이 
+ - X^(i) : i번째 training example
+ - X^(i)<t> : i번째 training example의 t번째 요소
+   * apple이라는 단어가 사전에 100번째에 위치한다면, X^(i)<t> = [0 0 ... 1 0 0 0]
+   * 100번째에만 1이 위치하고 나머지는 0인 vector 가 된다. 
+ - T_x^(i) : i번째 training example의 입력 sequence 길이
+
+__Recurrent Neural Network Model__
+ - Problems 
+   * inputs, outputs can be different lengths in different examples.
+   * doesn't share features learned across different positions of text.
+ - RNN은 앞선 입력들만을 이용하기 때문에 뒤에 있는 정보는 이용하지 않는다. 
+   * 이를 해결한 것은 Bidirectional RNN (BRNN)
+
+
