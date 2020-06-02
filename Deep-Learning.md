@@ -63,5 +63,16 @@ __Recurrent Neural Network Model__
    * doesn't share features learned across different positions of text.
  - RNN은 앞선 입력들만을 이용하기 때문에 뒤에 있는 정보는 이용하지 않는다. 
    * 이를 해결한 것은 Bidirectional RNN (BRNN)
+ - a^<1> = g(w_aa * a^<0> + w_ax * x^<1> + b_a) 
+ - y_hat^<1> = g(w_ya * a^<1> + b_y)
+ - Simplified RNN notation
+   * a^<t> = g(W_aa * a^<t-1> + W_ax * x^<t> + b_a) 
+   * y_hat^<t> = g(W_ya * a^<t> + b_y)
+   * W_a = [ W_aa | W_ax ] 
+     + if sizeof( a^<t-1> ) = 100, W_aa : (100, 100)
+     + if sizeof( x^<t> ) = 10000, w_ax : (100, 10000)
+     + ∴ W_a : (100, 10100) 
+     + ∵ [ W_aa | W_ax ] [ a^<t-1> | x^<t> ].T = W_aa * a^<t-1> + W_ax * x^<t> + b_a
 
-
+__Back propagation through time__
+ - 
