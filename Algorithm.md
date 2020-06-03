@@ -288,5 +288,20 @@ __4. bit reverse__
  - 0x12 를 넣으면 1행 2열을 읽어온다. 
 
 
+§ Data 무결성 관련 
+=================
 
+__1. parity bit__  
+ - 네트워크를 타고 client 에 전송이 되었을 때, 데이터 오류를 검증할 용도로 사용
+ - 1의 개수가 홀수일때는 맨 앞 bit에 1을 넣고, 1의 개수가 짝수일때는 맨 앞 bit에 0을 넣는다. 
+   * hweight 이용하여 1의 개수 파악
+   * hweight(data)%2 일 경우 data |= 0x80; (1000 0000)
+ - parity bit가 적용되면 1의 개수가 항상 짝수이기 때문에, 받는 쪽에서도 hweight 이용하여 1의 개수 파악
+ - 최대 한계 : 짝수개의 bit가 변형되면 error를 찾을 수 없다. 
+
+__2. check sum__
+ - 송신부와 수신부의 코드가 같다.
+ - 
+
+아스키 코드 128 bit 중에서 7bit (Ex) a 97 0110 0001
 ref ) https://github.com/imguru-mooc/opensource-datastructure-algorithm
