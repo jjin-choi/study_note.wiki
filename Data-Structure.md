@@ -634,7 +634,6 @@ __1. Intro__
 
 __2. Tree order traverse__  
 ```
-*** 사진 첨부하기 
 tree는 비선형 자료 구조이므로 전체 순회하기가 어렵다. 
 - pre order: root - left - right 
   + 1 2 4 5 3 6 7 
@@ -775,23 +774,94 @@ call by address 로 넘겨주자
 ```
 
 __4. Binary search tree insert__  
+
+```c
+ 16 void insert_data(int data)                                                                                                                                                                                    
+ 17 {    
+ 18     NODE *temp, *p=root, *prev;
+ 19     temp = (NODE*)malloc(sizeof(NODE));
+ 20      
+ 21     temp->data = data;
+ 22     temp->right = 0;
+ 23     temp->left = 0;
+ 24      
+ 25     if (root == 0)
+ 26     {
+ 27         root = temp;
+ 28         return;
+ 29     }
+ 30      
+ 31     while(p)
+ 32     {
+ 33         prev = p;
+ 34         if (p->data > data)
+ 35             p = p->left;
+ 36         else if (p->data < data)
+ 37             p = p->right;
+ 38         else
+ 39             return;
+ 40     }
+ 41      
+ 42     if (prev->data > data)
+ 43         prev->left = temp;
+ 44     else 
+ 45         prev->right = temp;
+ 46 }  
+```
+
 ```
 - 새로 들어오는 값이 root node 값보다 작으면 왼쪽, 크면 오른쪽에
-  + 이 경우 O(log2N)  
-  + 또한 중복을 허용하지 않으므로 같은 값이 들어오면 바로 return;
+   + 이 경우 O(log2N)  
+   + 또한 중복을 허용하지 않으므로 같은 값이 들어오면 바로 return;
  
 - insert function
-  + curr (pointer)을 root (pointer)부터 (*curr = root) 출발 
-  + 하지만 curr을 1중 포인터로 하게 되면 code redundancy 
-  + 결론 : curr을 2중 포인터로 한다 ! __**(**curr = &root)**__
-  + 즉, curr은 root 라는 pointer를 가리키는 pointer 가 된다.  
+   + curr (pointer)을 root (pointer)부터 (*curr = root) 출발 
+   + 하지만 curr을 1중 포인터로 하게 되면 code redundancy 
+   + 결론 : curr을 2중 포인터로 한다 ! __**(**curr = &root)**__
+   + 이렇게 하면 root == 0 일 때의 비교 할 필요 없음
+   + 또한, while(curr) 대신 while(*curr) 을 사용하게 되면 NULL 일때 자동으로 빠져나옴
+   + while 문을 수행하는 중에 적절한 자리를 만나면, curr는 NULL 을 가리키는게 아니라 curr 가 가리키는 포인터의 left를 가리키게 됨.
+   + left는 NULL 이지만 left의 번지를 가리키기 때문에 curr는 NULL은 아님
+   + while 문을 빠져나오면 *curr = temp; 라고만 넣으면 됨. 
+   + 즉, curr은 root 라는 pointer를 가리키는 pointer 가 된다.  
+```
+
+```c
+ 48 void insert_data_final(int data)
+ 49 {    
+ 50     NODE *temp;
+ 51     NODE **curr = &root;
+ 52      
+ 53     temp = (NODE*)malloc(sizeof(NODE));
+ 54     temp->data = data;
+ 55     temp->right = 0;
+ 56     temp->left = 0;
+ 57      
+ 58     while(*curr)
+ 59     {
+ 60         if ( (*curr)->data > data ) 
+ 61             curr = &(*curr)->left;
+ 62         else if ( (*curr)->data < data )
+ 63             curr = &(*curr)->right;
+ 64         else
+ 65             return;
+ 66     }
+ 67     *curr = temp;
+ 68 }    
 ```
 
 __5. Binary search tree balance__  
 ```
 - balance가 맞지 않는 tree는 최악의 경우 O(N) 이며 이는 linked list와 동일하다.
 - 따라서 값이 어떻게 들어오더라도, balance를 맞춰주는 게 필요하다.
-- 기존에 들어온 tree를 파괴하여 1차 배열로 정렬 후 다시 balance tree 만들어도 되는데, 이렇게 되면 실시간 balance가 아니다. 또 node가 10만개 되는 code에서는 tree를 다시 파괴하고 다시 만들기에는 overhead가 있다. 
+   + 1차원 sorted 배열로 만들어 주는 __fill 이라는 함수를 구현한다 
+   + user interface 겸 bal 함수 : 인자를 채우는 역할
+   + __bal 함수는 bal 에서 mid를 찾아서 연결시켜주는 역할을 하는 함수 
+   + __bal 함수는 return 값이 NODE* 가 되어야 한다. 
+   + 이 때 __bal 함수를 재귀적으로 호출하는데 array 의 size인 n > 0 일때는 temp를 return 하고 그 외에는 0을 return 
+
+- 기존에 들어온 tree를 파괴하여 1차 배열로 정렬 후 다시 balance tree 만들어도 되는데, 이렇게 되면 실시간 balance가 아니다. 주기적으로 balance 함수를 호출할텐데, 호출 전까지는 balance가 맞지 않는다. 
+- 또 node가 10만개 되는 code에서는 tree를 다시 파괴하고 다시 만들기에는 overhead가 있다. 
 - 새로운 tree들이 연구되기 시작 ! 바로 RB tree 
 ```
 
