@@ -6,8 +6,8 @@
 - github : https://github.com/imguru-mooc/python_intermediate
 - Ref    : 파이썬 완벽 가이드 / Python Cookbook (데이비드 M. 비즐리) 
 
-§ 
-==
+§ 함수와 함수형 프로그래밍
+=========================
 
 __1. 파이썬 함수의 특징__
 
@@ -75,7 +75,7 @@ __2. default parameter__
  21     items.append(x)
  22     return items
  23  
- 24 print(foo(1))                                                                                                                                                                                                 
+ 24 print(foo(1))   
  25 print(foo(2))
  26 print(foo(3))
 ```
@@ -83,14 +83,84 @@ __2. default parameter__
 __3. 가변 인자__
 
  - *가 붙은건, python 형태의 가변인자 (pointer가 아님)
- - 인자에 *을 사용하면 남아 있는 모든 인수가 튜플로서 packing되어 args 변수에 저장된다. 
+ - 인자에 *을 사용하면 남아 있는 모든 인수가 __튜플__로서 packing되어 args 변수에 저장된다. 
  - 튜플은 값을 바꿀 수 없음
  - 키워드 인자 : foo(x=3, y=22, w='hello', z=[1,2]) 라고 넣어도 x, y, w, z 가 key 역할을 하여 실제 function foo 에서의 key 값을 찾아 값을 대입한다. 
    + 기본 인자랑 키워드 인자를 섞어서 넣을 수 있음 
    + 하지만 기본 인자는 순서대로 들어가기 때문에 뒤에 남은 키워드 인자는 앞에서의 기본 인자를 다시 설정해줄 수 없다. 
 
  - **가 붙으면, 가변 키워드 인수라고 한다. 
-(10:36)
+ - 가변 키워드 인자는 __딕셔너리__로서 저장한다.
+   + %> parms.pop("fgcolor", "black") : fgcolor 의 default는 black 이고 값이 들어오면 그 값으로. 
 
+```python
+  1 def make_table(data, **params):     
+  2     fgcolor = params.pop("fgcolor", "black")
+  3     bgcolor = params.pop("bgcolor", "white")
+  4     width = params.pop("width", None)
+  5  
+  6     print (fgcolor)
+  7     print (bgcolor)
+  8     print (width)
+  9  
+ 10     if params:
+ 11         raise TypeError (f"Unsupported configuration options {list(params)}")
+ 12  
+ 13 items = [1, 2, 3]
+ 14 make_table(items, fgcolor="red", bgcolor="black", border=1)
+```
 
+__4. 키워드 매개변수만 받는 함수__
 
+```python
+  1 def recv(maxsize, *, block=True):
+  2     print (maxsize, block)
+  3  
+  4 recv(8192, block=False)     # Work
+  5  
+  6 try:
+  7     recv(8192, False)       # Fail
+  8 except TypeError as e:
+  9     print (e)
+ 10  
+ 11  
+ 12 def minimum(*values, clip=None):
+ 13     m = min(values)
+ 14  
+ 15     if clip is not None:
+ 16         m = clip if clip > m else m
+ 17     return m
+ 18  
+ 19 print (minimum(1, 5, 2, -5, 10))
+ 20 print (minimum(1, 5, 2, -5, 10, clip=0)) 
+```
+
+ - python 에서는 call by reference 이므로 함수 내에서 값 변경 시 원래 객체 값에도 반영된다. 
+ - ※ m = clip if clip > m else m
+ - ※ for I, x in enumerate(items)
+ - 여러 값을 return 하면 튜플에 넣어서 1개의 값으로 return 된다. 
+
+__5. 유효 범위 (scope)__
+ - 전역 변수 a가 있고 함수 내부a 가 있을 때 함수 내부의 a는 함수에 속한 지역 변수
+ - 함수 내에서 global a을 사용하면, 전역 네임스페이스 a를 의미한다. 
+
+```python
+  1 a = 42
+  2 b = 37
+  3  
+  4 def foo():
+  5     global a
+  6     a = 13
+  7     b = 0
+  8  
+  9 foo()
+ 10 print (f"a = {a}, b = {b}")
+```
+
+ - nested 함수 (중첩 함수) 안의 변수의 이름은 어휘 유효 범위에 따라 찾아 진다. 
+   * 즉 중첩 함수 내에서 변수가 없으면 한칸 밖으로 나가서 변수 를 찾는다.
+   * 하지만 바깥쪽 함수에서 정의된 지역 변수 값을 안쪽 함수에서 다시 할당할 수는 없다. 
+   * unboundLocalError : local variable 'n' referenced before assignment 
+   * 그런데 ! 바깥쪽 함수에서 정의된 지역 변수 값을 안쪽 함수에서 다시 할당하는 방법이 있다. 
+   * 바로 nonlocal 을 사용하면 된다. 
+   * nonlocal 은 가장 가까운 바깥쪽 함수에서 정의된 지역 변수를 묶는다. 
