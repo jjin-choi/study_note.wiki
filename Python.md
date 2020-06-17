@@ -164,3 +164,96 @@ __5. 유효 범위 (scope)__
    * 그런데 ! 바깥쪽 함수에서 정의된 지역 변수 값을 안쪽 함수에서 다시 할당하는 방법이 있다. 
    * 바로 nonlocal 을 사용하면 된다. 
    * nonlocal 은 가장 가까운 바깥쪽 함수에서 정의된 지역 변수를 묶는다. 
+
+```python
+ 12 #---------------------------------------- 
+ 13 def countdown(start):
+ 14     n = start
+ 15     def display():
+ 16         print (f'T-minus {n}')
+ 17          
+ 18     while n > 0:
+ 19         display()
+ 20         n -= 1
+ 21          
+ 22 countdown(3)
+ 23 #---------------------------------------- 
+ 24          
+ 25 def countdown(start):
+ 26     n = start
+ 27     def display():
+ 28         print (f'T-minus {n}')
+ 29          
+ 30     def decrement():
+ 31         n -= 1
+ 32          
+ 33     while n > 0:
+ 34         display()
+ 35         decrement() # Error
+ 36          
+ 37 countdown(3)
+ 38 #---------------------------------------- 
+ 39 def countdown(start):
+ 40     n = start
+ 41     def display():
+ 42         print (f'T-minus {n}')
+ 43          
+ 44     def decrement():
+ 45         nonlocal n
+ 46         n -= 1
+ 47          
+ 48     while n > 0:
+ 49         display()
+ 50         decrement() # Error
+ 51          
+ 52 countdown(3)
+```
+
+__6.lambda 함수__
+
+ - lambda 는 1줄 함수이다. 다른 프로그래밍 언어에서는 익명 함수라고도 부른다.
+ - 프로그램 내에서 함수를 재사용 하지 않으려는 경우 lambda 함수를 쓸 수 있다. 
+ - 일반 함수와 형태도 비슷하고 비슷하게 작동. 
+   * format : lambda (인자) : (return)
+
+```python
+  1 add = lambda x, y : x + y
+  2 # 아래 함수와 동일 
+  3 # def add(x, y):
+  4 #    return x + y 
+```
+
+ - 언제 쓰면 편할까? 
+   * sorting 할 때 사용하면 편하다.
+
+```python
+  8 a = [(1, 2), (4, 1), (9, 10), (13, -3)]
+  9 a.sort(key=lambda x: x[1])
+ 10 print (a)
+ 11 # sort by second value 
+```
+ 
+ - 주의사항
+   * 람다에서 사용한 x 값이 실행 시간에 달라지는 변수이다. 
+   * default parameter가 아니라 전역 변수일 뿐이다. 
+   * 함수를 정의할 때 특정 값을 고정하고 싶으면, 디폴트 parameter로 지정하면 된다. (02:38) 
+```python
+ 14 x = 10
+ 15 a = lambda y : x + y
+ 16 x = 20
+ 17 b = lambda y : x + y
+ 18  
+ 19 print ("\nlambda function1")
+ 20 print (a(10)) # output : 30
+ 21 print (b(10)) # output : 30
+ 22  
+ 23 #----------------------------------------
+ 24 x = 10
+ 25 a = lambda y, x=x : x + y
+ 26 x = 20
+ 27 b = lambda y, x=x : x + y
+ 28  
+ 29 print ("\nlambda function2")  
+ 30 print (a(10)) # output : 30
+ 31 print (b(10)) # output : 30
+```
