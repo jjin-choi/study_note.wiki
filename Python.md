@@ -163,7 +163,7 @@ __5. 유효 범위 (scope)__
    * unboundLocalError : local variable 'n' referenced before assignment 
    * 그런데 ! 바깥쪽 함수에서 정의된 지역 변수 값을 안쪽 함수에서 다시 할당하는 방법이 있다. 
    * 바로 nonlocal 을 사용하면 된다. 
-   * nonlocal 은 가장 가까운 바깥쪽 함수에서 정의된 지역 변수를 묶는다. 
+   * nonlocal 은 자기 scope 밖의 가장 가까운 바깥쪽 함수에서 정의된 지역 변수를 묶는다. 
 
 ```python
  12 #---------------------------------------- 
@@ -272,8 +272,85 @@ __6.lambda 함수__
    * 함수의 주석은 함수의 __annotations__에 저장된다. 
 
 
-__7.closer 와 decorator__
+__7.closure 와 decorator__
 
- - closer
-   * closer란? 
+ - closure
+   * closure 란? 
    * 함수가 데이터로 취급될 때는 함수가 정의된 곳의 주변 환경 정보가 함께 저장된다. 
+   * 함수가 return 할 때 자기 내부에 있는 함수를 호출하는 경우
+   * 함수를 구성하는 문장과 실행 환경을 함께 묶은 것을 closure 라고 한다. 
+   * 이 예시에서는 mul_add 가 closure, 울타리 안에 있는 값 이라는 의미
+   * 함수를 한 번 호출하면 그 안의 closure 가 계속 유지되며 다시 호출 시 또 다른 closure 가 생성된다. 
+   * closure 내부에 __closure__ 에 free variable (지역 변수) 이 저장되어 있다. 
+
+```python3
+  1 def calc():
+  2     a = 3
+  3     b = 5
+  4  
+  5     def mul_add(x):
+  6         return a * x + b
+  7     return mul_add
+  8  
+  9 c = calc()
+ 10 print (c(1), c(2), c(3), c(4))
+ 11  
+ 12  
+ 13 print (c.__closure__)
+ 14 print (c.__closure__[0].cell_contents)
+ 15 print (c.__closure__[1].cell_contents)  
+```
+ - 구현이 간단한 수식인 경우 람다를 이용하여 클로저를 사용할 수 있다. 내부 함수를 직접 호출할 일이 없으므로 이름이 없어도 된다. 
+
+```python
+ 18 def calc():
+ 19     a = 3
+ 20     b = 5
+ 21      
+ 22     return lambda x: a * x + b 
+ 23      
+ 24 c = calc()
+ 25 print (c(1), c(2), c(3), c(4))
+ 26      
+ 27      
+ 28 print (c.__closure__)
+ 29 print (c.__closure__[0].cell_contents)
+ 30 print (c.__closure__[1].cell_contents)
+ 31      
+```
+
+ - 클로저 내부에서 정의한 변수에 접근도 가능하다. 
+   1) nonlocal 선언으로 내부 변수를 수정하는 함수를 작성
+   2) 접근 메소드를 클로저 함수에 붙여 마치 인스턴스 메소드인 것처럼 동작하는 것  
+   * n의 값은 closure에 들어있고, property의 함수들은 dict 형태로 저장되어 있다. 
+
+
+```python
+ 33 def sample():
+ 34     n = 0
+ 35  
+ 36     def func():
+ 37         print ('n = ', n)
+ 38  
+ 39     def get_n():
+ 40         return n
+ 41  
+ 42     def set_n(value):
+ 43         nonlocal n
+ 44         n = value
+ 45  
+ 46     func.get_n = get_n
+ 47     func.set_n = set_n
+ 48     return func
+ 49  
+ 50  
+ 51 if __name__ == '__main__':
+ 52     f = sample()
+ 53     f()
+ 54  
+ 55     n = 0
+ 56     f.set_n(10)
+ 57  
+ 58     f()
+ 59     print(f.get_n()) 
+```
