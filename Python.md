@@ -236,7 +236,8 @@ __6.lambda 함수__
  - 주의사항
    * 람다에서 사용한 x 값이 실행 시간에 달라지는 변수이다. 
    * default parameter가 아니라 전역 변수일 뿐이다. 
-   * 함수를 정의할 때 특정 값을 고정하고 싶으면, 디폴트 parameter로 지정하면 된다. (02:38) 
+   * 함수를 정의할 때 특정 값을 고정하고 싶으면, 디폴트 parameter로 지정하면 된다.
+
 ```python
  14 x = 10
  15 a = lambda y : x + y
@@ -257,3 +258,22 @@ __6.lambda 함수__
  30 print (a(10)) # output : 30
  31 print (b(10)) # output : 30
 ```
+
+ - list comprehension
+   * ex) func = [lambda x: x+n for n in range(5)]
+   *   → func = [lambda x, n=n : x+n for n in range(5)]
+   * n 값이 변할 것이라고 기대 하지만 람다 함수는 가장 마지막 값을 사용한다. 
+   * n 값을 함수를 정의하는 시점의 값으로 고정해놓고 사용한다. 
+
+ - 함수 인자에 meta data 넣기
+   * ex) def add(x:int, y:int) -> int:
+   * help(add) 혹은 add.__annotations__ 이용해서 볼 수 있음 
+   * 인자에 정보를 추가해서 다른 사람이 함수를 어떻게 사용하는지 알 수 있도록 한다. 
+   * 함수의 주석은 함수의 __annotations__에 저장된다. 
+
+
+__7.closer 와 decorator__
+
+ - closer
+   * closer란? 
+   * 함수가 데이터로 취급될 때는 함수가 정의된 곳의 주변 환경 정보가 함께 저장된다. 
