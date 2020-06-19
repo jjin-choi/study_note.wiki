@@ -902,19 +902,6 @@ __2. RB Tree insert rule__
  + 부모가 RED, 삼촌도 RED 이면 color flip 만 한다. 
  + 부모가 RED 이면 color flip 과 rotate 한다. 
 
-__3. RB Tree insert function code__
-
-```c
-  1 #include <stdio.h>   
-  2 #include <stdlib.h>
-  3 #include "rbtree.h"
-  4  
-  5 typedef struct
-  6 {
-  7     int sid;
-
-```
-
 __4. RB Tree insert code__
 
 
