@@ -902,8 +902,20 @@ __2. RB Tree insert rule__
  + 부모가 RED, 삼촌도 RED 이면 color flip 만 한다. 
  + 부모가 RED 이면 color flip 과 rotate 한다. 
 
-__3. RB Tree insert function__
- + 
+__3. RB Tree insert function code__
+
+```c
+  1 #include <stdio.h>   
+  2 #include <stdlib.h>
+  3 #include "rbtree.h"
+  4  
+  5 typedef struct
+  6 {
+  7     int sid;
+
+```
+
+__4. RB Tree insert code__
 
 
 § Augment Tree
@@ -934,3 +946,6 @@ __1. Intro__
 __1. Intro__
  - flexible array 를 pointer로 잡아서, 동적으로 memory 할당
  - 
+
+
+https://github.com/imguru-mooc/opensource-datastructure-algorithm
