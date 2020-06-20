@@ -607,3 +607,41 @@ __13. reverse 순환 및 상태를 가진 generator__
 __14. iterator & generator__
 
  - list 인 경우 slice 가능하지만 generator 는 [:] 가 되지 않음 (TypeError : 'generator' object is not subscriptable)
+   * 이를 지원하는게 itertools ! 
+
+```python
+  1 import itertools
+  2      
+  3 for x in itertools.islice(c, 10, 20):
+  4     print (x) 
+```
+
+ - 순환 객체 첫 번째 부분 건너뛰기
+
+```python
+  1 from itertools import dropwhile
+  2 with open("debug.log") as f:
+  3     for line in dropwhile(lambda line: line.startswith('#'), f):
+  4         print (line)
+```
+
+ - enumerate(list) 사용하면 (index, value) 를 return 해줌 
+   * enumerate(list, 1) 이라고 하면 1부터 index 시작
+
+ - zip (x, y) 라고 하면 x 와 y의 똑같은 index를 동시 순환 
+   * x와 y의 개수가 맞지 않는 경우에는 항상 짧은 쪽으로 순회한다. 
+   * 만약 긴 쪽으로 순회하기를 원한다면, zip_longest 를 사용하면 된다. 
+
+```python
+  6 a = [1, 2, 3]
+  7 b = ['w', 'x', 'y', 'z']
+  8      
+  9 from itertools import zip_longest
+ 10 for i in zip(a, b):
+ 11     print (i)
+ 12      
+ 13 for i in zip_longest(a, b):
+ 14     print (i)     
+```
+
+__15. 코루틴?__
