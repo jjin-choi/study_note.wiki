@@ -407,3 +407,33 @@ __8. decorator__
  17 big_number(7) 
 ```
 
+ - Tracer tool (어떤 함수가 호출되었는지 다 로그로 남기고 싶을 때)
+   * enable_tracing 을 True / False 로 해두어, tracing 을 할지 말지를 결정할 수 있다.
+
+```python
+  1 enable_tracing = True
+  2              
+  3 if enable_tracing:
+  4     debug_log = open("debug.log", "w")
+  5              
+  6 def trace(func):
+  7     if enable_tracing:
+  8         def callf(*args, **kwargs):
+  9             debug_log.write("\n\n--------------------------------------------")
+ 10             debug_log.write(f"\nCalling {func.__name__} : {args} {kwargs}\n")                                                                                                                                 
+ 11             r = func(*args, **kwargs)
+ 12             debug_log.write(f"{func.__name__} returned {r}\n")
+ 13             debug_log.write("--------------------------------------------\n\n")
+ 14              
+ 15             return r
+ 16         return callf
+ 17     else:    
+ 18         return func
+ 19              
+ 20 @trace       
+ 21 def square(x):
+ 22     return x * x
+ 23              
+ 24 square(100) 
+```
+
