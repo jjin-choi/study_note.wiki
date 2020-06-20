@@ -546,4 +546,29 @@ __12. iterator & generator__
  16         yield self                                                                                                                                                                                            
  17         for c in self:
  18             yield from c.depth_first()
+ 19          
+ 20          
+ 21 if __name__ == '__main__':
+ 22     root = Node(0)
+ 23     child1 = Node(1)
+ 24     child2 = Node(2)
+ 25          
+ 26     root.add_child(child1)
+ 27     root.add_child(child2)
+ 28          
+ 29     child1.add_child(Node(3))
+ 30     child1.add_child(Node(4))
+ 31     child2.add_child(Node(5))
+ 32          
+ 33     for ch in root.depth_first():
+ 34         print (ch)
+ 35          
+ 36     # g = root.depth_first()
+ 37     # while True : 
+ 38     #    ch = next(g)
+ 39     #    print (ch, end = '')
+ 40     #    
+ 41     #    it = iter(self)
+ 42     #    while True: 
+ 43     #        ch = next(g)
 ```
