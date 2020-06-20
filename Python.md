@@ -409,6 +409,7 @@ __8. decorator__
 
  - Tracer tool (어떤 함수가 호출되었는지 다 로그로 남기고 싶을 때)
    * enable_tracing 을 True / False 로 해두어, tracing 을 할지 말지를 결정할 수 있다.
+   * 지금은 사용법 정도만.. ! 
 
 ```python
   1 enable_tracing = True
@@ -420,7 +421,7 @@ __8. decorator__
   7     if enable_tracing:
   8         def callf(*args, **kwargs):
   9             debug_log.write("\n\n--------------------------------------------")
- 10             debug_log.write(f"\nCalling {func.__name__} : {args} {kwargs}\n")                                                                                                                                 
+ 10             debug_log.write(f"\nCalling {func.__name__} : {args} {kwargs}\n")
  11             r = func(*args, **kwargs)
  12             debug_log.write(f"{func.__name__} returned {r}\n")
  13             debug_log.write("--------------------------------------------\n\n")
@@ -437,3 +438,31 @@ __8. decorator__
  24 square(100) 
 ```
 
+__9. Iterator__
+
+ - 반복자 : 순환 가능한 아이템에 접근할 때 for 순환문을 사용하고 싶지 않다면 !? iterator 사용하면 된다. 
+   * with : context manager (나중에 공부하기로..)
+   * next는 iterator 를 사용하였음. 
+   * 이 예제에서는 더 이상 next를 할 수 없을 때 예외가 발생하게 되고 이 때 StopIteration 
+
+```python
+  1 with open("debug.log") as f : # f = open("passwd")  
+  2     try:
+  3         while True:
+  4             line = next(f)
+  5             print(line)
+  6     except StopIteration:
+  7         pass
+```
+
+ - 함수 iter (iterator의 약자) 
+   * it 는 python 에서는 reference (c에서는 pointer) 가 된다. 
+   * iter은 list 이나 file 이든 어떤 container가 오든지 sequential 하면 순차적으로 이동하는 reference 가 되며 이게 가능한 container를 iterable container 라고 부르며 실제로 이동하는 이 reference를 iterator 라고 부른다. 
+
+```python  
+ 10 items = [1, 2, 3]  # list 
+ 11 it = iter(items)   # print (it) : <list_iterator object at ...>
+ 12 print (next(it))
+ 13 print (next(it))
+ 14 print (next(it))
+```
