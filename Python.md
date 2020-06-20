@@ -466,3 +466,46 @@ __9. Iterator__
  13 print (next(it))
  14 print (next(it))
 ```
+
+__10. Delegating 순환__
+
+ - __[func]__ : special function
+ - 아래 예시에서 root Node 의 _children list에 각각 child1 child2 를 append 한다. 
+   * python 에서는 tree 라는 구조체가 없기 때문에 이를 list 로 가지고 만들어 준 것 
+   * for ch in root 이란, 아래 주석처리된 while문과 동일하다
+   * 또한 print (객체) 이렇게 해주면, 
+
+```python
+  1 class Node:
+  2     def __init__(self, value):
+  3         self._value = value
+  4         self._children = []
+  5          
+  6     def __repr__(self):
+  7         return f'Node({self._value})'
+  8          
+  9     def add_child(self, node):
+ 10         self._children.append(node)
+ 11          
+ 12     def __iter__(self):
+ 13         # iter(n1) == n1.__iter__()
+ 14         return iter(self._children) 
+ 15          
+ 16          
+ 17 if __name__ == '__main__':
+ 18     root = Node(0)
+ 19     child1 = Node(1)
+ 20     child2 = Node(2)
+ 21          
+ 22     root.add_child(child1)
+ 23     root.add_child(child2)
+ 24          
+ 25     for ch in root:
+ 26         print (ch)
+ 27          
+ 28     # --- for loop ---
+ 29     # it = iter(root)
+ 30     # while True:
+ 31     #    ch = next(it)
+ 32     #    print (ch)
+```
