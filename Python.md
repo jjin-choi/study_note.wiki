@@ -400,7 +400,7 @@ __8. decorator__
  10         return result
  11     return new_func
  12                   
- 13 @make_func_checker                                                                                                                                                                                            
+ 13 @make_func_checker 
  14 def big_number(n):
  15     return n ** n ** n
  16 # big_number = make_time_checker(big_number)                  
@@ -543,7 +543,7 @@ __12. iterator & generator__
  13         return iter(self._children)
  14          
  15     def depth_first(self):
- 16         yield self                                                                                                                                                                                            
+ 16         yield self    
  17         for c in self:
  18             yield from c.depth_first()
  19          
@@ -572,3 +572,7 @@ __12. iterator & generator__
  42     #    while True: 
  43     #        ch = next(g)
 ```
+
+__13. reverse 순환__
+ 
+ - (03:30)
