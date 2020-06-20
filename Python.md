@@ -360,6 +360,25 @@ __8. decorator__
  - 이 예시에서는 func 이 지역변수, 즉 closure의 환경이 된다. 
    * make_func_alarm 에서 func 이라는 인자가 들어오는데, 이 함수 호출이 끝나면 func 은 사라지지만 closure 에는 남아있다. 
    * 따라서 함수를 인자로 받아서, 함수 전후에 새로운 기능을 추가한 함수를 만들 수도 있다. !
-   * make_func_alarm 이 decorator 가 된다. (05:02)
+   * make_func_alarm 이 decorator 가 된다.
+
+```python
+  1 def big_number(n):                   
+  2     return n ** n ** n
+  3  
+  4 def make_func_alarm(func):
+  5  
+  6     def new_func(*args, **kwargs):
+  7         print (" function start ! ")
+  8         result = func(*args, **kwargs)
+  9         print (" function end ! ")
+ 10         return result
+ 11  
+ 12     return new_func
+ 13  
+ 14 new_func = make_func_alarm(big_number)
+ 15 new_func(6)
+```
+ - debugging 용으로도 좋다. 
 
 
