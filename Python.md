@@ -528,5 +528,22 @@ __12. iterator & generator__
    * root - left - right 로 순회하는 pre order traverse 알고리즘이 된다. (root 부터 방문하는 것) 
 
 ```python
-
+  1 class Node:
+  2     def __init__(self, value):
+  3         self._value = value
+  4         self._children = []
+  5          
+  6     def __repr__(self):
+  7         return f' :: Node({self._value}) ::'
+  8          
+  9     def add_child(self, node):
+ 10         self._children.append(node)
+ 11          
+ 12     def __iter__(self):
+ 13         return iter(self._children)
+ 14          
+ 15     def depth_first(self):
+ 16         yield self                                                                                                                                                                                            
+ 17         for c in self:
+ 18             yield from c.depth_first()
 ```
