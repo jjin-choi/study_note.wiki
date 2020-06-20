@@ -573,6 +573,37 @@ __12. iterator & generator__
  43     #        ch = next(g)
 ```
 
-__13. reverse 순환__
+__13. reverse 순환 및 상태를 가진 generator__
  
- - (03:30)
+ - deque 는 list와 비슷하지만 왼쪽 오른쪽에서 삽입 가능 (stack, queue 로도 사용가능)
+ - 객체 자체에 for .. in .. 을 사용하면 객체 내부의 __iter__ 함수를 타게 된다. (없으면 기본 iter 함수 동작)
+ - generator 상태는 현재 line 수, max 를 가지고 있게 된다. 
+
+```python
+ 30 from collections import deque
+ 31                  
+ 32 class linehistory:
+ 33     def __init__(self, lines, histlen=3):
+ 34         self.lines = lines
+ 35         self.history = deque(maxlen=histlen)
+ 36                  
+ 37     def __iter__(self):
+ 38         for lineno, line in enumerate(self.lines, 1):
+ 39             self.history.append((lineno, line))
+ 40             yield line
+ 41                  
+ 42     def clear(self):
+ 43         self.history.clear()
+ 44                  
+ 45 with open('debug.log') as f:
+ 46     lines = linehistory(f)
+ 47                  
+ 48     for line in lines:
+ 49         if 'python' in line:
+ 50             for lineno, hline in lines.history:
+ 51                 print (f'{lineno} : {hline}') 
+```
+
+__14. iterator & generator__
+
+ - list 인 경우 slice 가능하지만 generator 는 [:] 가 되지 않음 (TypeError : 'generator' object is not subscriptable)
