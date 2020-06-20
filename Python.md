@@ -379,6 +379,31 @@ __8. decorator__
  14 new_func = make_func_alarm(big_number)
  15 new_func(6)
 ```
- - debugging 용으로도 좋다. 
+ - 여기서 line 14 와 line 15 가 번거롭다. 
+   * 안에 있는 closure를 받아서 다시 한번 호출해줘야 하는 번거로움이 있어, python 에서는 이를 자동으로 해주는 macro 가 있다. 
+ - @를 사용하자 ! 
+   * @make_time_checker 문법은 decorator
+   * make_time_checker 라는 함수에다가 big_number를 넘긴 형태 
+   * 즉 어떤 함수 위쪽에 @__ 를 써준다는 것은, 그 함수를 decorator에 넘겨주겠다는 의미. 
+   * 실제로는 위 코드와 동일한 역할을 해준다. 
 
+```python
+  1 import time       
+  2                   
+  3 def make_func_checker(func):
+  4                   
+  5     def new_func(*args, **kwargs):
+  6         start_time  = time.perf_counter()
+  7         result      = func(*args, **kwargs)
+  8         end_time    = time.perf_counter() 
+  9         print ("runtime : ", end_time - start_time)
+ 10         return result
+ 11     return new_func
+ 12                   
+ 13 @make_func_checker                                                                                                                                                                                            
+ 14 def big_number(n):
+ 15     return n ** n ** n
+ 16 # big_number = make_time_checker(big_number)                  
+ 17 big_number(7) 
+```
 
