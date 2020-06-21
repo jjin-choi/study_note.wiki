@@ -644,4 +644,48 @@ __14. iterator & generator__
  14     print (i)     
 ```
 
-__15. 코루틴?__
+__15. coroutine__
+
+ - generator 중 하나
+ - generator 에서 yield는 왼쪽에 아무것도 없어서, 함수가 이 지점에 도착하면 n 이라는 것을 반대쪽에 양보하고 제어권이 멈추었는데, 코루틴에서는 즉시 제어권을 양보 yield의 방향이 R value로 가있음. 
+   * 위에서의 yield 는 data를 넘겨주는 구조였다면, 지금의 yield 는 data를 받아주는 구조.
+   * 끝내기 위해서는 close 라는 함수가 있음
+
+```python
+  1 def receiver():
+  2     print ("Ready to receive")
+  3  
+  4     while True:
+  5         n = yield
+  6         print (f"Got {n}")
+  7  
+  8 r = receiver()
+  9 print (r)
+ 10  
+ 11 next(r)                                                                                                                                                                                                       
+ 12 r.send(1)
+ 13 r.send(2)
+ 14 r.send("Hello")
+```
+ - coroutine 과 decorator (next를 자동으로 해 주는 역할) 를 같이 써주면 좋다. 
+   * close 이후에도 send 를 하면 generator 가 이미 stop 조건을 만난 뒤이기 때문에 StopIteration 에러 발생한다. 
+
+```python
+ 16 def coroutine(func):
+ 17     def start (*args, **kwargs):
+ 18         g = func(*args, **kwargs)
+ 19         next (g)
+ 20         return g
+ 21     return start
+ 22      
+ 23 @coroutine
+ 24 def receiver():
+ 25     print ("\nReady to receive")                                                                                                                                                                              
+ 26     while True:
+ 27         n = yield
+ 28         print (f"Got {n}")
+ 29      
+ 30 receiver()
+ 31 r.send("coroutine with decorator")
+ 32 r.close()
+```
