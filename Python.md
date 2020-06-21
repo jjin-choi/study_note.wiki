@@ -662,7 +662,7 @@ __15. coroutine__
   8 r = receiver()
   9 print (r)
  10  
- 11 next(r)                                                                                                                                                                                                       
+ 11 next(r) 
  12 r.send(1)
  13 r.send(2)
  14 r.send("Hello")
@@ -680,7 +680,7 @@ __15. coroutine__
  22      
  23 @coroutine
  24 def receiver():
- 25     print ("\nReady to receive")                                                                                                                                                                              
+ 25     print ("\nReady to receive")        
  26     while True:
  27         n = yield
  28         print (f"Got {n}")
@@ -689,3 +689,48 @@ __15. coroutine__
  31 r.send("coroutine with decorator")
  32 r.close()
 ```
+
+ - generator 와 coroutine 을 함께 쓰면 pipe 역할을 하게 된다. 
+   * ps -ef | grep ls | wc -l 이런 pipe !
+   * code 는 reference 에서 참고하기 (1.16) 
+
+
+§ 클래스와 객체
+===============
+
+__1. 인스턴스의 문자열 표현식__
+ 
+ - 인스턴스의 문자열 표현식을 바꾸려면 __str__() 와 __repr__() 메소드를 정의한다. 
+   * 객체를 출력할 경우 기본적으로는 __st__() 함수가 호출된다. 
+   * !r 은 기본값으로 __repr__() 함수가 호출된다.
+   * { } 기본값으로 __str__() 함수가 호출된다. 
+   * __repr__() 함수는 객체를 선언했을 때 형태 그대로를 만들어야 함.
+   * 나중에 eval(repr(x)) == x 와 같은 text를 만드는 것이 표준이다. 
+
+```python
+  1 class Pair:
+  2     def __init__(self, x, y):
+  3         self.x = x
+  4         self.y = y
+  5  
+  6     def __repr__(self):
+  7         return f'Pair ({self.x!r}, {self.y!r})'
+  8  
+  9     def __str__(self):
+ 10         return f'({self.x}, {self.y})'
+ 11  
+ 12 p = Pair(3, 4)
+ 13 print (p)  
+```
+
+__2. 객체의 콘텍스트 관리 프로토콜 (with) 지원__
+
+ - 객체가 context management protocal (with) 을 지원하게 구현
+   * with 문 만나면 __enter__() 메소드가 호출
+   * with 문 빠져 나갈때는 __exit__() 메소드가 호출
+
+ - user 가 필요할 때만 socket을 만들기 위해 LazyConnection class를 만들어보자. 
+   * with c as s : 를 하면 __enter__() 의 return 값이 as s 로 return 된다. 
+   * with 내부의 코드 (context) 가 정상 종료 되었거나 비정상 종료 되었더라도 반드시 실행되어야 하는 경우에는 with 로 하면 된다. 
+
+   
