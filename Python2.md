@@ -64,7 +64,70 @@ __4. 관리 속성 만들기__
    * 함수 내부에서 사용되는 변수에는 _를 붙여서 사용한다. 
    * python 에서는 접근 지정자 (private, public) 이 없기 때문에 getter setter 을 사용할 필요가 없음. 
    * @는 decorator 이고 property 함수에 getter, setter를 넘겨주면 된다. 
+   * property 라는 객체가 존재하고, 여기에 first_name 을 넣어서 다시 first_name 으로 받아온 것을 first_name.setter에 집어넣은 걸 다시 first_name 으로 넣어줌 
 
+ - property 객체 이름에다가 setter를 집어 넣어주면 된다. 
+   * @first_name.setter 로 데코레이터를 지정하면 해당 속성을 변경하려 할 때 자동으로 호출된다. 
+   * 이 때 타입을 검사할 수 있고 문자열이 아닌 경우 예외를 던진다.
+
+```python
+  1 class Person:
+  2     def __init__(self, first_name):
+  3         self.first_name = first_name
+  4      
+  5     @property
+  6     def first_name(self):
+  7         return self._first_name
+  8      
+  9     '''
+ 10     def first_name(self):
+ 11         return self._first_name
+ 12      
+ 13     first_name = property(get_first_name)
+ 14     '''
+ 15      
+ 16     @first_name.setter
+ 17     def first_name(self, value):
+ 18         if not isinstance(value, str):
+ 19             raise TypeError('Expected a string')
+ 20         self._first_name = value
+ 21      
+ 22     '''
+ 23     first_name = first_name.setter(set_first_name)
+ 24     '''  
+ 25      
+ 27 if __name__ == '__main__':
+ 28     a = Person('Guido')
+ 29     print(a.first_name)
+ 30      
+ 31     a.first_name = 'Dave'
+ 32     print(a.first_name)
+ 33      
+ 34     try:
+ 35         a.first_name = 42
+ 36     except TypeError as e:
+ 37         print (e)                                             
+```
+
+__5. 부모 클래스의 메소드 호출__
+
+ - 부모의 메소드를 호출하려면 super() 함수를 사용한다. 
+
+```python
+  1 class A:
+  2     def spam(self):
+  3         print ('A.spam')
+  4         
+  5 class B(A):
+  6     def spam(self):
+  7         print ('B.spam')
+  8         super().spam()                                                                                                                                                                                        
+  9         
+ 10         
+ 11 if __name__ == '__main__':
+ 12     b = B()
+ 13     b.spam()
+```
 
 
 
