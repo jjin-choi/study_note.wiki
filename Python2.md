@@ -171,9 +171,10 @@ __5. 부모 클래스의 메소드 호출__
   9     def __setattr__(self, name, value):
  10         print (f"Proxy.__setattr__(name = {name}, value = {value})")
  11         if name.startswith('_'):
- 12             super().__setattr__(name, value)
- 13         else:
- 14             setattr(self._obj, name, value)
+ 12             # 내 함수는 이미 오버라이딩 되었기 때문에 부모쪽에 있는 __setattr__ 을 사용해주면 된다. 
+ 13             super().__setattr__(name, value)
+ 14         else:
+ 15             setattr(self._obj, name, value)
  16      
  17 if __name__ == '__main__':
  18     class A:
@@ -210,6 +211,77 @@ should be 37 :  37
 should be 37 :  37
 ```
 
+ - 다이아몬드 상속
+   * 아래 코드처럼 C 에서 부모를 각각 호출하면 base 의 초기화가 2번 초기화 되어버린다. 
+
+```python
+  1 class Base:
+  2     def __init__(self):
+  3         print ('Base.__init__')
+  4      
+  5 class A(Base):
+  6     def __init__(self):
+  7         Base.__init__(self)
+  8         print ('A.__init__')
+ 10 class B(Base):
+ 11     def __init__(self):
+ 12         Base.__init__(self)
+ 13         print ('B.__init__')
+ 14      
+ 15 class C(A,B):
+ 16     def __init__(self):
+ 17         A.__init__(self)
+ 18         B.__init__(self)
+ 19         print ('C.__init__')
+ 20      
+ 21 if __name__ == '__main__':
+ 22     c = C() 
+```
+
+ - C.__mro__ 라는 멤버가 있다. (method resolution order) 
+   * super가 부모쪽을 호출을 할 때 어떤 경로로 호출할지에 대한 order 
+   * python 에서는 base를 한번만 호출해주기 위한 방법이 필요한데, 바로 super()를 사용하면 된다. 
+
+```python
+  1 class Base:
+  2     def __init__(self):
+  3         print ('Base.__init__')
+  4          
+  5 class A(Base):
+  6     def __init__(self):
+  7         #Base.__init__(self)
+  8         super().__init__()
+  9         print ('A.__init__')
+ 10          
+ 11 class B(Base):
+ 12     def __init__(self):
+ 13         #Base.__init__(self)
+ 14         super().__init__()
+ 15         print ('B.__init__')
+ 16          
+ 17 class C(A,B):
+ 18     def __init__(self):
+ 19         #A.__init__(self)
+ 20         #B.__init__(self)
+ 21         super().__init__()                                                                                                                                                                                    
+ 22         print ('C.__init__')
+ 23    
+ 24          
+ 25 if __name__ == '__main__':
+ 26     c = C()
+ 27     print (C.__mro__)
+``` 
+
+   * C 위에 부모가 A 위에 부모가 B 위에 부모가 Base 인 것. 
+   * 왜 A 위에 부모가 B 이지 ? 
+   * C 가 상속된 순서대로 super 를 결정한다. (class C(A, B) :  라고 했기 때문에 C의 부모는 A, B) 
+
+```python
+# output
+(<class '__main__.C'>, <class '__main__.A'>, <class '__main__.B'>, <class '__main__.Base'>, <class 'object'>)
+```
+
+(30:14)
 
 
 
