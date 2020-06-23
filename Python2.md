@@ -121,13 +121,127 @@ __5. 부모 클래스의 메소드 호출__
   5 class B(A):
   6     def spam(self):
   7         print ('B.spam')
-  8         super().spam()                                                                                                                                                                                        
+  8         super().spam()    
   9         
  10         
  11 if __name__ == '__main__':
  12     b = B()
  13     b.spam()
 ```
+
+ - super()는 일반적으로 __init__() 메소드에서 부모를 제대로 초기화 하기 위해 사용된다.
+
+```python
+ 16 class A: 
+ 17     def __init__(self):
+ 18         print ('\nA.__init__() : ', end='')
+ 19         self.x = 0
+ 20          
+ 21 class B(A):
+ 22     def __init__(self):
+ 23         super().__init__()
+ 24         print ('\nB.__init__() : ', end='')
+ 25         self.y = 1     
+ 26          
+ 27 if __name__ == '__main__':
+ 28     b = B()
+ 29     print (b.x, b.y)
+```
+
+ - proxy 대리자 디자인 pattern ... 
+   * python 의 특별 메소드를 오버라이드한 코드에서 super()를 사용하기도 한다. 
+   * __getattr__(self, name): 자신에게 없는 속성을 접근 했을 때 호출됨. 그 때 그 속성 (변수) 이름이 name 으로 전달된다. 
+   * 자신에게 있는 속성에 접근했을 때에는 __getattr__에는 접근하지 않음. 자기가 포함하고 있는 멤버인 _obj 에 접근할때에는 호출되지 않음. 
+   * 아래 코드에서 p는 a와 똑같은 역할을 하고 있게 된다. 
+   * get 으로 꺼내오는 건 Proxy 가 할 수 있는데 과연 set 도 가능할까 ? 
+
+   * __setattr__(self, name, value): 자신에게 있거나 없는 경우 호출됨. 즉 무조건 호출됨 ! 
+   * __setattr__() 구현에 이름 확인이 들어 있다. 만약 이름이 밑줄로 시작하면 super()를 사용해서 __setattr__() 의 원래 구현을 호출한다. 
+
+
+```python
+  1 class Proxy:
+  2     def __init__(self, obj):
+  3         self._obj = obj
+  4      
+  5     def __getattr__(self, name):
+  6         print (f"Proxy.__getattr__(name = {name})")
+  7         return getattr(self._obj, name)
+  8      
+  9     def __setattr__(self, name, value):
+ 10         print (f"Proxy.__setattr__(name = {name}, value = {value})")
+ 11         if name.startswith('_'):
+ 12             super().__setattr__(name, value)
+ 13         else:
+ 14             setattr(self._obj, name, value)
+ 16      
+ 17 if __name__ == '__main__':
+ 18     class A:
+ 19         def __init__(self, x):
+ 20             self.x = x
+ 21         def spam(self):
+ 22             print ("A.spam")
+ 25     a = A(42)
+ 26     p = Proxy(a)
+ 27      
+ 28     print (p.x)
+ 29     print (p._obj)
+ 30     print (p.spam())
+ 31      
+ 32     p.x = 37
+ 33     print ('should be 37 : ', p.x)
+ 34     print ('should be 37 : ', a.x)          
+```
+
+
+```python
+# output
+''' 맨 처음에 __init__ 함수에서 _obj 를 set 할 때에도 __setattr__ 이 호출된다. 
+Proxy.__setattr__(name = _obj, value = <__main__.A object at 0x7f863c9e4668>)
+Proxy.__getattr__(name = x)
+42
+<__main__.A object at 0x7f863c9e4668>
+Proxy.__getattr__(name = spam)
+A.spam
+None
+Proxy.__setattr__(name = x, value = 37)
+Proxy.__getattr__(name = x)
+should be 37 :  37
+should be 37 :  37
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
