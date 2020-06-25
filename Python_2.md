@@ -275,21 +275,94 @@ should be 37 :  37
    * C 위에 부모가 A 위에 부모가 B 위에 부모가 Base 인 것. 
    * 왜 A 위에 부모가 B 이지 ? 
    * C 가 상속된 순서대로 super 를 결정한다. (class C(A, B) :  라고 했기 때문에 C의 부모는 A, B) 
+   * 함수를 찾는 순서가 C.__mro__ 
 
 ```python
 # output
 (<class '__main__.C'>, <class '__main__.A'>, <class '__main__.B'>, <class '__main__.Base'>, <class 'object'>)
 ```
 
-(30:14)
+__6. 서브클래스에서 프로퍼티 확장__
+
+ - deleter
+   * property 가 del 로 지워지려고 할 때 호출되는 함수
+
+ - 서브 클래스에서, 부모 클래스에 정의한 프로퍼티의 기능을 확장 하고 싶을 때 
+   * super() 괄호 안에는 사실 self 로 호출된다. 
+   * getter 에서는 생략해도 되는데 setter 와 deleter 에서는 생략하면 에러가 발생한다. 
+   * super(SubPerson, XX) XX 자리에는 자식 클래스의 타입이나 인스턴스 타입을 넣을 수 있다. 
+   * XX 자리에 넣는 값은, 부모에 있는 class 변수인지, instance 변수인지에 따라 다르다. 
+   * class 변수에 접근하려고 할 때에는 class type을 반드시 지정해야 한다. (???)
+   * 부모 메소드에 도달하기 위한 유일한 방법은, 인스턴스 변수가 아닌 클래스 변수로 접근해야 한다. 
+   * super(SubPerson, **SubPerson**) 이런 식으로 ... 
 
 
+ - property 를 보면, 
+   * name = property(name) <- property 의 객체일 뿐, self.name 이 아니다. 
+   * 즉 name 은 class 변수이다. 
 
+```python
+  1 class Person:                                         
+  2     def __init__(self, name):                         
+  3         self.name = name                              
+  4                                                       
+  5     # getter                                          
+  6     @property                                         
+  7     def name(self):                                   
+  8         return self._name           
+  9      
+ 10     # setter                                          
+ 11     @name.setter                                      
+ 12     def name(self, value):                            
+ 13         if not isinstance(value, str):                
+ 14             raise TypeError("Expected a string")      
+ 15         self._name = value                            
+ 16                                                       
+ 17     # deleter                                         
+ 18     @name.deleter                                     
+ 19     def name(self):                                   
+ 20         raise AttributeError("Can't delete attribute")            
+```
 
+__7. 새로운 클래스나 인스턴스 속성 만들기__
 
+ - descripter
+   * __get__ __set__ __delete__ 를 재정의한 class 를 descripter 라고 한다. 
 
+```python 
+    def __init__(self, name):
+        self.name = name
 
+    def __get__(self, instance, cls):
+        if instance is None:
+            return self
+        else:
+            return instance.__dict__[self.name]
 
+    def __set__(self, instance, value):
+        if not isinstance(value, int):
+            raise TypeError('Expected an int')
+        instance.__dict__[self.name] = value
+
+    def __delete__(self, instance):
+        del instance.__dict__[self.name]
+
+class Point:
+    x = Integer('x')
+    y = Integer('y')
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+if __name__ == '__main__':
+    p = Point(2, 3)
+    print(p.x)
+    p.y = 5
+    try:
+        p.x = 2.3
+    except TypeError as e:
+        print(e)
+```   
 
 
 
