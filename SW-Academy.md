@@ -238,3 +238,65 @@ __제곱근__
    * 2^63 - 1 : long long 
 
  - 2^63 -1 범위가 너무 크기 때문에 기존 bsearch 를 하게 되면 오버플로우 발생
+   * 미리 범위를 살짝 찾아두는 꼼수.. 
+   * mid ^ 2 < target 으로 하지 말고 mid < target / mid 로 값을 비교하자
+
+ - (참고) 바빌로니아 법을 이용할 수 있다. 
+   * x_(n+1) = (x_n + a / x_n ) / 2 
+
+```c
+/*
+:: Root Square
+*/
+
+#include <stdio.h>
+typedef unsigned long long LL;
+
+LL bsearch(LL s, LL e, LL target)
+{
+	LL ans = target, mid;
+	while (s <= e)
+	{
+		mid = (s + e) / 2;
+
+		if (mid < target / mid)	ans = mid, s = mid + 1;
+		else					e = mid - 1;
+	}
+	return ans;
+}
+
+int main()
+{
+	freopen("input.txt", "r", stdin);
+	LL N;
+
+	scanf("%llu", &N);
+	printf ("%llu", bsearch(1, N, N));
+	return 0;
+}
+```
+
+
+§ 구현
+======
+
+__수열__
+---------------------------
+
+ - N 일의 온도가 정수 수열로 주어질 때, 연속된 K일의 온도의 합이 가장 큰 값 알아보기
+   * 1 <= K <= 100,000
+   * -100 <= 온도 <= 100
+
+ - 해결 방안
+   * prefix sum 을 psum (누적합) 에 저장
+   * 첫 K일의 합을 ans 로 가정하거나 매우 작은 값으로 설정해두고 
+   * ans = max (ans, psum[i] - psum[i-K])
+   * 이와 같은 방법을 sliding window 라고 한다. 
+
+
+__Kadane's Algorithm__
+-----------------------
+
+
+__Slicing window, Two pointer__
+-------------------------------
