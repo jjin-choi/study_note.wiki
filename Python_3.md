@@ -131,5 +131,5 @@ print(add.__wrapped__(2,3))
    * 따라서 decorator1 이 풀려서 그 안에 decorator2 부터 수행되게 된다. 
    * 단 __wrapped__ 도 원본 함수의 함수 객체를 저장하기 위해서 wraps(func) 이 필요하다. 
 
-
+(2. 메타데이터 08:04) 
 
