@@ -415,11 +415,141 @@ if __name__ == '__main__':
         print(e)
 ```
 
+ - 가변인자 뿐만 아니라 키워드 가변인자도 받기 위해서는 아래와 같이 구현한다. 
+   * args 가 field 보다 작기만 하면 됨
+ 
+```python
+class Structure:
+    _fields= []
+    def __init__(self, *args, **kwargs):
+        if len(args) > len(self._fields):
+            raise TypeError('Expected {} arguments'.format(len(self._fields)))
+
+        for name, value in zip(self._fields, args):
+            setattr(self, name, value)
+
+        # args 다음부터는 키워드 인자를 받아주면 된다. 
+        for name in self._fields[len(args):]:
+            setattr(self, name, kwargs.pop(name))
+
+        if kwargs:
+            raise TypeError('Invalid argument(s): {}'.format(','.join(kwargs)))
+        
+if __name__ == '__main__':
+    class Stock(Structure):
+        _fields = ['name', 'shares', 'price']
+
+    s1 = Stock('ACME', 50, 91.1)
+    s2 = Stock('ACME', 50, price=91.1)
+    s3 = Stock('ACME', shares=50, price=91.1)
+```
+ - 또는 extra_args 이용해서 아래와 같이 구현도 가능
+
+```python
+    _fields= []
+    def __init__(self, *args, **kwargs):
+        if len(args) != len(self._fields):
+            raise TypeError('Expected {} arguments'.format(len(self._fields)))
+       
+        for name, value in zip(self._fields, args):
+            setattr(self, name, value)
+
+        print (f"[TEST] kwargs.keys() - self._fields")
+        extra_args = kwargs.keys() - self._fields
+        for name in extra_args:
+            setattr(self, name, kwargs.pop(name))
+        if kwargs:
+            raise TypeError('Duplicate values for {}'.format(','.join(kwargs)))
+        
+if __name__ == '__main__':
+    class Stock(Structure):
+        _fields = ['name', 'shares', 'price']
+
+    s1 = Stock('ACME', 50, 91.1)
+    s2 = Stock('ACME', 50, 91.1, date='6/1/2020')
+```
+
+__10. 인터페이스, 추상 베이스 클래스 정의__
+
+ - body 가 없는 추상 함수를 만들어 보자 
+ - module : ABCMeta, abstractmethod (추상 클래스, 추상 메소드) ※ ABC : ABstraCt
+ _ 기본적으로 추상 함수가 하나라도 있는 클래스는 객체가 될 수 없음
 
 
+```python
+from abc import ABCMeta, abstractmethod
 
+class IStream(metaclass=ABCMeta):
+    @abstractmethod
+    def read(self, maxbytes=-1):
+        pass
+    @abstractmethod
+    def write(self, data):
+        pass
 
+class SocketStream(IStream):
+    def read(self, maxbytes=-1):
+        print('reading')
+    def write(self, data):
+        print('writing')
 
+def serialize(obj, stream):
+    if not isinstance(stream, IStream):
+        raise TypeError('Expected an IStream')
+    print('serializing')
+
+if __name__ == '__main__':
+    try:
+        a = IStream()
+    except TypeError as e:
+        print(e)
+
+    a = SocketStream()
+    a.read()
+    a.write('data')
+
+    serialize(None, a)
+
+    import sys
+
+    try:
+        serialize(None, sys.stdout)
+    except TypeError as e:
+        print(e)
+
+    import io
+    IStream.register(io.IOBase)
+
+    serialize(None, sys.stdout)
+```
+
+```python
+from abc import ABCMeta, abstractmethod
+
+class A(metaclass=ABCMeta):
+    # 가상 함수로 먼저 만들고 property 든 다른 decorator 를 써준다. 
+    @property
+    @abstractmethod
+    def name(self):
+        pass
+
+    @name.setter
+    @abstractmethod
+    def name(self, value):
+        pass
+
+    @classmethod
+    @abstractmethod
+    def method1(cls):
+        pass
+
+    @staticmethod
+    @abstractmethod
+    def method2():
+        pass
+```
+
+11 부터 다시 보기 
 
 
 
