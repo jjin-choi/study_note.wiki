@@ -263,7 +263,7 @@ should be 37 :  37
  18     def __init__(self):
  19         #A.__init__(self)
  20         #B.__init__(self)
- 21         super().__init__()                                                                                                                                                                                    
+ 21         super().__init__()     
  22         print ('C.__init__')
  23    
  24          
@@ -326,10 +326,15 @@ __6. 서브클래스에서 프로퍼티 확장__
 
 __7. 새로운 클래스나 인스턴스 속성 만들기__
 
- - descripter
-   * __get__ __set__ __delete__ 를 재정의한 class 를 descripter 라고 한다. 
+ - descriptor
+   * __get__ __set__ __delete__ 를 재정의한 class 를 descriptor 라고 한다. 
+   * 완전히 새로운 종류의 인스턴스 속성을 만들려면, 그 기능을 디스크립터 클래스 형태로 정의해야 한다. 
+   * property 도 dscriptor 구현체 중 하나이다. 
+
+ - https://docs.python.org/ko/3/howto/descriptor.html
 
 ```python 
+class Integer:
     def __init__(self, name):
         self.name = name
 
@@ -364,9 +369,51 @@ if __name__ == '__main__':
         print(e)
 ```   
 
+__8. 자료 구조 초기화 단순화하기__
+
+ - 자료 구조로 사용하는 클래스를 작성하고 있는데, 반복적으로 비슷한 __init__() 함수를 매번 작성해야 한다. 
+   * Struct 라는 부모 클래스에서 init 을 한번 해주면 자식 class 에서 오버라이딩 하지 않는 한, 부모의 init 이 호출된다. 
 
 
+```python
+class Structure:
+    _fields= []
+    def __init__(self, *args):
+        # argument 수가 각 class의 field 수와 같은지 check 
+        if len(args) != len(self._fields):
+            raise TypeError('Expected {} arguments'.format(len(self._fields)))
 
+        for name, value in zip(self._fields, args):
+            setattr(self, name, value)
+        
+# 각 class 마다 자신의 field 를 정의하고 그에 맞게 init 되도록 한다. 
+if __name__ == '__main__':
+    class Stock(Structure):
+        _fields = ['name', 'shares', 'price']
+
+    class Point(Structure):
+        _fields = ['x','y']
+
+    class Circle(Structure):
+        _fields = ['radius']
+        def area(self):
+            return math.pi * self.radius ** 2
+
+if __name__ == '__main__':
+    s = Stock('ACME', 50, 91.1)
+    print(s.name, s.shares, s.price)
+
+    p = Point(2,3)
+    print(p.x, p.y)
+
+    c = Circle(4.5)
+    print(c.radius)
+
+    try:
+        s2 = Stock('ACME', 50)
+    except TypeError as e:
+        print(e)
+```
 
 
 
