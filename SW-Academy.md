@@ -107,3 +107,134 @@ __수열 복원__
    * N 번 순회하며 학생이 가진 번호를 기록한다. 
    * 예시 - 학생(카드) :  1(5) 2(3) 3(4) 4(2) 5(1) 
    * 학생의 index를 갖는 index[] 를 만든다. index(context) : 1(1) 2(2) 3(3) 4(4) 5(5) 
+
+   ### 다시 보기 ###
+
+
+
+__Binary Search__
+------------------
+
+ - 정렬된 리스트에서 특정 값의 위치를 찾는 알고리즘
+ - 리스트 중간 값을 선택하여 찾고자 하는 값과 비교하는 방식
+ - 찾는 값이 아니면 탐색 범위를 절반으로 줄일 수 있음 
+
+ - 문제 유형
+   * 최적화 문제 (최소값, 최대값) 를 결정 문제로 바꿔서 생각하는 경우 
+   * 이분 검색으로 가장 최적의 해를 탐색하는 방법으로 해를 구한다. 
+   * 답의 후보들이 정렬되어 있는 경우 유용하게 사용 가능
+
+ - 이진 검색 과정 
+   * 현재 탐색 구간의 가운데 배열 번호 mid를 구한다. 
+   * 만약 A[mid] == target 이면 이 값/ 값의 위치를 return
+   * A[mid] < target 이라면 low = mid + 1 로 (그 아래로는 볼 필요가 없음) 검색 범위 조정한다. 
+   * low > high 가 되는 경우는 목표 값이 배열이 없는 경우 
+
+```c
+/*
+:: Binary Search ::
+*/
+
+#include <stdio.h>
+const int SIZE = (int) 5e5 + 5; // (e : exponent) 5 * 10 ^ 5
+int N, Q, in[SIZE], trr[SIZE];
+
+void inputData()
+{
+	scanf ("%d", &N);
+	for (int i = 0; i < N; i++)
+		scanf ("%d", in + i);
+}
+
+void mergeSort(int *arr, int s, int e)
+{
+	// 0. Base condition
+	if (s > e) return;
+
+	// 1. divide
+	int mid = (s + e) / 2;
+
+	// 2. conqure
+	mergeSort(arr, s, mid);
+	mergeSort(arr, mid + 1, e);
+
+	// 3. merge
+	int i = s, j = mid + 1, k = s;
+	for (k = s; k < e; k++)
+	{
+		if (e < j) trr[k] = arr[i++];
+		else if (mid < i) trr[k] = arr[j++];
+		else if (arr[i] <= arr[j]) trr[k] = arr[i++];
+		else if (arr[j] < arr[i]) trr[k] = arr[j++];
+	}
+
+	// 4. copy
+	for (int i = s; i < e; i++)
+		arr[i] = trr[i];
+}
+
+int bsearch_DFS(int *arr, int s, int e, int target)
+{
+	// 1. not found
+	if (s > e) return -1;
+
+	// 2. mid
+	int mid = (s+ e) / 2;
+
+	// 3. find target
+	if (arr[mid] == target) return mid;
+
+	// 4. arr[mid] < target
+	else if (arr[mid] < target)
+		return bsearch_DFS(arr, mid + 1, e, target);
+
+	// 5. arr[mid] > target
+	else
+		return bsearch_DFS(arr, s, mid, target);
+}
+
+int bsearch_loop(int *arr, int s, int e, int target)
+{
+	while (s <= e)
+	{
+		int mid = (s + e) / 2;
+
+		if (arr[mid] == target)		 return mid;
+		else if (arr[mid] < target)	 s = mid + 1;
+		else						 e = mid - 1;
+	}
+
+	return -1;
+}
+
+void process()
+{
+	scanf ("%d", &Q);
+	int i, tg;
+
+	for (i = 0; i < Q; i++)
+	{
+		scanf ("%d", &tg);
+		printf("%d\n", bsearch_loop(in, 0, N - 1, tg));
+	}
+}
+
+int main()
+{
+	freopen("input.txt", "r", stdin);
+	inputData();
+	process();
+
+	return 0;
+}
+```
+
+__제곱근__
+----------
+
+ - 문제 개요
+   * 임의의 정수 N 이 주어졌을 때 양의 제곱근의 정수 부분 출력하기 
+   * 단 sqrt 함수 사용 하지 말아야 함
+   * 2^63 - 1 : long long 
+
+ - 2^63 -1 범위가 너무 크기 때문에 기존 bsearch 를 하게 되면 오버플로우 발생
