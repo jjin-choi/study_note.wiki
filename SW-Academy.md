@@ -293,6 +293,49 @@ __수열__
    * ans = max (ans, psum[i] - psum[i-K])
    * 이와 같은 방법을 sliding window 라고 한다. 
 
+```c
+/*
+:: Temperature ::
+*/
+
+#include <stdio.h>
+const int MAX = (100000 + 5);
+int N, K, in[MAX], psum[MAX];
+int ans = -(int)1e9;
+
+// debuging point 
+// - syntax error(문법적 에러)
+// - runtime error (실행 중 에러) 
+// - logic (논리적 에러) : 부분 점수만 받는 경우 
+
+void inputData()
+{
+	scanf("%d %d", &N, &K);
+	for (int i = 1; i <= N; i++)
+	{
+		scanf("%d", in + i);
+		psum[i] = psum[i - 1] + in[i];
+	}
+}
+
+void process()
+{
+	for (int i = K; i <= N; i++)
+	{
+		int sum = psum[i] - psum[i - K];
+		if (ans < sum) ans = sum;
+	}
+}
+
+int main()
+{
+	freopen("input.txt", "r", stdin);
+	inputData();
+	process();
+	printf("%d\n", ans);
+	return 0;
+}
+```
 
 __Kadane's Algorithm__
 -----------------------
