@@ -620,12 +620,162 @@ int main()
 
 __암호 풀기__
 -------------
+ - 복호화 키 (26개의 소문자로 구성됨) 와 암호 문자를 입력 받아 원문을 구하는 문제 
+ - fgets(문자열 이름, 문자열 길이, 입력 스트림) 을 사용할 수 있다. 
+   * char* fgets(char* buf, int buf_size, FILE*stream);
+   * char *buf[100];
+   * fgets(buf, 100, stdin);
+   * // 최대 99개 문자까지 입력 받고 마지막 널 문자 ('\0' 아스키코드 0) 을 넣는다. 
+   * fgets() 개행문자 ('\r', '\n') 도 입력한다는 점에 주의 .. ! 
+  
+```c
+/*
+:: Encryption :: 
+  'A' : 65
+  'a' : 97
+*/
 
+#include <stdio.h>
+
+const int SIZE = (100000 + 5);
+char in[SIZE], out[SIZE], code[30];
+
+void inputString()
+{
+	//	for (int i = 0; i<10; i++)
+	//	scanf("%c", enc + i);
+}
+
+int strlen(char *str)
+{
+	int len = 0;
+	while (*str && *str != '\r' && *str != '\n')
+	{
+		str++;
+		len++;
+	}
+	*str = '\0';
+	return len;
+}
+
+void printString(char *str)
+{
+	for (int i = 0; i<10; i++)
+		printf("%c", str + i);
+	printf("\n");
+}
+
+int isUpper(char c)
+{
+	return (c >= 'A' && c <= 'Z');
+}
+
+int isLower(char c)
+{
+	return (c >= 'a' && c <= 'z');
+}
+
+int main()
+{
+	freopen("input.txt", "r", stdin);
+	fgets(code, 30, stdin);
+	fgets(in, 100, stdin);
+	//inputString();
+	printf("code length : %d\n", strlen(code));
+	printf("string length : %d\n", strlen(in));
+
+	int len = strlen(in);
+
+	for (int i = 0; i < len; i++)
+	{
+		char c = in[i];
+		if (isUpper(c)) in[i] = code[c - 'A'] - 32;
+		else if (isLower(c)) in[i] = code[c - 'a'];
+	}
+
+	puts(in); // printf("%s\n", buf);
+	return 0;
+}
+```
+
+```c++
+#else
+// cin, getline 
+
+#include <iostream>
+using namespace std;
+
+char code[30], in[100];
+
+int isUpper(char c)
+{
+	return (c >= 'A' && c <= 'Z');
+}
+
+int isLower(char c)
+{
+	return (c >= 'a' && c <= 'z');
+}
+
+int main()
+{
+	freopen("input.txt", "r", stdin);
+	cin.getline(code, 30);
+	cin.getline(in, 100);
+
+	for (int i = 0; in[i]; i++)
+	{
+		char c = in[i];
+
+		if (isUpper(c))
+			in[i] = code[c - 'A'] - 32;
+		else if (isLower(c))
+			in[i] = code[c - 'a'];
+	}
+
+	cout << in;
+	return 0;
+}
+#endif
+```
+
+ - c++ 의 iostream 을 이용하면 문자열 입력 출력을 더 간단히 할 수 있다. 
+   * cin.getline(in, 100);
+   * cout << in;
+ - 여기다가 #include <string> 을 하면 
+   * string in; : string 은 동적 메모리 할당을 하기 때문에 문자열 크기를 지정하지 않아도 된다. 
+   * getline(cin, code);
+
+```c++
+#include <string>
+
+int main()
+{
+	freopen("input.txt", "r", stdin);
+	getline(cin, code);
+	getline(cin, in);
+
+	for (char &c:in)
+	{
+		if (isUpper(c))
+			c = code[c - 'A'] - 32;
+		else if (isLower(c))
+			c = code[c - 'a'];
+	}
+
+	cout << in;
+	return 0;
+}
+```
 
 __단어 세기__
 -------------
  
  - **필수 문제 **
+ - 임의의 문장을 입력 받아 각 단어 별로 나눈 후 단어들의 중복되는 개수를 구하는 프로그램
+   * 입력된 스트링은 글자 제한이 없음. 즉 공백이나 ',' 도 입력 가능
+   * 입력된 문장에서 각 단어 사이의 구분은 공백
+   * 단어에는 공백을 제외한 단어들 만이 포함
 
 __변장__
 --------
