@@ -340,6 +340,276 @@ int main()
 __Kadane's Algorithm__
 -----------------------
 
+ - Maximum subarray problem 
+   * 위 문제와 다른 점은 K 가 정해져 있지 않다는 것이다. 
+   * D[i]를 i번째 수를 마지막으로 하는 연속 부분합의 최대값으로 정의해보자. 
+   * 즉 in[i]를 optimal solution에 포함했을 때, D[i-1]을 이용할 것인지 그렇지 않을 것인지 
+   * D[i-1] > 0 이면 이용하지만, D[i-1] <= 0 이면 이용할 필요가 없다. 
+   * D[i] = max (in[i], D[i-1] + in[i])
+   * 동적 알고리즘 없이, D[i] 를 sum 으로 바꿔 생각하면, i번째 sum은 i번째 sum은 i번째 수를 마지막으로 하는 연속 부분합의 최대값
 
-__Slicing window, Two pointer__
--------------------------------
+```
+/* 
+:: Max Sub Array ::
+*/
+
+#include <stdio.h>
+const int SIZE = (100000 + 5);
+int N, in[SIZE], sum, ans;
+
+void inputData()
+{
+	scanf("%d", &N);
+	for (int i = 0; i < N; i++)
+		scanf("%d", in + i);
+}
+
+void maxSubArray()
+{
+	sum = in[0];
+	for (int i = 1; i < N; i++)
+	{
+		int cur = in[i];
+
+		if (sum > 0) sum += cur;
+		else sum = cur;
+
+		if (ans < sum) ans = sum;
+	}
+}
+
+int main()
+{
+	freopen("input.txt", "r", stdin);
+	inputData();
+	maxSubArray();
+	printf("%d ", ans);
+	return 0;
+}
+```
+
+
+__Two pointer__
+----------------
+
+ - Two pointer
+   * 정렬 후 A 배열의 양쪽 끝 index 를 low = 0, high = N-1 
+   * sum = A[low] + A[high]
+   * if (sum == 0) 인 경우 가장 좋은 값이므로 출력하고 종료 
+   * if (sum > 0) 혹은 if (sum < 0)  
+
+```c
+/*
+:: Two Solution :: 
+*/
+
+#include <stdio.h>
+const int SIZE = (100000 + 5);
+int N, count, sum, ans[2];
+
+typedef struct sol
+{
+	int data;
+	int sign = 1;
+} SOL;
+
+SOL in[SIZE], trr[SIZE];
+
+int abs(int data)
+{
+	if (data < 0) return data * (-1);
+	else return data;
+}
+
+void inputData()
+{
+	scanf("%d", &N);
+	for (int i = 0; i < N; i++)
+	{
+		scanf("%d", &in[i].data);
+
+		if (in[i].data < 0) 
+		{
+			in[i].data *= -1;
+			in[i].sign = -1;
+			count++;
+		}
+	}
+}
+
+void displayData(SOL *arr)
+{
+	printf("\n");
+	for (int i = 0; i < N; i++)
+	{
+		if (arr[i].sign < 0)
+			printf("-%d ", arr[i].data);
+		else
+			printf(" %d ", arr[i].data);
+	}
+	printf("\n");
+}
+
+void mergeSort(SOL *arr, int s, int e)
+{
+	// 0. base condition
+	if (s >= e) return;
+
+	// 1. divide
+	int mid = (s + e) / 2;
+
+	// 2. conquer
+	mergeSort(arr, s, mid);
+	mergeSort(arr, mid + 1, e);
+
+	// 3. merge
+	int i = s, j = mid + 1, k = s;
+	for (k = s; k <= e; k++)
+	{
+		if (mid < i) {
+			trr[k].sign = arr[j].sign;
+			trr[k].data = arr[j++].data;
+		}
+		else if (e < j) {
+			trr[k].sign = arr[i].sign;
+			trr[k].data = arr[i++].data;
+		}
+		else if (arr[i].data <= arr[j].data) {
+			trr[k].sign = arr[i].sign;
+			trr[k].data = arr[i++].data;
+		}
+		else if (arr[i].data > arr[j].data) {
+			trr[k].sign = arr[j].sign;
+			trr[k].data = arr[j++].data;
+		}
+	}
+
+	// 4. copy
+	for (int i = s; i <= e; i++)
+	{
+		arr[i].sign = trr[i].sign;
+		arr[i].data = trr[i].data;
+	}
+}
+
+
+void process()
+{
+	ans[0] = in[0].data * in[0].sign;
+	ans[1] = in[1].data * in[1].sign;
+	sum = ans[0] + ans[1];
+	int sign = in[1].sign;
+
+	for (int i = 2; i < N; i++)
+	{
+		if (sign != in[i].sign)
+		{
+			sign = in[i].sign;
+			int sol = in[i - 1].data * in[i - 1].sign + in[i].data * in[i].sign;
+			if (abs(sol) < abs(sum))
+			{
+				sum = sol;
+				ans[0] = in[i - 1].data * in[i - 1].sign;
+				ans[1] = in[i].data * in[i].sign;
+			}
+		}
+	}
+}
+
+
+int main()
+{
+	freopen("input.txt", "r", stdin);
+	inputData();
+	displayData(in);
+	mergeSort(in, 0, N-1);
+	displayData(in);
+	process();
+	if (ans[0] < ans[1]) 
+		printf("\n Answer : %d + %d = %d ", ans[0], ans[1], sum);
+	else 
+		printf("\n Answer : %d + %d = %d ", ans[1], ans[0], sum);
+	return 0;
+}
+
+```
+
+__합이 0이 되는 연속 구간 세기__
+--------------------------------
+
+ - prefix sum 을 이용하여 동일한 수가 다시 나오면 그 사이의 sub sum 이 0 이다. 
+ - 동일한 숫자가 나오는 개수를 cnt[] 에 저장하면 될까 ? 
+ - 하지만 1<= N <= 100000 이고 -100 <= A[] <= 100 이므로 부분합의 범위가 -1천만 ~ 1천만 사이다 
+ - 음수 구간 shift 하여 0 ~ 2천만으로 처리하면 해결될 수 있다. 
+ - 하지만 메모리가 64 M 이다. 
+ - 생각해보면 앞의 5만개가 모두 -100 이면 뒤의 5만개가 모두 100 이어야 0 이 되기 때문에
+ - subsum 합이 -5백만 혹은 5백만 사이 범위를 벗어나는 것은 만들 수 없다. 
+ - int 형 배열 크기가 1천만인 cnt[] 를 만들어 문제를 해결하기 ! 
+   * 1천만 * 4 (int) / 1048576 (1M) = 약 38 MB 
+
+ - cnt를 왜 그냥 더하지 ,, ? combination 해야 하지 않나 ? 1일땐 빼야하지 않나.. ! 
+
+```c
+/*
+:: Sub Array Sum Zero
+*/
+
+#include <stdio.h>
+const int SIZE = (100000 + 5);
+const int MAX = SIZE * 100 / 2;
+int in[SIZE], psum[SIZE], cnt[SIZE * 100];
+int N;
+long long sol; // 10만개 이상일 수 있으므로 
+
+void inputData()
+{
+	scanf("%d", &N);
+	for (int i = 0; i < N; i++)
+		scanf("%d", in + i);
+}
+
+void prefixSum(int *arr)
+{
+	psum[0] = arr[0];
+	for (int i = 1; i < N; i++)
+		psum[i] = psum[i - 1] + arr[i];
+}
+
+int combi(int x)
+{
+	if (x > 1)
+		return x * (x - 1) / 2;
+	else
+		return 0;
+}
+
+void countSum(int *arr)
+{
+	int max = 0;
+	cnt[0 + MAX] = 1;
+
+	for (int i = 0; i < N; i++)
+	{
+		if (psum[i] > MAX || psum[i] < -MAX)
+			continue;
+
+		cnt[psum[i] + MAX]++;
+		if (max < psum[i] + MAX) 
+			max = psum[i] + MAX;
+	}
+
+	for (int i = 0; i <= max; i++)
+		sol += combi(cnt[i]);
+}
+
+int main()
+{
+	freopen("input.txt", "r", stdin);
+	inputData();
+	prefixSum(in);
+	countSum(in);
+	printf("%lld\n", sol);
+
+	return 0;
+}
+```
