@@ -131,5 +131,69 @@ print(add.__wrapped__(2,3))
    * 따라서 decorator1 이 풀려서 그 안에 decorator2 부터 수행되게 된다. 
    * 단 __wrapped__ 도 원본 함수의 함수 객체를 저장하기 위해서 wraps(func) 이 필요하다. 
 
-(2. 메타데이터 08:04) 
+ - log level 에 따라서 모드에 따라 log를 남길 수 있도록 
+   * @logged(logging.DEBUG) 의미는, add = logged(logging.DEBUG)(add) 와 동일하다 
+   * log level, module name, 함수명 으로 남길 수 있는 코드 
+   * 함수 별로 단계를 다르게 할 수 있음
 
+```python
+from functools import wraps
+import logging
+
+def logged(level, name=None, message=None):
+    def decorate(func):
+        logname = name if name else func.__module__
+        log = logging.getLogger(logname)
+        logmsg = message if message else func.__name__
+
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            log.log(level, logmsg)
+            return func(*args, **kwargs)
+        return wrapper
+    return decorate
+
+@logged(logging.DEBUG)
+def add(x, y):
+    return x + y
+
+@logged(logging.CRITICAL, 'example')
+def spam():
+    print('Spam!')
+
+if __name__ == '__main__':
+    import logging
+    logging.basicConfig(level=logging.DEBUG)
+    print(add(2,3))
+    spam()
+```
+
+__3. 사용자가 조절 가능한 속성을 가진 데코레이터__
+
+ - 함수를 감싸는 데코레이터 함수를 작성하는데, 사용자가 실행 시간에 동작성을 변경할 수 있도록 속성을 조절하고 싶은 경우 
+   * 즉, log level 이 DEBUG level 로 정해진 것을 동적으로 바꿀 수 있는가. 
+   * 함수 이름 이나 모듈 이름 등을 동적으로 바꾸기
+
+ - nonlocal level 이라고 설정해주면 한번 지정된 level 을 변경 할 수 있음. 
+   * @attach_wrapper 에서 set_level 을 wrapper 해주는데, set_level = attach_Wrapper(wrapper)(set_level)
+
+ - partial ? 이 뭘까 
+   * 함수 인자 중에 특정 하나를 어떤 값으로 고정하고 싶을때 사용한다. 
+   * 인자가 여러개이여도 유저가 사용할 때에는 특정 인자만 사용할 수 있는 기능 
+   * attach_wrapper 에서의 첫번째 인자는 wrapper 이라고 고정시킨 것. 
+
+__5. 데코레이터를 사용해서 함수에서 타입 확인__
+ 
+ - 함수의 매개변수 타입을 강제적으로 확인하는 기능
+ - 모든 매개변수에 대해 타입을 명시하거나 혹은 부분만 지정할 수 있어 데코레이터가 어느 정도 유연함
+
+ - signature : 함수에서 넘긴 실제 인자를 뽑아오는 것. 그 타입에 대해서는 뽑아오지 않음. 
+   * sig = signature(func) 한 후 sig.bind_partial(...) 을 하게 되면 type과 value를 list로 서로 묶어준다.
+   * closure 에 의해서 원래 넘어와야 할 type 이 저장되어 있으면 type 을 체크할 수 있음  
+
+__6. 데코레이터를 클래스의 일부로 정의__
+
+ - 클래스 내부 method는 2종류. 
+   * instance method : 객체의 주소가 넘어감
+   * class method : class method 라는 데코레이터
+   * wraps (원본 함수의 데이터 저장을 위해서 가장 먼저 씌워준다.)
