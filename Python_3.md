@@ -257,6 +257,7 @@ __8. 인스턴스 생성 조절에 메타클래스 사용__
    * class 를 만들 때 모든 규칙이 meta-class 안에 들어간다. 
    * meta-class 의 __call__ 은 class 가 새로운 객체를 만들 때 동작 (s = Class()) 
    * 따라서 후킹이 가능하기 때문에, 싱글톤, 캐싱 등 기능 구현을 위해 인스턴스가 생성되는 방법을 변경하고 싶을 때 
+   * 싱글톤 : 객체를 하나만 존재하도록 ! 
 
 ```python
 class NoInstances(type):
@@ -278,4 +279,36 @@ if __name__ == '__main__':
         print(e)
 
     Spam.grok(42)
+```
+
+ - meta-class 의 __init__ 은 class 자체가 생성될 때 호출되고 class 내부의 __init__ 은 객체가 생성되고 초기화 할 때 호출된다. 
+   * 순서상으로 보면, class 자체가 생성될 때 meta-class 의 __init__ 
+   * → 클래스가 () 를 만났을 때 meta-class 의 __call__ 
+   * → 인스턴스가 다 만들어지고 초기화 될 때 class 내부의 __init__ 
+   * meta-class 는 class 생성과 관련되어 있고, class 내부는 인스턴스 생성과 관련이 있음
+
+```python
+class Singleton(type):
+    # class 가 생성될 때 호출
+    def __init__(self, *args, **kwargs):
+        self.__instance = None
+        super().__init__(*args, **kwargs)
+
+    def __call__(self, *args, **kwargs):
+        # class 가 인스턴스를 생성하려고 할 () 가 있을 때 호출 
+        if self.__instance is None:
+            self.__instance = super().__call__(*args, **kwargs)
+            return self.__instance
+        else:
+            return self.__instance
+
+class Spam(metaclass=Singleton):
+    # class 의 객체가 다 만들어지고 그 인스턴스가 초기화 되는 시점에 호출 
+    def __init__(self):
+        print('Creating Spam')
+
+if __name__ == '__main__':
+    a = Spam()
+    b = Spam()
+    print(a is b)
 ```
