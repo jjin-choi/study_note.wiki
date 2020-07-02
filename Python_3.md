@@ -197,3 +197,85 @@ __6. 데코레이터를 클래스의 일부로 정의__
    * instance method : 객체의 주소가 넘어감
    * class method : class method 라는 데코레이터
    * wraps (원본 함수의 데이터 저장을 위해서 가장 먼저 씌워준다.)
+
+ - class Person : first_name = property() 로 사용 가능 
+   * 내장 데코레이터 @property 는 실제로 getter() setter() delete() 메소드를 가진 클래스이고 데코레이터처럼 동작된다. 
+
+ - 클래스를 전체 데코레이터로 사용 가능. 함수를 데코레이터로 감싸고 싶지만 그 결과는 호출 가능 인스턴스가 되도록 하고 싶은 경우. 그리고 데코레이터를 클래스 정의 내부/외부에서 모두 사용하고 싶다. 
+   * __call__ 과 __get__ 을 재정의 해주어야 함. 
+
+ - 아래와 같은 예시에서 객체 add 에 괄호를 넣어 값을 넣어주면, 객체에 값을 넣기 때문에 에러가 발생한다. 사실 이 것은 add.__call__() 와 동일하기 때문에 __call__을 정의해주면 문제가 없음
+
+```python
+@Profiled
+def add(x, y):
+   return x + y
+# add = Profiled(Add)
+# add(2, 3) -> add.__call__(2, 3)
+```
+
+ - 또한 클래스의 멤버에 데코레이터를 씌워주는 상황에서는 __get__ 이 필요하다. 
+   * 클래스 객체 안의 값을 가져와야 하기 때문에 
+
+```python
+
+def __get__(self, instance, cls):
+   if instance is None:
+      return self
+   else:
+      return types.MethodType(self, instance)
+
+# instance 가 넘어오는 경우와 넘어오지 않는 경우가 있음. 
+# 넘어오지 않는 경우는 데코레이터의 셀프를 넘기기 때문에, instance가 넘어가지 않음. 
+...
+
+class Spam:
+   @Profiled
+   def bar(self, x):
+      print (self, x)
+
+if __name__ = '__main__':
+   s = Spam()
+   s.bar(1) 
+   s.bar(2)
+   s.bar(3) 
+   # s 클래스의 인스턴스 멤버 내부 함수를 가져오기 위해 get 도 필요하고 call 도 필요하다. 
+   print ('ncalls:', Spam.bar.ncalls) 
+   # 이 경우가 instance 가 None 인 경우에 해당. 데코레이터 @Profiled 의 ncallss 에 접근. 
+```
+
+__7. 클래스와 static method 에 데코레이터 적용__
+
+ - 클래스나 static method 에 데코레이터를 적용하고 싶은 경우 
+   * 데코레이터를 @classmethod 또는 @staticmethod 앞 (즉 아래)에 적용하도록 주의하자
+
+__8. 인스턴스 생성 조절에 메타클래스 사용__ 
+
+ - meta-class : 어떤 클래스가 type을 상속받으면, 그것을 meta-class 라고 한다. 
+   * class 를 만드는 class
+   * 일반적인 class 에서 call 을 재정의 할 때와 meta-class 에서 재정의 할 때는 전혀 다르다. 
+   * class 를 만들 때 모든 규칙이 meta-class 안에 들어간다. 
+   * meta-class 의 __call__ 은 class 가 새로운 객체를 만들 때 동작 (s = Class()) 
+   * 따라서 후킹이 가능하기 때문에, 싱글톤, 캐싱 등 기능 구현을 위해 인스턴스가 생성되는 방법을 변경하고 싶을 때 
+
+```python
+class NoInstances(type):
+    # 아래는 클래스를 못만들게 하고
+    # 객체 없이 class method 와 static method 만 사용하게 하기 위한 코드
+    # class 가 객체를 생성하려고 하는 시점에 호출 
+    def __call__(self, *args, **kwargs):
+        raise TypeError("Can't instantiate directly")
+
+class Spam(metaclass=NoInstances):
+    @staticmethod
+    def grok(x):
+        print('Spam.grok')
+
+if __name__ == '__main__':
+    try:
+        s = Spam()
+    except TypeError as e:
+        print(e)
+
+    Spam.grok(42)
+```
