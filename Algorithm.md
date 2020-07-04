@@ -2,7 +2,7 @@
 ==================
 ref : http://www-igm.univ-mlv.fr/~lecroq/string/
 
-__1. Bruth Force__  
+__1. Brute Force__  
  - x : pattern 
  - y : input
  - m : size of pattern
