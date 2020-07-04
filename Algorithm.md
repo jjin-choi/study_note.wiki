@@ -2,18 +2,85 @@
 ==================
 ref : http://www-igm.univ-mlv.fr/~lecroq/string/
 
-__1. Brute Force__  
+__1. Brute Force (BF)__  
  - x : pattern 
  - y : input
  - m : size of pattern
  - n : size of input
  - O( nm )
 
-__2. Karp-Rabin__
+```c
+#include <stdio.h>
+#include <string.h>
+
+#define OUTPUT(x)    printf("%d\n", x )
+void BF(char *x, int m, char *y, int n) {
+	int i, j;
+
+	/* Searching */
+	for (j = 0; j <= n - m; ++j) {
+		for (i = 0; i < m && x[i] == y[i + j]; ++i);
+		if (i >= m)
+			OUTPUT(j);
+	}
+}
+
+int main()
+{
+	char y[] = "how are you hello world hello";
+	char x[] = "hello";
+
+	BF( x, strlen(x), y, strlen(y) );
+	return 0;
+}
+```
+
+__2. Karp-Rabin (KR)__
  - data structure : hash 
  - hash를 이용하면서도 rehash macro를 구현하여 for loop 를 사용하지 않도록 한다. 
 
-__3. Shift or__
+```c
+#include <stdio.h>
+#include <string.h>
+
+#define OUTPUT(x)    printf("%d\n", x )
+#define REHASH(a, b, h) ((((h) - (a)*d) << 1) + (b))
+
+void KR(char *x, int m, char *y, int n) {
+	int d, hx, hy, i, j;
+
+	/* Preprocessing */
+	/* computes d = 2^(m-1) with
+	   the left-shift operator */
+	for (d = i = 1; i < m; ++i)
+		d = (d<<1);
+
+	for (hy = hx = i = 0; i < m; ++i) {
+		hx = ((hx<<1) + x[i]);
+		hy = ((hy<<1) + y[i]);
+	}
+
+	/* Searching */
+	j = 0;
+	while (j <= n-m) {
+		if (hx == hy && memcmp(x, y + j, m) == 0)
+			OUTPUT(j);
+		hy = REHASH(y[j], y[j + m], hy);
+		++j;
+	}
+
+}
+
+int main()
+{
+	char y[] = "how are you hello world hello";
+	char x[] = "hello";
+
+	KR( x, strlen(x), y, strlen(y) );
+	return 0;
+}
+```
+__3. Shift Or (SO)__
  - bit mask / bit shift 사용
  - ASZIE : 256
  - O(nm) → O(n+m) 
@@ -38,7 +105,53 @@ __3. Shift or__
    * 확장 bit map을 만들면 되긴 하다. 
  - 하지만 아직도 n 회전을 한다. 적어도 n-m+1 만큼 for loop 한다. 
 
-__4. Morris-Pratt__
+```c
+#include <stdio.h>
+#include <string.h>
+
+#define OUTPUT(x)    printf("%d\n", x )
+#define ASIZE    256 
+
+int preSo(char *x, int m, unsigned int S[]) { 
+	unsigned int j, lim; 
+	int i; 
+	for (i = 0; i < ASIZE; ++i) 
+		S[i] = ~0; 
+	for (lim = i = 0, j = 1; i < m; ++i, j <<= 1) { 
+		S[x[i]] &= ~j; 
+		lim |= j; 
+	} 
+	lim = ~(lim>>1); 
+	return(lim); 
+} 
+void SO(char *x, int m, char *y, int n) { 
+	unsigned int lim, state; 
+	unsigned int S[ASIZE]; 
+	int j; 
+
+	/* Preprocessing */ 
+	lim = preSo(x, m, S); 
+
+	/* Searching */ 
+	for (state = ~0, j = 0; j < n; ++j) { 
+		state = (state<<1) | S[y[j]]; 
+		if (state < lim) 
+			OUTPUT(j - m + 1); 
+	} 
+} 
+
+
+int main()
+{
+	char y[] = "how are you hello world hello";
+	char x[] = "hello";
+
+	SO( x, strlen(x), y, strlen(y) );
+	return 0;
+}
+```
+
+__4. Morris-Pratt (MP)__
  - example 
    * pattern :  g a g g g a g g
    * mpNext  : -1 0 0 1 1 1 2 3 4 
@@ -47,6 +160,63 @@ __4. Morris-Pratt__
  - 밖의 for loop를 줄일 수 있다. 
  - 즉 접두사 접미사가 일치한 것에 대해서 또 비교를 하지 않아도 된다. 
 
+
+```c
+#include <stdio.h>
+#include <string.h>
+
+#define OUTPUT(x)    printf("%d\n", x )
+
+void preMp(char *x, int m, int mpNext[]) {
+	int i, j;
+
+	i = 0;
+	j = mpNext[0] = -1;
+	while (i < m) {
+		while (j > -1 && x[i] != x[j])
+			j = mpNext[j];
+		mpNext[++i] = ++j;
+	}
+}
+
+void MP(char *x, int m, char *y, int n) {
+	int i, j, mpNext[256];
+
+	/* Preprocessing */
+	preMp(x, m, mpNext);
+
+	/* Searching */
+	i = j = 0;
+	while (j < n) {
+		while (i > -1 && x[i] != y[j])
+			i = mpNext[i];
+		i++;
+		j++;
+		if (i >= m) {
+			OUTPUT(j - i);
+			i = mpNext[i];
+		}
+	}
+}
+
+int main()
+{
+	//int mpNext[256];
+	int i;
+	char y[] = "how are you gagggagg world hello";
+	char x[] = "gagggagg";
+
+	/*
+	preMp( x, strlen(x), mpNext );
+	for(i=0; i<(strlen(x)+1); i++ )
+		printf("%4d", mpNext[i] );
+	printf("\n");
+	*/
+	MP( x, strlen(x), y, strlen(y));
+	return 0;
+}
+```
+
 __5. Knuth-Morris-Pratt__
  - example
    * pattern :  g a g g g a g g
@@ -54,11 +224,153 @@ __5. Knuth-Morris-Pratt__
    * 이 예시에서는 mpNext 에 비해서 7 회전이 줄어들게 된다. (2배 이상 빠르다!) 
  - 미리비교를 수행하여 x[i] 와 x[j]를 먼저 비교한다. 
  
+```c
+#include <stdio.h>
+#include <string.h>
+
+#define OUTPUT(x)    printf("%d\n", x )
+#define ASIZE  256
+#define XSIZE  256
+
+void preKmp(char *x, int m, int kmpNext[]) {
+	int i, j;
+
+	i = 0;
+	j = kmpNext[0] = -1;
+	while (i < m) {
+		while (j > -1 && x[i] != x[j])
+			j = kmpNext[j];
+		i++;
+		j++;
+		if (x[i] == x[j])
+			kmpNext[i] = kmpNext[j];
+		else
+			kmpNext[i] = j;
+	}
+}
+
+
+void KMP(char *x, int m, char *y, int n) {
+	int i, j, kmpNext[XSIZE];
+
+	/* Preprocessing */
+	preKmp(x, m, kmpNext);
+
+	/* Searching */
+	i = j = 0;
+	while (j < n) {
+		while (i > -1 && x[i] != y[j])
+			i = kmpNext[i];
+		i++;
+		j++;
+		if (i >= m) {
+			OUTPUT(j - i);
+			i = kmpNext[i];
+		}
+	}
+}
+
+int main()
+{
+	int i;
+	char y[] = "how are you gagggagg world hello";
+	char x[] = "gagggagg";
+
+	KMP( x, strlen(x), y, strlen(y));
+	return 0;
+}
+```
+
 __6. Boyer-Moore__
  - 비교를 pattern의 뒤에서부터 한다. 
  - bad character : bad character 가 다시 만날때까지의 최소 길이 
-    * 맨 뒷칸을 기준으로 몇칸 떨어져 있는지 기록한 table이 bmBc[] 이다. 만약 pattern에 값이 없으면 
+    * 맨 뒷칸을 기준으로 몇칸 떨어져 있는지 기록한 table이 bmBc[] 이다. 만약 pattern에 값이 없으면 ?!?!
 
+```c
+#include <stdio.h>
+#include <string.h>
+
+#define OUTPUT(x)    printf("%d\n", x )
+#define MAX(a,b)  (((a)>(b))?(a):(b))
+#define ASIZE  256
+#define XSIZE  256
+
+void preBmBc(char *x, int m, int bmBc[]) {
+	int i;
+
+	for (i = 0; i < ASIZE; ++i)
+		bmBc[i] = m;
+	for (i = 0; i < m - 1; ++i)
+		bmBc[x[i]] = m - i - 1;
+}
+
+
+void suffixes(char *x, int m, int *suff) {
+	int f, g, i;
+
+	suff[m - 1] = m;
+	g = m - 1;
+	for (i = m - 2; i >= 0; --i) {
+		if (i > g && suff[i + m - 1 - f] < i - g)
+			suff[i] = suff[i + m - 1 - f];
+		else {
+			if (i < g)
+				g = i;
+			f = i;
+			while (g >= 0 && x[g] == x[g + m - 1 - f])
+				--g;
+			suff[i] = f - g;
+		}
+	}
+}
+
+void preBmGs(char *x, int m, int bmGs[]) {
+	int i, j, suff[XSIZE];
+
+	suffixes(x, m, suff);
+
+	for (i = 0; i < m; ++i)
+		bmGs[i] = m;
+	j = 0;
+	for (i = m - 1; i >= 0; --i)
+		if (suff[i] == i + 1)
+			for (; j < m - 1 - i; ++j)
+				if (bmGs[j] == m)
+					bmGs[j] = m - 1 - i;
+	for (i = 0; i <= m - 2; ++i)
+		bmGs[m - 1 - suff[i]] = m - 1 - i;
+}
+
+
+void BM(char *x, int m, char *y, int n) {
+	int i, j, bmGs[XSIZE], bmBc[ASIZE];
+
+	/* Preprocessing */
+	preBmGs(x, m, bmGs);
+	preBmBc(x, m, bmBc);
+
+	/* Searching */
+	j = 0;
+	while (j <= n - m) {
+		for (i = m - 1; i >= 0 && x[i] == y[i + j]; --i);
+		if (i < 0) {
+			OUTPUT(j);
+			j += bmGs[0];
+		}
+		else
+			j += MAX(bmGs[i], bmBc[y[i + j]] - m + 1 + i);
+	}
+}
+int main()
+{
+	int i;
+	char y[] = "how are you gagggagg world hello";
+	char x[] = "gagggagg";
+
+	BM( x, strlen(x), y, strlen(y));
+	return 0;
+}
+```
 
 § Generic sort
 ==============
