@@ -523,7 +523,7 @@ __1. find first set__
  30     }
  31  
  32     if ( (word & 0xf) == 0 ) {
- 33         // 00000000
+ 33         // 00001111
  34         num += 4;
  35         word >>= 4;
  36     }
@@ -541,6 +541,12 @@ __1. find first set__
  48 }      
 ```
 
+```c
+if (bitmap != 0)
+  __ffs
+else
+  error !
+```
 __2. find next bit__
  - 확장 bitmap search 
 
