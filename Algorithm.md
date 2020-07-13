@@ -473,6 +473,25 @@ return 0;
  - void 포인터만으로는 짤 수 없다. → 일반화를 위한 ! "비교"를 유저에게 위임하자. 
  - 함수 포인터를 사용
 
+```c
+
+int int_cmp(const void* a, const void* b)
+{
+   return (*(int*)a - *(int*)b) > 0;
+}
+
+# 모든 type 을 sort 하기 위해서
+# 하나의 원소의 size를 size로 넣어준다.  
+void bubble (void *a, int n, int size, int (*cmp)(const void*, const void*))
+{
+   ...
+   # void pointer 를 직접 사용할 수 없으므로 
+   # pointer 수동 계산해준다. 
+   if (cmp ((char*)a+j*size, (char*)a+(j+1)*size)>0)
+   ...
+}
+```
+ - qsort (퀵 소트) 도 호환 가능 
 
 § Bit algorithm
 ===============
