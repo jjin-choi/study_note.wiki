@@ -552,14 +552,45 @@ class A(metaclass=ABCMeta):
 11 부터 다시 보기 
 
 
+__13. 순환 자료 구조에서 메모리 관리__
+
+ - 순환이 있는 자료 구조를 생성하는 프로그램에서 메모리 관리의 문제가 있음
+ - 상호 참초가 있는 구조에서는 weakref 라이브러리를 사용하는 약한 참조로 만드는 것을 고려한다. 
+
+ - ref count 은, root = Node ('parent') 를 하는 순간, 자기 자신이 가리키기 때문에, ref = 1 이 되고, 자식과 상호 참초 되는 순간, (root.add_child(c1)) ref = 2 가 된다. 
+ - 따라서 del root 만 하게 되면 root 가 자기 자신을 가리키지 않게 되서 ref = 1 이 될 뿐, Node 자체는 남아있어 memory leak 이 발생한다. 
 
 
+```python
+class Data:
+   def __del__(self):
+      print('Data.__del__')
 
+class Node: 
+   def __init__(self):
+      self.data = Data()
+      self.parent = None
+      self.children = []
 
+   def add_child(self, child):
+      self.children.append(child)
+      child.parent = self
 
+if __name__ = "__main__":
+   a = Data()
+   del a
+   a = Node()
+   a.add_child(Node())
+```
 
+ - 이를 위해서 gc (garbage collector) 를 지울 수 있다. 
 
+```python
+import gc
+gc.collect()
+```
 
+ - 하지만 계속 이를 수행해 줄 수 없기 때문에, weak pointer 를 사용하자 ! 
 
 
 
