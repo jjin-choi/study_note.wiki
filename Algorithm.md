@@ -658,6 +658,18 @@ __3.hamming weight__
    * 32 bits 중에서 2개만 1일때 2번만에 찾아낼 수 있어서 유리하다. log2n 보다 적을때 유리하다. 
    * 특별한 경우에만 performance가 좋기 때문에 오픈소스에서는 popcount_c를 사용한다. 
 
+```c
+ 32 int popcount_d(int x)
+ 33 {
+ 34     int count;
+ 35     for (count = 0; x; count++)
+ 36         x &= x - 1;
+ 37  
+ 38     return count;
+ 39 }
+ 40  
+```
+
 __4. bit reverse__
  - lookup table
  - 2^8 = 256 개 (16 x 16 matrix 를 만들어 미리 계산해둔다.)
