@@ -513,11 +513,21 @@ __10. Delegating 순환__
 __11. Generator__
 
  - 함수 객체의 yield (양보하다) 라는 예약어가 하나라도 있다면 generator 이다. 
-   * x의 값을 던져주면서 양보한다.. yield 는 return 과 같지만 함수가 끝난 것은 아니다. 
-   * yield 가 있는 함수는 일반 함수가 아니라 generator 이기 때문에 c = countdown(3) 이라고 하면 generator 객체를 넘겨주는 것
+   * x의 값을 던져주면서 양보한다.. 
+   * yield 는 return 과 같지만 함수가 끝난 것은 아니다. 함수의 제어권을 호출자에게 양보한다. 
+   * yield 가 있는 함수는 일반 함수가 아니라 generator 이기 때문에 c = countdown(3) 이라고 하면 generator 객체를 넘겨주는 것. 
    * next 를 하게 되면 yield 구문까지 수행되고, 이 때 yield 값 n을 넘겨주면서 멈춘다. 
    * 그 다음 next 가 올때 까지 yield 에 멈춰있다가 next가 또 들어오는 순간 yield 다음 행부터 수행된다. 
    * iterator 와 동일한 동작을 한다. (다른 점은, 이미 있는 container인 list 같은걸 순회하는게 아니라 그 때 그 때 생성되는 값을 가지고 제어 조건을 하나씩 양보하면서 함수 밖과 안을 하나하나씩 처리하는 병행 처리를 만들 수 있다. 
+
+```python
+def countdown(n): 
+    print('Starting to count from',n)
+    while n > 0:
+        yield n
+        n -= 1
+    print('Done!')
+```
 
 __12. iterator & generator__
 
