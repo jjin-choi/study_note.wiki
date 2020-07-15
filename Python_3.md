@@ -312,3 +312,14 @@ if __name__ == '__main__':
     b = Spam()
     print(a is b)
 ```
+
+
+__10. 클래스 속성 정의 순서 수집__
+
+ - meta class 를 상속받은 얘도 meta class 가 된다. 
+   * meta class 의 __init__ 은 class 가 생성될 때 생성. 
+   *__call__은 calling 을 할 때 생성
+   * __init__ 은 초기화, __new__는 객체 (클래스) 가 메모리에 생성될 때. 
+   * 즉, __new__ → __init__ 
+   * __prepare__ : class 에 대한 정보, 상속 정보에 대한 것들. 이게 __new__를 호출
+   * 즉, __prepare__ → __new__ → __init__ (10. 03:41 부터 듣기)
