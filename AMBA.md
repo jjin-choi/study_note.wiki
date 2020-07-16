@@ -44,6 +44,7 @@ A1.3.1. Channel definition
 > Link: [AXI-WRITE-channels](https://lh3.googleusercontent.com/proxy/xiP3jUKUkCLopGsZQnW30WHk2u8TWgnwzNixp-lbuWmI0fDvyubHLt_d-pJSbBJNVuzbP_lIuwnIqQ8iKOHE5n65qDEuAX3m4meJG0KhYv2ZhYLVeoVPpcJJ5Xn5uGzVXGWUNKprhBf1Vg-LkVc, "AXI-WRITE-channels") 
 
 
-A1.3.2. Interface and interconnect
-----------------------------------
+A1.3.3. Register slices
+-----------------------
 
+ -  
