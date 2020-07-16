@@ -48,3 +48,18 @@ A1.3.3. Register slices
 -----------------------
 
  -  
+
+
+
+A3.2.1. Handshake process
+-------------------------
+
+ - VALID / READY : address, data, and control 에 대한 정보를 transfer 하는 과정에서의 handshake process
+   * VALID ? __source__ 가 만드는 신호. address, data, and control 정보가 available 할 때를 가리킨다.
+   * READY ? __destination__ 이 만드는 신호. information 을 accept 할 수 있다는 것을 의미
+   * VALID & READY 가 모두 HIGH 일 때 transfer 이 일어난다. 
+
+> <img width="700" src="https://image.slidesharecdn.com/ambaaxi2932015-150331211630-conversion-gate01/95/amba-axi-29-32015-27-638.jpg?cb=1427854678" alt="VALID-READY handshake" title="VALID-READY handshake"><br/>
+> Link: [VALID-READY handshake](https://image.slidesharecdn.com/ambaaxi2932015-150331211630-conversion-gate01/95/amba-axi-29-32015-27-638.jpg?cb=1427854678, "VALID-READY handshake") 
+
+
