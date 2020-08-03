@@ -9,7 +9,9 @@ __1. 인스턴스의 문자열 표현식__
    * !r 은 기본값으로 __repr__() 함수가 호출된다.
    * { } 기본값으로 __str__() 함수가 호출된다. 
    * __repr__() 함수는 객체를 선언했을 때 형태 그대로를 만들어야 함.
+   * 형태 그대로 라는건, 예를 들어 아래에서 Pair(A, B) 라고 하면 repr 도 그대로 출력되도록 해야한다. 
    * 나중에 eval(repr(x)) == x 와 같은 text를 만드는 것이 표준이다. 
+   * repr(x) 를 eval 에 넣으면 실제 객체가 생성된다.
 
 ```python
   1 class Pair:
@@ -29,20 +31,33 @@ __1. 인스턴스의 문자열 표현식__
 
 __2. 객체의 콘텍스트 관리 프로토콜 (with) 지원__
 
- - 객체가 context management protocal (with) 을 지원하게 구현
+ - 객체가 context management protocol (with) 을 지원하게 구현
+   * 쌍으로 만드는 과정을 자동화 할 때 편리하다.
    * with 문 만나면 __enter__() 메소드가 호출
    * with 문 빠져 나갈때는 __exit__() 메소드가 호출
+   * 객체에 내부 함수로 구현해두자 ! 
+
+```python
+c = LazeConnection(('www.python.org', 80))
+with c as s:   // ← c 의 __enter__() 호출
+   ...
+               // ← c 의 __exit__() 호출
+print ("End")
+```
 
  - user 가 필요할 때만 socket을 만들기 위해 LazyConnection class를 만들어보자. 
    * with c as s : 를 하면 __enter__() 의 return 값이 as s 로 return 된다. 
-   * with 내부의 코드 (context) 가 정상 종료 되었거나 비정상 종료 되었더라도 반드시 실행되어야 하는 경우에는 with 로 하면 된다. 
+   * with 내부의 코드 (context) 가 정상 종료 되었거나 비정상 종료 되었더라도 __exit__() 이 반드시 실행되어야 하는 경우에는 with 로 하면 된다. 
 
-   
 __3. 인스턴스를 많이 생성할 때 메모리 절약__
 
- - 객체 인스턴스마다 내부에 멤버를 저장할 목적으로 딕셔너리 (알파벳 순으로 구성) 를 구성한다. 이는 메모리 낭비의 원인이 된다. 
-   * 동적으로 생성 / 제거가 가능하다. 
-   * 내부 구조는 실시간 정렬 및 빠른 검색을 위한 RB tree로 되어있다. 메모리 낭비가 심하다.  
+ - 객체 인스턴스마다 내부에 멤버를 저장할 목적으로 __딕셔너리__ (알파벳 순으로 구성) 를 구성한다. 
+   * 이는 메모리 낭비의 원인이 된다. 
+   * 내부 구조는 __dict__ 이 root 만 가리키고 있음
+   * 나머지는 실시간 정렬 및 빠른 검색을 위한 RB tree로 되어있다. 메모리 낭비가 심하다.  
+   * RB tree 이기 때문에 객체에 member가 없더라도 동적으로 생성 / 제거가 가능하다.         
+     . 즉, d1.name = "kim" 이런 식으로 d1 이라는 객체의 member에 name 이 없어도 중간에 추가 가능하다.         
+     . 또한 del d1.name 을 사용하여 member 를 삭제할 수도 있다.     
    * 하지만 모든 객체에서 이런 기능을 꼭 필요로 하지 않는다.. 
    * 이런 경우에는 RB tree 기능을 없애고 compact 한 배열로 관리하는 방법이 있는데, 바로 __slots__ 을 쓰면 된다. 
 
@@ -58,11 +73,44 @@ __3. 인스턴스를 많이 생성할 때 메모리 절약__
  10 print (dir(d1)) 
 ```
 
+ - special member : __dict__
+   * d1.__dir__ (혹은 dir(d1)) 이라고 실행하면 내부 member 에도 __dict__ 가 존재한다. 
+
 __4. 관리 속성 만들기__
+#except #exception #setter #TypeError
 
  - 인스턴스 속성을 얻거나 설정할 때 추가적인 처리 (type check, 검증 등)을 하고 싶을때 @property 이용한다. 
    * 함수 내부에서 사용되는 변수에는 _를 붙여서 사용한다. 
    * python 에서는 접근 지정자 (private, public) 이 없기 때문에 getter setter 을 사용할 필요가 없음. 
+   * 사실은 객체 member 의 값을 변경하는게 문제가 없지만, 예외 처리를 넣기 위해 getter, setter 를 넣어준 아래 코드로도 충분히 가능.
+   * 그런데 get_X, set_X 함수를 만들고 set_X 에 예외 처리를 넣어주는 것도 되는데 왜 decorator 을 쓸까?
+
+```python
+class Person:
+   def __init__(self, first_name):
+      self.first_name = first_name
+   
+   def get_first_name(self):
+      return self.first_name
+
+   def set_first_name(self, value):
+      if not isinstance(value, str):
+         raise TypeError('Expected a string')
+      self.first_name = value
+
+if __name__ == '__main__':
+   a = Person('Guido')
+   print (a.get_first_name())
+   a.set_first_name('Dave')
+   print (a.get_first_name())
+
+   try:
+      a.set_first_name(42)
+   except TypeError as e:
+      print (e)
+```
+(20.08.04 06:20 부터 다시 보기)
+
    * @는 decorator 이고 property 함수에 getter, setter를 넘겨주면 된다. 
    * property 라는 객체가 존재하고, 여기에 first_name 을 넣어서 다시 first_name 으로 받아온 것을 first_name.setter에 집어넣은 걸 다시 first_name 으로 넣어줌 
 
