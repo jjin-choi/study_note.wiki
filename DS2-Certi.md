@@ -82,7 +82,10 @@
 □ 정형 Data
 -----------
 
- - Data Warehouse, Data Mart 
+ - 구조
+   * Data Warehouse (D.W) 데이터 축적
+   * Data Mart 필요한 데이터만 추출
+
 
  - ETL (Extraction, Transformation and Load) 
 
