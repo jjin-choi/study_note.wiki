@@ -39,9 +39,9 @@ __2. 객체의 콘텍스트 관리 프로토콜 (with) 지원__
 
 ```python
 c = LazeConnection(('www.python.org', 80))
-with c as s:   // ← c 의 __enter__() 호출
+with c as s:   # ← c 의 __enter__() 호출
    ...
-               // ← c 의 __exit__() 호출
+               # ← c 의 __exit__() 호출
 print ("End")
 ```
 
