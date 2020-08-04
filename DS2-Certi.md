@@ -83,15 +83,82 @@
 -----------
 
  - 구조
-   * Data Warehouse (D.W) 데이터 축적
-   * Data Mart 필요한 데이터만 추출
-
+   + Data Warehouse (D.W) 데이터 축적
+   + Data Mart 필요한 데이터만 추출
 
  - ETL (Extraction, Transformation and Load) 
+   + 다양한 데이터 원천으로부터 데이터를 추출 및 변환하여 필요에 의해 다른 곳으로 이동하는 것 
+   + 기능 : 추출, 변형 (클렌징, 변환, 표준화 등), 적재 
+ 
+ - CDC (Change Data Capture)
+   + 데이터에 대한 변경을 식별해 데이터 전송/ 공유 등의 후속 처리를 자동화 하는 설계 기법
+   + push (source 에서 변경을 식별하고 대상 target 에 변경 데이터 적재)
+   + pull (target 에서 source 을 정기적으로 살펴보아 필요시 데이터를 다운로드) 
 
+ - EAI (Enterprise Application Integration)
+   + 기업 정보 시스템들의 데이터를 연계 및 통합하는 S/W 및 System 아키텍쳐
+   + 지역적으로 분리된 정보 시스템들 간의 데이터 동기화
+   + 협력사, 파트너, 고객과의 상호 협력 프로세스 연계
+   + 웹 서비스 등 인터넷 비즈니스를 위한 기본 토대 확립
 
 □ 비정형 Data
 -------------
+
+ - 처리 프로세스 
+   + 데이터 소스 → 수집 → 저장 → 분석 
+
+ - 대용량 분산 병렬 처리
+   + 하둡 (Hadoop) : 분산 병렬 처리의 업계 표준인 맵리듀스 (MapReduce) 시스템과 분산 파일 시스템인 HDFS (Hadoop Distributed File System) 를 핵심 구성 요소로 가지는 플랫폼 기술     
+  
+ - 데이터 연동
+   + 비정형 데이터의 분석을 위해서는 정형 데이터와 비정형 데이터의 연동이 필요
+   + 스쿱 (Sqoop) : 하둡 분산 파일 시스템 (HDFS) 과 데이터 베이스 간의 데이터 연동 솔루션
+
+> <img width="1000" src="https://img1.daumcdn.net/thumb/R800x0/?scode=mtistory2&fname=https%3A%2F%2Ft1.daumcdn.net%2Fcfile%2Ftistory%2F246A5C3A58479DB10D" alt="Sqoop" title="Apache Sqoop"><br/>
+
+ - 대용량 질의 기술
+   + 하둡 (Hadoop)       
+     . 저비용으로 대용량 데이터를 저장하고 신속하게 처리 가능하지만 코딩이 필요       
+     . 사용자에게 친숙한 SQL 이라는 query 기술을 이용한 'Hive' 등장
+     . 실시간 SQL 질의 분석 기술은 SQL on Hadoop (ex. APACHE drill, APACHE Tajo, Shark, Impala, HAWQ, presto ...)
+
+
+□ 데이터 처리 기술
+-----------------
+ 
+ - MapReduce
+   + 구글에서 분산 병렬 컴퓨팅을 이용하여 대용량 데이터를 처리하기 위한 목적으로 제작한 SW 프레임워크
+   + 분할 정복 방식으로 대용량 데이터를 병렬로 처리할 수 있음
+
+   + 구글 MapReduce : 대용량 처리에 대한 복잡성을 추상화하였고 오직 핵심 기능 구현에만 집중하도록 제작
+   ( 찾아보기) https://static.googleusercontent.com/media/research.google.com/ko//archive/mapreduce-osdi04.pdf
+
+   + 아파치 MapReduce : Java 언어로 구현된 시스템 
+     . 구성 요소 : 네임 노드 / 데이터 노드 / 잡 트래커 / 태스크 트래커로 구성
+     . 실행 단계 : Split → Map → Combine → Shuffle → Sort → Reduce (분산 병렬 컴퓨팅 실행) 
+   
+ - 분산 처리 기술
+   + 분산 파일 시스템 
+     . Google File System (GFS) 여러개의 클라이언트, 하나의 마스터, 여러 개의 청크 서버로 구성 
+     . Hadoop Distributed File System (HDFS) Block 단위로 나뉘어 여러 데이터 노드에 분산 복제 저장
+
+   + 데이터베이스 클러스터 
+     . 하나의 데이터 베이스를 여러 개의 서버 상에 구축하는 것을 의미 
+     . 파티셔닝 - 데이터 통합 - 클러스터링
+
+   + NoSQL
+     . Google bigtable, Amazon SimpleDB, HBase, Microsoft SSDS
+
+ - 클라우드 인프라 기술 
+   + 동적으로 확장할 수 있는 가상화 자원들을 인터넷으로 서비스하는 기술 (ex. VMware, Xen, KVM 등 IaaS Infrastructure as a Service)
+
+   + 서버 가상화
+     . 물리적 서버와 운영체제 사이에 적절한 계층을 추가해서 서비를 사용하는 사용자에게 물리적인 자원은 숨기고 논리적 자원만 보여주는 기술 
+
+
+□ 시각화 디자인
+--------------
+
 
 § 분석 도구
 ===========
