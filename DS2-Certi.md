@@ -167,15 +167,64 @@
 □ Basic
 -------
 
+ - 플랫폼 (OS) 운영 체제에 독립적이다.
+ - 컴파일러 (소스코드를 기계어로 먼저 번역. 해당 플랫폼에 최적화되어 프로그램을 실행)
+   * 실행 속도가 빠르고 한번의 많은 기억 장소 필요
+   * C, C++, 자바
+
+ - 인터프리터 (별도의 번역 과정 없이 소스 코드를 실행시점에 해석하여 컴퓨터가 처리할 수 있도록 함)
+   * 간단히 작성, 메모리가 적게 필요, 실행 속도가 느림 
+   * 파이썬, 스칼라
+ 
+ - 객체 지향적 동적 타이핑 언어
+   * 객체 지향적 : 실행 순서가 아닌 단위 객체 중심      
+   * 동적 타이핑 언어 : 실행하는 시점에 프로그램이 사용해야할 데이터에 대한 타입이 결정됨 
+
 □ String & Object
 -----------------
+
+ - Log 남기기
+   * 프로그램 진행 상황에 따라 다른 level 의 log 를 출력함
+   * debug > info > warning > error > critical
+
+```python
+import logging
+
+logger = logging.getLogger("main")
+stream_handler = logging.FileHandler("filename", mode="at", encoding="utf-8")
+logger.addHandler(stream_handler)
+
+logging.debug("DEBUG")
+logging.info("INFO")
+logging.warning("WARNING")
+>>> WARNING:root:WARNING
+logging.error("ERROR")
+>>> ERROR:root:ERROR
+logging.critical("CRITICAL")
+>>> CRITICAL:root:CRITICAL
+
+```
 
 □ Data Analysis
 ---------------
 
-□ Visualization
----------------
+ - Data Handling ( Comma Separate Value )
 
+   
+
+
+ - ML Overview and Python ecosystem
+
+ - Numpy & Pandas
+
+□ Data Visualization
+--------------------
+
+ - Data Visualization
+
+ - 시계열 데이터 처리
+
+ - 데이터 전처리 실습
 
 
 
