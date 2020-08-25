@@ -304,3 +304,4 @@ house prices : advanced regression techniques 해보기
 
 numetrical category feature 나눠서 해두면 나중에 보기 편함 
 
+cross validation 사용해서 house_price_with_dt 해보기
