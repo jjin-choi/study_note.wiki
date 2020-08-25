@@ -1,10 +1,8 @@
 [DAY01] Dataset & Performance metrics 
 ======================================
 
-sc82.choi@gachon.ac.kr
+□ Dataset split 
 
-
-□ Dataset 분류 기법
 
 [최진 / Jin Choi]
 하나의 폴더에 여러 파일들이 있을 경우
@@ -55,29 +53,47 @@ pandas 의 Series
 [최진 / Jin Choi] 2020-08-24 11:11
 https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html
 
-[최진 / Jin Choi] 2020-08-24 11:12
-   12:2512:5513:05
-
-[최진 / Jin Choi] 2020-08-24 11:12
-셔틀
-
-[최진 / Jin Choi] 2020-08-24 11:14
-imbalance data
 
 
 
-□ Performance metrics
+# Performance metrics
+
+ - Model : 고양이와 개를 분류하는 Classification / 상품의 판매량 혹은 주식의 가격 예측하는 Regression
+
+## □ Regression model 
+ ### - Scale-dependent Errors 
+   * RMSE (Root Mean Squared Error)  
+     + 단점 : 예측 대상의 크기에 영향을 받는다. 
+> <img width="300" src="https://wikimedia.org/api/rest_v1/media/math/render/svg/e258221518869aa1c6561bb75b99476c4734108e"><br/>
+
+```python
+from sklearn.metrics import mean_squared_error
+RMSE = mean_squared_error(y, y_pred)**0.5
+```
+
+ ### - Percentage Errors
+   * MAPE (Mean Absolute Percentage Error)  
+     + 단점 : 실제값이 1보다 작으면 MAPE 는 무한대에 가까운 값이 나올 수 있음.   
+> <img width="300" src="https://wikimedia.org/api/rest_v1/media/math/render/svg/961e2d315e7269f820104c7b4b422f840104be2c"><br/>
+
+ ### - Scaled Errors
+   * MASE (Mean Absolute Scaled Error)  
+     + 예측값과 실제값의 차이를 평소에 움직이는 평균 변동폭으로 나눈 값. 
+     + MAPE 가 오차를 실제 값으로 나누었지만, MASE 는 평소 변동폭에 비해 얼마나 오차가 나는지를 측정하는 기준. 
+     + 변동성이 큰 지표와 변동성이 낮은 지표를 같이 예측할 때 유용. 
+> <img width="800" src="https://wikimedia.org/api/rest_v1/media/math/render/svg/e29dc835adfb565ab696e46f5c5b8df9f18ffb9c"><br/>
+
+ ### - 문제의 특성에 맞는 loss function 을 선택하여 모델에 적용하자 !
+
+```python
+from keras import losses
+model.compile(loss=losses.mean_squared_error, optimizer='sgd')
+```
+
+> Link: [Memory_Segment](https://brunch.co.kr/@chris-song/34, "Regression 모델 평가 방법") 
 
 
-[최진 / Jin Choi] 2020-08-24 11:14
-// performance metrics //
-
-[최진 / Jin Choi] 2020-08-24 11:16
-task 별로 metrics 가 다름
-1. regression
-
-[최진 / Jin Choi] 2020-08-24 11:16
-2. classification
+## □ Classification model 
 
 [최진 / Jin Choi] 2020-08-24 11:24
 1. regression metrics
@@ -85,29 +101,12 @@ task 별로 metrics 가 다름
  2) R squared = 1 - (MSE/(1/N)*sum(y_i-y_mean)^2) 
  3) mean absolute error (MAE) : 편차에 대한 절대값의 평균.
 
-[최진 / Jin Choi] 2020-08-24 11:25
-MAE는 직관적으로 설명하기가 쉬움
 
-[최진 / Jin Choi] 2020-08-24 11:26
-outlier 를 제거 가능하면 MAE 아니면 MSE 
-즉, outlier 가 생기면 지표 전체를 망칠 수 있기 때문에
-
-[최진 / Jin Choi] 2020-08-24 11:30
-비율을 고려한 지표는 MSPE, MAPE 입니다. 
-즉 전체 비율에서 얼마만큼 오차가 있는지를 고려 
-차를 계산하는 부분에 y_i 값을 넣어서 비율을 축정
-
-[최진 / Jin Choi] 2020-08-24 11:33
-임지혜님/공인욱님/신아형님/김상갑님/ 및 기타 메일등
-
-[최진 / Jin Choi] 2020-08-24 11:50
-https://brunch.co.kr/@chris-song/34
 
 [최진 / Jin Choi] 2020-08-24 11:51
 confusion matrixs (혼합 행렬) : 실제와 예측 레이블의 일치 개수를 matrix 형태로 표현
 
-[최진 / Jin Choi] 2020-08-24 11:51
-임지혜님/공인욱님/신아형님/김상갑님/이규홍님 및 기타 메일등
+
 
 [최진 / Jin Choi] 2020-08-24 11:57
 https://datascienceschool.net/view-notebook/731e0d2ef52c41c686ba53dcaf346f32/
@@ -316,3 +315,6 @@ house prices : advanced regression techniques 해보기
 numetrical category feature 나눠서 해두면 나중에 보기 편함 
 
 cross validation 사용해서 house_price_with_dt 해보기
+
+
+sc82.choi@gachon.ac.kr
