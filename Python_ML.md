@@ -237,3 +237,60 @@ Information gain
 ---------------
 C4.5 & Gini index
 ----------------
+
+information gain 문제점
+ : Attribute 포함된 값이 다양할수록 선택하고자 함 label 값도 작아져서 전체적으로 해당 attribute 의 entropy 가 줄어듦
+이를보완하기 위해 C4.5 제안
+log를 씌워서 평준화 시켜서 분할 정보 값을 대신 사용
+
+CART 알고리즘 
+
+gini index : entropy 와 비슷한 그래프가 그려짐 
+
+
+https://scikit-learn.org/stable/modules/tree.html
+
+tree 라는 알고리즘은, 
+이는 되도록이면 branch 가 일어났을때 새로 생성되는 branch 를 모호성이 적은 방향으로 
+y 라벨이 한족으로 많이 치우져서 있는 형태로 
+측정하는 방법은 gini 와 entropy 를 쓸 수 있음. binary 형태로 구현되어있고 최근에는 gini 가 디폴트
+
+---------------
+Tree pruning
+----------------
+
+decision tree 생기는 문제점 : leaf node 가 너무 많은 경우 over-fitting 
+impurity 또는 variance 는 낮은데, node에 데이터가 1개 
+어떤 시점에서 tree pruning 해야할지?
+
+방법: 
+1) pre-pruning 사전에 값을 정하자 ! 5단계 이하는 내려가지 마 ~
+하위 노드 개수, 하위 노드의 label 비율을 정한다. 
+threshold 잡을 수가 없음. 실험적으로 잡을 수밖에 없음.. CHAID 등 사용
+계산 효율이 좋고 작은 dataset 에서 잘 작동
+속성을 놓칠 수 있음. under-fitting 가능성 높음
+
+2) post-pruning 
+오분류율 최소화 
+
+머신러닝 교과서 !! 꼭 읽어보기
+
+---------------
+DT in sklearn
+----------------
+
+sklearn.tree.DecisionTreeClassifier
+
+splitter 신경 안써두 댐
+max_depth 깊게 들어가는 단계 
+
+decision parameter 는 너무 많기 때문에 params = [] 리스트로 만들어서 append 하면 편하다
+
+그리드 서치 (너무 방대해서 베이지안이나 다른 방식 써야하기도 함) 
+
+모델에서 결과가 나왔을 때 어떤 feature 가 가장 중요한지 알려주는 장점 ! 
+
+
+
+
+
