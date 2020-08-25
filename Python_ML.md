@@ -4,6 +4,8 @@
 sc82.choi@gachon.ac.kr
 
 
+□ Dataset 분류 기법
+
 [최진 / Jin Choi]
 하나의 폴더에 여러 파일들이 있을 경우
 df_list 로 가져와서 concat 을 시켜주는 게 일반적
@@ -61,6 +63,11 @@ https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html
 
 [최진 / Jin Choi] 2020-08-24 11:14
 imbalance data
+
+
+
+□ Performance metrics
+
 
 [최진 / Jin Choi] 2020-08-24 11:14
 // performance metrics //
@@ -121,6 +128,10 @@ ML (통계학 기반의 모델) / DL (NN 모델들)
 
 [최진 / Jin Choi] 2020-08-24 12:05
 정밀도는 trade off 가 있음
+
+
+□ Imbalanced data
+
 
 [최진 / Jin Choi] 2020-08-24 12:05
 https://databuzz-team.github.io/2018/10/21/Handle-Imbalanced-Data/
