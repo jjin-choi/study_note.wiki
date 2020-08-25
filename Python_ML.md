@@ -292,5 +292,15 @@ decision parameter 는 너무 많기 때문에 params = [] 리스트로 만들�
 
 
 
+continuous attribute 나누기
+- 불연속적 명목 데이터에 비해 나눌 수 있느 ㄴ구간이 많음
+전체 데이터를 모두 기준점으로 하고, 중위값, 4분위수들을 기준점으로 한다.
+y-class 값이 바꾸는 수를 기준점으로 한다. 
 
+chart_studio 는 뭐하는 건지 plotly.figure_factory 는 ? 
+
+
+house prices : advanced regression techniques 해보기
+
+numetrical category feature 나눠서 해두면 나중에 보기 편함 
 
