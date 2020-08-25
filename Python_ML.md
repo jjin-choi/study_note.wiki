@@ -1,5 +1,5 @@
-[200824] Dataset & 
-
+[DAY01] Dataset & Performance metrics 
+======================================
 
 sc82.choi@gachon.ac.kr
 
@@ -207,3 +207,33 @@ Information theory based learning  (우리가 할 것 !)
 확률이 1 이라는 건 불확실성이 없으므로 entropy 가 0
 확률이 작을수록 모호성이 커짐
  
+growing a decision tree
+ 대상 라벨에 대해 어떤 attribute이 더 확실한 ㅈ어보를 제공하는가 ? 로 branch attribute 선택
+확실한 정보 선택 기준은 알고리즘 별로 차이남
+tree 생성 후 pruning 통해 tree generalization 시행
+
+decision tree 특징
+훈련 시간이 길고 메모리 공간 많이 사용
+직관적 결과 표현
+top-down / recursive / divide and conquer 기법
+greedy 알고리즘 -> 부분 최적화 
+
+관측치의 절대값이 아닌 순서가 중요 -> outlier 에 이점
+자동ㅎ적 변수 부분 선택 
+scaling 필요 없음
+
+알고리즘
+
+ID3 -> C4.5, CART
+연속형 변수를 위한 regression tree 도 존재
+\
+Information gain
+- 엔트로피 함수를 도입하여 branch splitting
+- 엔트로피 사용하여 속성별 분류시 impurity 측정하는 지표 
+- 전체 엔트로피 - 속성별 엔트로피로 속성별 information gain 계산
+- 전체 데이터 d의 정보량, 속성 a로 분류시 정보량, a 속성의 정보 소득 등으로 구할 수 잇음 
+
+
+---------------
+C4.5 & Gini index
+----------------
