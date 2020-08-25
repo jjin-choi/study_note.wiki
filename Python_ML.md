@@ -1,45 +1,29 @@
 [DAY01] Dataset & Performance metrics 
 ======================================
 
-□ Dataset split 
+# Dataset split 
+## □ pandas
+ ### - pandas.concat 
+   * 두 개 이상의 데이터 프레임을 하나로 합치는 데이터 연결 (cf.merge 와는 다르다) 
+   * 일반적으로 위/아래로 데이터 행을 연결.
+   * 옆으로 데이터 열을 연결하려면 `axis=1`
+
+> Link: [Pandas](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.concat.html, "pandas-docs")  
+```python
+pd.concat(list, axis=1)
+```
+
+## □ sklearn
+ ### - sklearn.model_selection 
+   * 두 개 이상의 데이
+> Link : [Scikit-learn](https://scikit-learn.org/stable/model_selection.html, "scikit-learn")
 
 
-[최진 / Jin Choi]
-하나의 폴더에 여러 파일들이 있을 경우
-df_list 로 가져와서 concat 을 시켜주는 게 일반적
-
-[최진 / Jin Choi] 2020-08-24 10:10
-Why 데이터 모판 
- - train / test set 의 각 column 을 같은 전처리 적용
- - 데이터에 따라 train 만 있고 test 존재하지 않음 -> 초기 데이터 전처리 시 규칙을 만들어야 함. 
- - 데이터 분포를 넓게 볼 수 있음
-
-[최진 / Jin Choi] 2020-08-24 10:11
-EDA ? Feature Engineering 알고 있다는 가정 하에
-
-[최진 / Jin Choi] 2020-08-24 10:15
-test / train split
-
-[최진 / Jin Choi] 2020-08-24 10:24
-성능 측정을 위해 data를 나누는 방법
-  DL / Boosting 
- 튜닝을 할 때 새로운 데이터를 넣은게 아니라 처음에 넣은 데이터를 (validation data) 넣어서 튜닝
-
-[최진 / Jin Choi] 2020-08-24 10:28
-98 : 1 : 1
-데이터가 충분히 많다면 ~ 혹은 6:2:2 로 나누자
-
-[최진 / Jin Choi] 2020-08-24 10:52
-데이터가 적을 때에는 k-fold cross validation
-
-[최진 / Jin Choi] 2020-08-24 11:01
-leave one out (LOO) : 한번에 한 개의 데이터만 test set 으로 사용 → 총 k 번 iteration
-
-[최진 / Jin Choi] 2020-08-24 11:02
-모두 sklearn.model_selection 에서 import 하여 사용가능
-
-[최진 / Jin Choi] 2020-08-24 11:05
-https://scikit-learn.org/stable/model_selection.html
+## □ EDA 
+ ### - EdA 정리 
+ 
+## □ Stratified sampling 
+ ### - 원본 데이터의 y 또는 그룹 비율 고려하여 샘플링  
 
 [최진 / Jin Choi] 2020-08-24 11:06
 층화 추출 Stratified sampling : 원본 데이터의 y 또는 그룹의 비율을 고려하여 샘플링 실행
