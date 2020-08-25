@@ -1,0 +1,209 @@
+[200824] Dataset & 
+
+
+sc82.choi@gachon.ac.kr
+
+
+[최진 / Jin Choi]
+하나의 폴더에 여러 파일들이 있을 경우
+df_list 로 가져와서 concat 을 시켜주는 게 일반적
+
+[최진 / Jin Choi] 2020-08-24 10:10
+Why 데이터 모판 
+ - train / test set 의 각 column 을 같은 전처리 적용
+ - 데이터에 따라 train 만 있고 test 존재하지 않음 -> 초기 데이터 전처리 시 규칙을 만들어야 함. 
+ - 데이터 분포를 넓게 볼 수 있음
+
+[최진 / Jin Choi] 2020-08-24 10:11
+EDA ? Feature Engineering 알고 있다는 가정 하에
+
+[최진 / Jin Choi] 2020-08-24 10:15
+test / train split
+
+[최진 / Jin Choi] 2020-08-24 10:24
+성능 측정을 위해 data를 나누는 방법
+  DL / Boosting 
+ 튜닝을 할 때 새로운 데이터를 넣은게 아니라 처음에 넣은 데이터를 (validation data) 넣어서 튜닝
+
+[최진 / Jin Choi] 2020-08-24 10:28
+98 : 1 : 1
+데이터가 충분히 많다면 ~ 혹은 6:2:2 로 나누자
+
+[최진 / Jin Choi] 2020-08-24 10:52
+데이터가 적을 때에는 k-fold cross validation
+
+[최진 / Jin Choi] 2020-08-24 11:01
+leave one out (LOO) : 한번에 한 개의 데이터만 test set 으로 사용 → 총 k 번 iteration
+
+[최진 / Jin Choi] 2020-08-24 11:02
+모두 sklearn.model_selection 에서 import 하여 사용가능
+
+[최진 / Jin Choi] 2020-08-24 11:05
+https://scikit-learn.org/stable/model_selection.html
+
+[최진 / Jin Choi] 2020-08-24 11:06
+층화 추출 Stratified sampling : 원본 데이터의 y 또는 그룹의 비율을 고려하여 샘플링 실행
+
+[최진 / Jin Choi] 2020-08-24 11:10
+pandas 의 Series 
+ - pd.Series(list) 가 있다면 index 와 values 가 동시에 들어간다. 
+ - pd.Series(list, index=index_list) 를 사용하면 index 를 직접 지정해줄 수 있음
+ - pd.Series(dictionary) dict 형태를 넣어주면 이에 맞게 key (index) : val (data) 로 series 생성
+
+[최진 / Jin Choi] 2020-08-24 11:11
+https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html
+
+[최진 / Jin Choi] 2020-08-24 11:12
+   12:2512:5513:05
+
+[최진 / Jin Choi] 2020-08-24 11:12
+셔틀
+
+[최진 / Jin Choi] 2020-08-24 11:14
+imbalance data
+
+[최진 / Jin Choi] 2020-08-24 11:14
+// performance metrics //
+
+[최진 / Jin Choi] 2020-08-24 11:16
+task 별로 metrics 가 다름
+1. regression
+
+[최진 / Jin Choi] 2020-08-24 11:16
+2. classification
+
+[최진 / Jin Choi] 2020-08-24 11:24
+1. regression metrics
+ 1) root mean squared error (RMSE) : RMSE 값이 27 이면 무슨 의미일까 ? 
+ 2) R squared = 1 - (MSE/(1/N)*sum(y_i-y_mean)^2) 
+ 3) mean absolute error (MAE) : 편차에 대한 절대값의 평균.
+
+[최진 / Jin Choi] 2020-08-24 11:25
+MAE는 직관적으로 설명하기가 쉬움
+
+[최진 / Jin Choi] 2020-08-24 11:26
+outlier 를 제거 가능하면 MAE 아니면 MSE 
+즉, outlier 가 생기면 지표 전체를 망칠 수 있기 때문에
+
+[최진 / Jin Choi] 2020-08-24 11:30
+비율을 고려한 지표는 MSPE, MAPE 입니다. 
+즉 전체 비율에서 얼마만큼 오차가 있는지를 고려 
+차를 계산하는 부분에 y_i 값을 넣어서 비율을 축정
+
+[최진 / Jin Choi] 2020-08-24 11:33
+임지혜님/공인욱님/신아형님/김상갑님/ 및 기타 메일등
+
+[최진 / Jin Choi] 2020-08-24 11:50
+https://brunch.co.kr/@chris-song/34
+
+[최진 / Jin Choi] 2020-08-24 11:51
+confusion matrixs (혼합 행렬) : 실제와 예측 레이블의 일치 개수를 matrix 형태로 표현
+
+[최진 / Jin Choi] 2020-08-24 11:51
+임지혜님/공인욱님/신아형님/김상갑님/이규홍님 및 기타 메일등
+
+[최진 / Jin Choi] 2020-08-24 11:57
+https://datascienceschool.net/view-notebook/731e0d2ef52c41c686ba53dcaf346f32/
+
+[최진 / Jin Choi] 2020-08-24 12:01
+불균일한 dataset 종류
+ - 하버드 입학 지원자의 합격률은 2 % 인데 우리 모델은 다 떨어진다고 예상하면 정확도는 0.98 이지만, Accuracy 만으로만 모든 data를 처리할 수는 없음.
+
+[최진 / Jin Choi] 2020-08-24 12:03
+imbalanced data 가 대부분이기 때문에 
+딥러닝에서 이를 더 잘 다룬다. 머신 러닝에서는 (통계 기반의) ...
+
+ML (통계학 기반의 모델) / DL (NN 모델들)
+최근 딥러닝에서 여러 기법으로 imbalance data 적용한 사례가 많아서 사례 소개정도만 할 예정..
+
+[최진 / Jin Choi] 2020-08-24 12:03
+이러한 경우에는 정밀도 (Precision) 을 사용한다.
+
+[최진 / Jin Choi] 2020-08-24 12:05
+정밀도는 trade off 가 있음
+
+[최진 / Jin Choi] 2020-08-24 12:05
+https://databuzz-team.github.io/2018/10/21/Handle-Imbalanced-Data/
+
+[최진 / Jin Choi] 2020-08-24 12:08
+https://towardsdatascience.com/handling-imbalanced-datasets-in-deep-learning-f48407a0e758
+
+[최진 / Jin Choi] 2020-08-24 12:08
+https://towardsdatascience.com/methods-for-dealing-with-imbalanced-data-5b761be45a18
+
+[최진 / Jin Choi] 2020-08-24 12:10
+Sensitivity, Recall 민감도 : 실제 긍정 데이터 중 긍정이라고 예측한 비율.
+얼마나 잘 긍정이라고 예측하는지 ? 
+요새는 recall 이라고부름
+
+[최진 / Jin Choi] 2020-08-24 12:14
+precision 과 recall 은 trade off 이기 때문에
+F1 Score 이라는 통합적 지표가 존재한다..!
+F1 = 2 ((precision * recall) / (precision + recall))
+
+[최진 / Jin Choi] 2020-08-24 12:15
+학사 경고 예측 --> recall
+암을 예측 --> precision (아무나 암이라고 하면 리스크가 크다..!)
+
+[최진 / Jin Choi] 2020-08-24 12:16
+precision recall curve 사용하여 예측 확률 threshold 변화시켜 precision/recall 측정
+
+[최진 / Jin Choi] 2020-08-24 12:17
+임지혜님/공인욱님/신아형님/김상갑님/이규홍님 및 기타 메일등
+
+[최진 / Jin Choi] 2020-08-24 18:47
+https://github.com/jjin-choi
+
+[최진 / Jin Choi] 2020-08-24 18:49
+jjin-choi / Cj+*
+
+[최진 / Jin Choi] 2020-08-24 20:48
+https://3months.tistory.com/325
+
+[최진 / Jin Choi] 2020-08-24 20:49
+https://blog.naver.com/PostView.nhn?blogId=youji4ever&logNo=221484324353&parentCategoryNo=&categoryNo=10&viewDate=&isShowPopularPosts=false&from=postView
+
+[최진 / Jin Choi] 2020-08-24 20:49
+https://m.blog.naver.com/youji4ever/221705683091
+
+>> 2020년 8월 25일 화요일
+
+[최진 / Jin Choi] 2020-08-25 08:44
+1. 프로젝트 대상 데이터 및 프로젝트 목적 정하기
+2. 프로젝트에서 검증하고 싶은 가설 정하기
+3. 가설에 대한 확인 방법 (시각화, 통계 등) (EDA, Feature Engineering...) 
+4. 기본적인 데이터 전처리 방향 정하기 (모델링) 
+5. 데이터 정리 방향으로 전처리 진행
+
+[최진 / Jin Choi] 2020-08-25 08:45
+최종 산출물
+1. 분석 대상 DATASET
+2. 시각화 notebook 페이지
+ - 3개 이상 가설과 그 가설 검증을 위한 시각화 결과물 
+3. 예측 모델개발 notbook 페이지 
+ - 전처리 모듈 개발하기
+ - hyper parameter 등
+
+[최진 / Jin Choi] 2020-08-25 08:46
+dacon.io
+
+[최진 / Jin Choi] 2020-08-25 09:12
+지금 할일 
+1. 데이터셋 선정 
+2. 분석 주제 선정
+3. 가설 선정
+
+
+
+- 머신러닝 학습 방법들
+Gradient descent based learning
+Probability theory based learning
+Information theory based learning  (우리가 할 것 !) 
+
+- Entropy 
+관련 내용 정리하기 
+공식 
+데이터의 label 이 존재할 확률, - 가 붙어있는 로그이기 때문에 확률이 1 이면 entropy 가 0
+확률이 1 이라는 건 불확실성이 없으므로 entropy 가 0
+확률이 작을수록 모호성이 커짐
+ 
