@@ -302,3 +302,69 @@ cross validation 사용해서 house_price_with_dt 해보기
 
 
 sc82.choi@gachon.ac.kr
+
+
+앙상블 모델
+하나의 모델이 아니라 여러 개 모델의 투표로 y값 예측
+regression 문제에서는 평균값을 예측
+실시간으로 서비스 하는 경우에는 리소스를 너무 많이 사용하게 됨
+
+kaggle 대세 기법 (structed dataset) 
+
+
+- keywords
+
+valia (가장 기본적인) ensemble
+boosting
+bagging
+adaptive boosting 
+
+sklearn.ensemble.VotingClassifier
+
+// bagging //   2_bagging.ipyn 
+단순히 같은 dataset 으로 만드는 classifier 를 만드는 게 아니라, 
+dataset은 모데이터의 sampling 이므로 dataset 마다 model 을 만들어서 이를 ensemble 해보자. 
+다양한 sampling dataset 으로 다양한 classifier 만들자.
+
+bootstrapping
+학습 데이터에서 임의의 복원 추출 (추출할때마다 데이터를 다시 넣는것) 
+subset 학습 데이터 n개를 추출
+
+외부 input 없이 처음 시작하는 일을 지칭 
+
+bootstrap의 subset sample 로 모델 n 개를 학습 -> 앙상블
+
+
+from sklearn.model_selection import GridSearchCV
+GridSearchCV : sub sampling 몇개 할건지는 사람이 설정해주는 hyper parameter tuning 
+이 모듈은 matrix 형태로 각각 값을 나열
+
+    1   0.9   0.6   0.3   max
+10
+20
+30
+40
+
+n_estimator
+
+위의 hyper parameter 을 입력하는 걸 만들어서, 
+모든 경우에 가장 최적화된 모델을 뽑아줌. 
+
+(딥러닝에서는 grid search 하기 힘들다. 보통 randomized search / 베이지안 을 사용한다.)
+auto-sklearn 
+
+https://automl.github.io/auto-sklearn/master/
+
+
+out of bag error
+
+oob error estimation
+
+bagging 실행 시 bag 에 미포함 데이터로 성능 측정
+validation set 처리하는 방법과 유사
+
+```python
+
+grid.best_estimator_.oob_score_
+
+ 
