@@ -42,7 +42,37 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.4, random_
      - Pros: not waste too much data
      - Cons: computationally expensive
 
+> <img width="700" src="https://scikit-learn.org/stable/_images/grid_search_cross_validation.png"><br/>
 
+```python
+sklearn.model_selection.cross_val_score(estimator, X, y=None, *, groups=None, \
+scoring=None, cv=None, n_jobs=None, verbose=0, fit_params=None, pre_dispatch='2*n_jobs', error_score=nan)
+
+ # Arguments
+ # estimator: 대상 data
+ # cv: default 5-fold 이고 int 값 
+ # scoring: 모델 성능 evaluation rules 에 대한 parameter 
+ # https://scikit-learn.org/stable/modules/model_evaluation.html#scoring-parameter 참고 
+ # Classification / Clustering / Regression 마다 적합한 evaluation function 정의되어있음
+
+ # Return 
+ # scores: cross validation 의 score 
+
+from sklearn.model_selection import cross_val_score
+scores = cross_val_score(data, X, y, cv=5)
+print (f"Accuracy : {scores.mean()}")
+```
+
+```python
+from sklearn import metrics
+scores = corss_val_score(data, X, y, cv=5, scoring='f1_macro')
+```
+
+   * cross_validate != cross_val_score
+     - cross_validate 는 여러 metrics 에 대해 evaluate 가능
+     - 
+
+3.1.1.1. 
 https://scikit-learn.org/stable/modules/cross_validation.html
 이거보고 마저 정리하기
 ```python
