@@ -2,7 +2,7 @@
 ======================================
 
 # Dataset split 
-## □ pandas
+## □ [Module] pandas
  ### - pandas.concat 
    * 두 개 이상의 데이터 프레임을 하나로 합치는 데이터 연결 (cf.merge 와는 다르다) 
    * 일반적으로 위/아래로 데이터 행을 연결.
@@ -13,9 +13,47 @@
 pd.concat(list, axis=1)
 ```
 
-## □ sklearn
- ### - sklearn.model_selection 
-   * 두 개 이상의 데이
+## □ [Module] scikit-learn (3. Model selection and evaluation)
+ ### - 3.1 Cross-validation: evaluating estimator performance
+   * To avoid overfitting, it is common practice when performing a (supervised) machine learning experiment to hold out part of the available data as a test set ```X_test, y_test```.
+   * Here is a flowchart of typical cross validation workflow in model training. The best parameters can be determined by grid search techniques.
+
+> <img width="500" src="https://scikit-learn.org/stable/_images/grid_search_workflow.png"><br/>
+
+   * A random split into training and test sets
+```python
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn import datasets
+
+X, y = datasets.load_iris(return_X_y,=True)
+
+# Holding out 40% of the data for testing (evaluating) the classifier
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.4, random_state=0)
+
+```
+   * There is still a risk of overfitting on the test set because the parameters can be tweaked until the estimator performs optimally. 
+   * To solve this problem, yet another part of the dataset can be held out as a so-called “validation set”.
+   * Training proceeds on the training set, after which evaluation is done on the validation set, and when the experiment seems to be successful, final evaluation can be done on the test set.
+   * k-fold Cross-validation (CV for short): the training set is split into k smaller sets.
+     - A model is trained using ~~k-1~~ of the folds as training data
+     - The resulting model is validated on the remaining part of the data
+     - The performance measure reported by ~~k-fold~~ cross-validation is then the average of the values computed in the loop.
+     - Pros: not waste too much data
+     - Cons: computationally expensive
+
+
+https://scikit-learn.org/stable/modules/cross_validation.html
+이거보고 마저 정리하기
+```python
+
+```
+
+ ### - 3.2 Tuning the hyper-parameters of an estimator
+ ### - 3.3 Metrics and scoring: quantifying the quality of predictions 
+ ### - 3.4 Model persistence
+ ### - 3.5 Validation curves: plotting scores to evaluate models 
+
 > Link : [Scikit-learn](https://scikit-learn.org/stable/model_selection.html, "scikit-learn")
 
 
