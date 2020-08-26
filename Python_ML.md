@@ -368,3 +368,95 @@ validation set 처리하는 방법과 유사
 grid.best_estimator_.oob_score_
 
  
+// random forest // 
+간단하면서도 좋은 성능
+
+correlation 낮은 m 개의 subset data 로 학습,
+split 시 검토 대상 feature 를 random 하게 n개 선정
+ex) 10 개 중에 7개만 쓰고 이 중 모호성 줄이는 걸 split 으로 
+
+전체 feature 가 p 이면 n=p 이면 bagging tree
+
+feature 의 재사용 가능, n은 root p 또는 p/3
+variance 가 높은 트리 -> last node 1~5
+
+즉 bagging 과 decision tree 가 합쳐진 것인데, 모든 feature 를 보는게 아니라 n개만 본다.
+이 n을 정하는 방법은 아래와 같음
+sklearn.ensemble.RandomForestClassifier 에서 max_features 에 대해서 정리하기
+auto (sqrt(n_features)) / sqrt / log2/ None (n_features) 
+
+
+
+//// time series ////
+
+시간에 특화된 기능이 필요 (시계열 데이터) 
+
+python datetime 모듈 말고도 pendulum 이 더 쉽게 됨
+
+python datetime module 도 좋긴 함
+
+datetime 이면 to_datetime 으로 변환해주어야 함.
+
+보통 리눅스에서는 utf-8 을 따르는데 윈도우에서는 cp949 로 인코딩되어있기 때문에
+이를 잘 파악해야함.
+
+pd.crosstab 정리하기
+
+// bike demand // 
+
+시간과 관련된 것을 datetime 으로 변경하고 index 값으로 넣어주고
+**resample** 혹은 groupby 이용하여 찾을 수 있음
+resample 중요
+
+```python
+df['count'].resample('D').sum() #D/M/W/Q 는 resampling 알파벳 제공한다. (인터넷 찾아보면 됨) 
+```
+
+resampling - filter 
+
+selection 은 date_range 만들어서 사용함녀 됨. 
+
+```python
+period = pd.date_range(
+   start = '2011-01-01', end='2011-05-31', freq='M')
+df['count'].resample('D').sum()[period]
+```
+
+// time shifting //
+
+shift 2 를 먹혀준다 
+.shift(periods=2, fill_value=0) -> 2칸 씩 옮겨 간것
+
+
+// moving avergae //
+ 시계열 데이터는 노이즈 발생 -> 노이즈 줄이면서 추세를 보기 위한 이동 평균법
+
+- rolling expand
+30일 기준으로 (1/1 ~ 1/31) 까지 데이터를 평균낸다.
+
+- secondary y 
+
+// predictions //
+
+data sampling for timeseries dataset
+테이터 특징에 따라 기존 데이터와 다른 샘플링 방법 사용
+nested corss validation 의 평균 성능 측정이 일반적
+계절성이 나타나는 경우는 시간축에서 쪼갠다.
+데이트 타임의 period 를 들어가서 그걸 잘라서 예측
+
+sMAPE 를 많이 사용
+
+사용 가능한 모델
+stats.model ARIMA https://bit.ly/3gv9ZZx
+Facekbook의 prophet https://bit.ly/3huWKsS
+전처리 후 regression 문제처럼 
+interpretable DL for time series (N-beats : neural basis expansion analysis for interpretable time series forecasting)
+
+
+id 값을 meta data 로 쓸때는 임베딩 기법을 사용 (딥러닝)
+
+https://github.com/blissray/s-python/tree/master/day3/imbalanced_dataset
+하나의 y값이 존재하는 것과 달리 page 마다 y 값을 예측할 필요가 있음 
+
+
+object
