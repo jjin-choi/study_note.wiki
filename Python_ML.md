@@ -1,6 +1,11 @@
 [DAY01] Dataset & Performance metrics 
 ======================================
 
+https://www.notion.so/blissray/Machine-Learning-Gachon-IME-2020-Spring-22692a7825d8412ca2a1336411ef4191
+
+ime2020
+
+
 # Dataset split 
 ## □ [Module] pandas
  ### - pandas.concat 
