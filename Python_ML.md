@@ -70,25 +70,72 @@ scores = corss_val_score(data, X, y, cv=5, scoring='f1_macro')
 
    * cross_validate != cross_val_score
      - cross_validate 는 여러 metrics 에 대해 evaluate 가능
-     - 
-
-3.1.1.1. 
-https://scikit-learn.org/stable/modules/cross_validation.html
-이거보고 마저 정리하기
-```python
-
-```
-
- ### - 3.2 Tuning the hyper-parameters of an estimator
- ### - 3.3 Metrics and scoring: quantifying the quality of predictions 
- ### - 3.4 Model persistence
- ### - 3.5 Validation curves: plotting scores to evaluate models 
 
 > Link : [Scikit-learn](https://scikit-learn.org/stable/model_selection.html, "scikit-learn")
 
 
-## □ EDA 
- ### - EdA 정리 
+## □ Exploratory Data Analysis (EDA)
+> ### "Torture the data, and it will confess to anything." - Ronald Coase
+> <img width="700" src="https://miro.medium.com/max/700/1*RXdMb7Uk6mGqWqPguHULaQ.png"><br/>
+
+ ### - Definition: 수집한 데이터를 다양한 각도에서 관찰하고 이해하는 과정.
+   * EDA is the process of visualizing and analyzing data to extract insights from it. 
+   * In other words, EDA is the process of summarizing important characteristics of data in order to gain better understanding of the dataset.
+   * 데이터를 잘 아는 사람들과 토론을 하자 !
+   * 데이터의 분포 및 값을 검토하여 데이터가 표현하는 현상을 더욱 이해하고 잠재적 문제 발견.
+   * 다양한 각도에서 살펴보는 과정을 통해 문제 정의 단계에서 다양한 패턴을 발견하여 기존의 가설을 수정하거나 새로운 가설 
+
+ ### - Process: 연구 질문과 가설을 바탕으로 분석 계획을 세우자 ! 
+   * 분석 계획에서는 어떤 속성 및 속성 간 관계에 집중적으로 관찰할지, 최적의 방법은 무엇일지 등등 
+   1) 분석의 목적과 변수가 무엇이 있는지 확인. 개별 변수의 이름/설명을 가지는지 확인
+   2) 데이터 전체적으로 살펴보기. head 나 tail 부분 확인, 이상치 결측치 등등
+   3) 데이터 개별 속성값 관찰하기. 각 속성 값이 예측한 범위와 분포를 갖는지 확인. 그렇지 않다면 이유 확인
+   4) 속성 간의 관계에 초점을 맞추어 개별 속성 관찰에서 찾아내지 못한 패턴 발견 (상관관계, 시각화)
+
+```python 
+sns.pairplot(main_df[numeric_col_name]) 
+```
+
+ ### - Common methods used for EDA
+   * Descriptive Statistics
+     - numerical data
+       + pd.describe() method 이용하여 brief summary / basic statistics
+       + sns.boxplot() method 로 graph of distribution  
+     - categorical data
+       + pd.value_counts() method 이용하여 summary 
+
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import numpy as np
+from scipy import stats
+
+df = pd.read_csv('input.csv') # read data from CSV file
+df.head()
+
+# for numerical data 
+df.describe() # mean, standard deviation, max & min values
+
+# for categorical data
+df['column_name'].value_counts()
+```
+
+   * Grouping of Data
+     - pd.groupby() method and pivot
+
+```python
+
+
+   * Handling missing values in dataset
+   * ANOVA: Analysis of variance
+   * Correlation 
+ 
+> Link : [EDA](https://medium.com/code-heroku/introduction-to-exploratory-data-analysis-eda-c0257f888676)
+
+
+y label 의 결과에 따라 각 column 과의 data 분포도를 볼 수 잇음 
+
  
 ## □ Stratified sampling 
  ### - 원본 데이터의 y 또는 그룹 비율 고려하여 샘플링  
@@ -528,3 +575,48 @@ https://github.com/blissray/s-python/tree/master/day3/imbalanced_dataset
 
 
 object
+
+
+
+/ 4일차/
+
+imbalanced data
+
+보통 트레이닝 data 는 F:T = 5:5 로 비율을 최대한 맞추고 test data 는 original data set 의 비율을 그대로 맞추자. 
+
+dataset resampling
+imbalanced class 가 충분히 많으면 under sampling -> false 데이터를 줄임
+                     부족하다면 over sampling -> true 데이터를 늘림
+데이터를 늘리는게 좋은 방식
+gpt? 로 텍스트 augmentation 가능
+
+딥러닝에서는 데이터 임베딩 가능 
+scikit learn 의 imbalanced dataset 확장 모듈 
+SMOTE 는잘 안됨.
+
+
+/ under sampling/
+
+random - 가장 작은 class 를 기준으로 random 하게 선택
+Nearmiss - heuristics based on NN algorithm
+AIIKNN - 자기 class 내에서 가장 가까운 데이터만 남김
+Instance hardness threshold : 모델을 사용해서 해당 모델이 나오는 확률 (predict_proba) 기반으로 sample 선택 
+
+/ over sampling / 
+random - 현재 가능한 데이터 일부를 복사
+
+/ Performance matrixs / 
+f1 말고도 많이 쓰는게 ROC curve (Receiver Operating Characteristics)
+
+
+잘 틀린거랑 잘 맞춘거의 비율? 
+
+
+lh 공사에서 하는 compas 라는 거 
+
+how to handle imbalanced dataset
+데이터를 늘려라 ! 앙상블과 알고리즘의 고도화가 할만하다
+
+melt 를 쓰자 
+
+data 시각화 ! 
