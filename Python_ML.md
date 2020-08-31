@@ -648,6 +648,64 @@ One hot 으로 먼저 바꿔줘야 한다.
 np.where(Y_data==True) # Y_data 가 True 인 값의 index 가 return 
 ```
 
+sklearn.naive_bayes.BernoulliNB
+NB 에서 0 또는 1로 ,,
+
+
+- Multinomial Naive Bayes
+X 값이 Binary 가 아니라 1 이상의 값을 가지느 ㄴ문제
+
+- Bag of words
+ 단어별로 인덱스를 부여해서 한 문장의 단어 개수를 vector 로 표현 
+
+- Multinomial naive bayes 식계산 방식이 다름
+
+분자 : 
+ --------------------------------------
+분모 : 특정 문서가 몇번 나왔는가 + smoothing value
+
+
+- count vectorizer..
+
+vector 화 시키는 방법은 다양한데, sklearn 을 이용하자. 
+stop word 등등 
+text data 일때도 
+
+
+/ processing
+1. data prepare
+데이터 로딩 / tagging
+2. 전처리
+cleansing / tokenization 띄어쓰기로 자른다. / stopword 제거 / stemming 
+3. vectorizer
+hyper parameter (Ngrams Threadshodl, TF-IDF or Bag of words) 
+bag of words 단점은 단어가 많이 출현했는데 그게 진짜 중요한 건지 아닌지 다르다.
+data 가 크면 bert 를 쓰는게,, log data 는 TF-IDF 도 괜찮다. 
+4. 
+
+multinominal 이랑 logistic regression 만 쓸 수 있다. text 데이터 이므로
+
+sklearn 의 pipeline 이용하기
+fit(X, y)
+에서 변환된걸 fit 하고 ... 예측하고 ..
+
+# gridsearch #
+
+
+
+## text data 처리 방법 ##
+1. 설치 
+conda install -c conda-forge fasttext
+conda install -c conda-forge transformers
+
+pip install --upgrade gensim
+pip install -U spacy
+python -m spacy download en
+python -m spacy download en_core_web_lg
+python -m spacy validate
+
+
+
 # ?? 
 ## □ AA
  ### - BB 
