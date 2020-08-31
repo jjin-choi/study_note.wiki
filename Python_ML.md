@@ -5,6 +5,9 @@ https://www.notion.so/blissray/Machine-Learning-Gachon-IME-2020-Spring-22692a782
 
 ime2020
 
+$$
+\sqrt{3x-1}+(1+x)^2
+$$
 
 # Dataset split 
 ## □ [Module] pandas
@@ -625,3 +628,34 @@ how to handle imbalanced dataset
 melt 를 쓰자 
 
 data 시각화 ! 
+
+
+[DAY06] Naive Bayes Classification 
+==================================
+
+# Probability 
+## □ Bayes's theorem
+ ### - 
+   * CC 
+   * DD
+
+
+> <img width="300" src="https://cdn.kastatic.org/googleusercontent/7wjRBuY3NpLE_lQiypt1E2yIQBxqenT6L92UX22pn5hl5IRNAiRj97tLoWjzU2fJkbzJe_RtZ_kFu9g6gEa156Ov"> <br/>
+
+One hot 으로 먼저 바꿔줘야 한다. 
+
+```python
+np.where(Y_data==True) # Y_data 가 True 인 값의 index 가 return 
+```
+
+# ?? 
+## □ AA
+ ### - BB 
+   * CC 
+   * DD
+
+# ?? 
+## □ AA
+ ### - BB 
+   * CC 
+   * DD
