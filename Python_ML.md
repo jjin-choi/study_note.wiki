@@ -708,7 +708,7 @@ python -m spacy validate
 
 
 https://datascienceschool.net/view-notebook/3e7aadbf88ed4f0d87a76f9ddc925d69/
-이 내용 정리하기
+이 내용 정리하기https://chan-lab.tistory.com/27
 
 # ?? 
 ## □ AA
