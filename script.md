@@ -11,9 +11,10 @@ When you encounter these kinds of errors, it means there is no DVLR system works
 First, you might make a typo in VWP ID so please check the ID and version.
 If the command is correct, the email address on Attribute file may not be correct or your information on TOSS Database has been wrong. In this case, please make sure whether the email address registered in toss database is same as the one on attribute file. You could refer to the guideline on how to check and how to update the toss information on sWiki.
 Or this error could occur if you have multiple VWP IDs. When creating system workspaces by new-label command, the workspaces are mapped to certain ID for each user. You can check the result of the configuration on the web site. We’re looking for the ways how can be provided the configuration through CLI.
-If your issue is not covered by any of them I mentioned, then please contact AT part by filling out the form at this site or messaging us directly. 
+If your issue is not covered by any of them I mentioned, then please contact AT part directly. 
 To have the issue resolved as quickly as possible, please provide the following information.
 your VWP ID / the email address / whether the information on toss database is correct
+
 
 Q: I get an error message like the below when using dvlr submit with -l option.
 Some errors may occur during submit, too. 
@@ -28,8 +29,7 @@ You can get job status and DVA JOB ID that is still running by dvlr show.
 If you want to discard the job and execute it again, please use dvlr flush.
 
 Q: What’s the difference between dvlr report and dvlr show? 
-dvlr show command literally show all the historical results of testcases. Therefore, if the name of failed test case, or owner, or attribute status has been changed, testcases failed once, then the result of dvlr show remains failed.  
-On the other hand, dvlr report command provides you the latest result of testcases reflecting the most up-to-date version of attribute file that has been updated by dvlr attr.
+dvlr show command literally show all the historical results of testcases. Therefore, testcases once failed, then the result of dvlr show could remain failed if the name, or owner, or attribute status of failed testcase has been changed. On the other hand, dvlr report command provides you the latest result of testcases reflecting the most up-to-date version of attribute file that has been updated by dvlr attr.
 
 Q. Why are my jobs still failed even if I submit/start DVLR job?
 Each time a rerun is performed, a log file is generated in a different directory. So please check log file has been changed on new directory, that means the testcase has been simulated. 
