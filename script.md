@@ -1,6 +1,5 @@
 Q: What happens when dvlr start runs? 
-Many uses wonder why it takes so long time for simulate the testcases.
-A DVA job proceeds in the following order.
+Many uses wonder why it takes so long time for simulate the testcases. A DVA job proceeds in the following order.
 -   sync the files that you submitted with -l option
 -   execute the script by getting -pre option. 
 -   compile for all of design units. If you entered multiple design units -de option, simulation doesn’t start until all of compiles are completed. Also, even if one of compile has been failed, simulation step would be skipped. 
@@ -32,9 +31,9 @@ Q: What’s the difference between dvlr report and dvlr show?
 dvlr show command literally show all the historical results of testcases. Therefore, testcases once failed, then the result of dvlr show could remain failed if the name, or owner, or attribute status of failed testcase has been changed. On the other hand, dvlr report command provides you the latest result of testcases reflecting the most up-to-date version of attribute file that has been updated by dvlr attr.
 
 Q. Why are my jobs still failed even if I submit/start DVLR job?
-Each time a rerun is performed, a log file is generated in a different directory. So please check log file has been changed on new directory, that means the testcase has been simulated. 
+Each time a rerun is performed, a log file is generated in a different directory. So please check log file has been written on new directory, and that means the testcase has been simulated. 
 You could check the status of testcase on VM_RUN_STATUS file on the same directory with log file. 
-If the testcase has been passed but dvlr report said it’s failed or still running, it is highly possible that status of testcases in DVLR database and status in vManager database doesn't match. It may take 10 minutes up update testcase status in DVLR system. 
+If the testcase has been passed but dvlr report said it’s still failed or running, it is highly possible that status of testcases in DVLR database doesn’t match with status in vManager. It may take 10 minutes update status on DVLR database. 
 
 Q. Why are my jobs still failed even if I submit/start DVLR job?
 Other issues could be happened because of vManager, LSF, and DVLR daemon.
