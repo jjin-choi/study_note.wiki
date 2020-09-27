@@ -3,6 +3,8 @@
 
 https://www.notion.so/blissray/Machine-Learning-Gachon-IME-2020-Spring-22692a7825d8412ca2a1336411ef4191
 
+
+// spacy / itidfvectorizer (sklearn.feature_extraction.text)
 ime2020
 
 $$
