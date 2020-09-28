@@ -3,9 +3,20 @@
 
 https://www.notion.so/blissray/Machine-Learning-Gachon-IME-2020-Spring-22692a7825d8412ca2a1336411ef4191
 
-
+http://www.phontron.com/class/nn4nlp2019/schedule.html
 // spacy / itidfvectorizer (sklearn.feature_extraction.text) / tsne
+
+
+https://lss.fnal.gov/archive/2019/slides/fermilab-slides-19-718-cms.pdf
+http://www.iasonltd.com/wp-upload/all/2020_NPL_Classification_A_Random_Forest_Approach_(Rev).pdf
+https://ieeexplore.ieee.org/abstract/document/8695493
+
+파이토치 
+
+https://medium.com/@dodghekgoo/nlp-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0-%EA%B8%B0%EC%B4%88%ED%8E%B8-d07405383453
+
 ime2020
+https://wikidocs.net/21667
 
 $$
 \sqrt{3x-1}+(1+x)^2
