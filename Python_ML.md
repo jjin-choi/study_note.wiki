@@ -734,3 +734,16 @@ https://datascienceschool.net/view-notebook/3e7aadbf88ed4f0d87a76f9ddc925d69/
  ### - BB 
    * CC 
    * DD
+
+
+
+
+2020.10.03
+
+The 5 clustering algorithms data scientists need to know
+
+clustering ? data point set 을 기준으로 비지도적으로 분류하기 위한 것.
+같은 group 에 속한 data points 는 특징과 비슷한 속성을 갖고 있음. 다른 group 에 속한 data points 와는 비슷하지 않는 특징 속성 가져야 한다. 
+https://michigusa-nlp.tistory.com/27
+
+1) K-means clustering
