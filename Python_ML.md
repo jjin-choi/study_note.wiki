@@ -749,5 +749,5 @@ https://ratsgo.github.io/machine%20learning/2017/04/16/clustering/
 
 https://astralworld58.tistory.com/58
 
-
+https://skyil.tistory.com/33
 1) K-means clustering
