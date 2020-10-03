@@ -1,4 +1,17 @@
+이거부터 보자
+https://lovit.github.io/nlp/representation/2018/03/26/word_doc_embedding/
+
+https://lovit.github.io/nlp/machine%20learning/2018/03/21/kmeans_cluster_labeling/
+
+https://stackoverrun.com/ko/q/7967067
+
+http://doc.mindscale.kr/km/unstructured/04.html
+
+https://frhyme.github.io/python-lib/document-clustering/
+
+
 [DAY01] Dataset & Performance metrics 
+
 ======================================
 
 https://www.notion.so/blissray/Machine-Learning-Gachon-IME-2020-Spring-22692a7825d8412ca2a1336411ef4191
