@@ -1,3 +1,8 @@
+https://webcache.googleusercontent.com/search?q=cache:KvDHc7ueugsJ:https://www.holaxprogramming.com/2017/06/28/python-project-structures/+&cd=9&hl=ko&ct=clnk&gl=kr
+
+정리하기 
+
+
 200824
 
 Data Analysis
