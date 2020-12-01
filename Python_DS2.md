@@ -1,3 +1,16 @@
+## Numpy
+ - numpy 는 np.array 함수를 활용하여 배열 생성함 (ndarray) 
+ - 하나의 데이터 type 만 배열에 넣을 수 있음
+ - List 와 가장 큰 차이점은 Dynamic typing not supported 
+ - array shape (vector : ex) (4,))  or (matrix : ex) (4,3)) 
+    + 새로운 차원이 생길때마다 앞으로 들어가고 맨 처음 생긴 dimension 이 뒤로 계속 밀린다.
+ - array size 는 원소의 개수 / ndim : 몇 차원인지
+ - array dtype : ndarray 의 single element 가 가지는 data type 이며 각 element 가 차지하는 mem 크기 결정
+ - .reshpae(-1, 2) : column 이 주어졌을 때 size 에 맞는 row 개수를 선정해라 
+ - .flatten() 
+
+ - list 와 달리 [0][0] 도 가능하고 [0,0] 도 표기 가능하다.
+
 ## matplotlib
  - pyplot 객체를 사용하여 데이터 표시 
  - 그래프는 figure (도화지) 객체에 생성된다. 
