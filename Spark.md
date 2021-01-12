@@ -36,9 +36,21 @@ Introduction to Spark
      + 클러스터의 여러 노드에 분산되고 저장되는 분산 데이터 집합 구성 요소
      + Computed across multiple notes
      + Results are aggregated by the driver
-   * DataFrame API : RDD 속성의 대부분을 상속함. (resilient + distributed) + __metadata__
- - 
+   * DataFrame API : RDD 속성의 대부분을 상속함. (resilient + distributed) + `__metadata__`
+     + Metadata : Number of columns, Data types : 즉 데이터를 저장하고 해당 방향 비순환 그래프를 사용하여 적용할 변환을 아는 것 외에도 데이터의 metadata about the number of columns in your dataset and the datatypes 
+     + 즉 Excel 이나 csv 파일과 유사하다고 생각할 수 있음. 열 맨 위에 data type 을 지정할 수 있음 (call type)
+   * Spark : is not a database. __It's compute engine that can read from databases.__
+     + But data is ephemeral (일시적). 즉, spark cluster 가 다운되더라도 data 를 잃지 않음.
+     + You can think about it if one of your friends goes out for lunch from your Spark cluster, leaves your cluster, you haven't lost the data that friend was responsible for.
+     + DataFrame 은 SQL table 도 아니고 excel 이나 csv 도 아님. 그것은 abstractions on top of these underlying data sources 
+     + 기본 데이터 소스 위의 추상화 ? 
+     +  The analogy I'm going to give you when we're talking about Catalyst is that when you're using the DataFrame API, __you specify what you want to be done__ not how you want it to be done.
+   * Spark DataFrame Execution
+     + Unresolved logical plan before look-up in data catalog 
+     + Then Catalyst resolves them and creates a logical plan  
 
+
+https://miro.medium.com/max/1024/0*ELPpKAeGfzBliCVH.png
 
 =============
 § 
