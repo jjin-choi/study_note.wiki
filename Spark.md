@@ -48,9 +48,22 @@ Introduction to Spark
    * Spark DataFrame Execution
      + Unresolved logical plan before look-up in data catalog 
      + Then Catalyst resolves them and creates a logical plan  
+     + > <img width="1000" src="https://miro.medium.com/max/1024/0*ELPpKAeGfzBliCVH.png" alt="memory" title="Spark DataFrame Execution"><br/>
+     + Link: [Spark DataFrame Execution](https://miro.medium.com/max/1024/0*ELPpKAeGfzBliCVH.png, "Spark DataFrame Execution") 
+     + Catalyst 외에도 DataFrame 이 RDD 보다 효과 있는 이유에 기여할 Project Tungsten 이 있음 
 
+§ Databricks Environment  
+ - Databricks Environment : a unified analytics platform that enables data science and engineering teams to run all analytics in one place. 
+   * This includes running reports, empowering dashboards, as well as running extract transform load jobs known as ETL. This is where new data is cleaned and inserted into databases. On Databricks you can also run machine learning and streaming jobs as well.
+   * Most important to us in this course is the hosted notebook environment. This means that we can interact with our data in real time by running cells of code hosted on a Databricks server.
+     +  This code will actually be executing against a Spark cluster. 
+     + Spark can be tricky to set up, since it involves networking together different machines. 
+     + Databricks is going to manage the installation and setup for us so that we can focus on doing our analytics in SQL. 
+   *  In practice though, Spark is about scaling computation.
+     + So Community Edition allows us to prototype code but not quite unleash the full power of distributed computation.
+   * navigate to Databricks.com
+ - 
 
-https://miro.medium.com/max/1024/0*ELPpKAeGfzBliCVH.png
 
 =============
 § 
