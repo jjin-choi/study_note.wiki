@@ -29,8 +29,8 @@ for (int i = 0; in[i]; i++) // while in[i] is True
 □ Bit-wise Operator 
 ---------------
  - AND (&)
- - Left / Right shift #picture# (>> / <<) 
- - ![](https://www.google.com/url?sa=i&url=http%3A%2F%2Fm.blog.naver.com%2Frnfkclsp89%2F100191987092&psig=AOvVaw2aDKnEXewDzNilCFyULFWD&ust=1615852875351000&source=images&cd=vfe&ved=0CAIQjRxqFwoTCLDp7Nmbse8CFQAAAAAdAAAAABAD)
+ - Left / Right shift 
+ - ![shift operator ](https://m.blog.naver.com/rnfkclsp89/100191987092?view=img_1)
      . 
 
 □ Base Conversion 
@@ -219,6 +219,96 @@ struct Node {
    + **N 이 100,000 라고 주어지면 n^2 으로 풀지 말라는 의미 ... ! nlogn 혹은 n 으로 풀자 **
    + O(n^2) 으로 계산하게 되면 시간 초과 발생 .. ! 
 
+```c
+#define THIS_CODE_IS_RUNNING
+#ifdef THIS_CODE_IS_RUNNING
 
+#include <stdio.h>
+#define MAX int(1e5 + 5)
+int N, in[MAX], sum, max;
 
+int main()
+{
+	freopen("input.txt", "r", stdin);
+	scanf("%d", &N);
 
+	for (int n = 0; n < N; n++)
+	{
+		scanf("%d", &in[n]);
+		if (sum < 0) sum = in[n]; // 0보다 작아지는 sum 은 더해 줄 필요가 없어짐 ! 
+		else sum += in[n];
+
+		max = (max < sum) ? sum : max;
+	}
+
+	printf("%d\n", max);
+	return 0;
+}
+
+#endif
+```
+
+□ [D] 용액
+---------------
+
+```c
+
+#ifdef THIS_CODE_IS_RUNNING
+
+#include <stdio.h>
+#define MAX (int)(1e5 + 5)
+
+int N, num[MAX];
+int min = 2e9;
+int ansL, ansR;
+
+void input_data()
+{
+	freopen("input.txt", "r", stdin);
+	scanf("%d", &N);
+
+	for (int n = 0; n < N; n++) scanf("%d", num + n);
+}
+
+int abs(int x) { return (x < 0) ? -x : x; }
+
+void save_val(int L, int R)
+{
+	ansL = num[L], ansR = num[R];
+}
+
+void my_solution()
+{
+	int L = 0, R = N - 1;
+
+	while (L < R) 
+	{
+		int sum = num[L] + num[R];
+
+		if (sum == 0) {
+			save_val(L, R);
+			break;
+		}
+
+		if (min > abs(sum)) {
+			min = abs(sum);
+			save_val(L, R);
+		}
+
+		if (sum > 0) R--;
+		else L++;
+	}
+
+	printf("%d %d\n", ansL, ansR);
+}
+
+int main()
+{
+	input_data();
+	my_solution();
+
+	return 0;
+}
+
+#endif
+```
