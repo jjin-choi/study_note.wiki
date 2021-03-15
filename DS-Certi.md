@@ -2,6 +2,7 @@
 ==============
 
 □ C++ Syntax
+---------------
 ```c
 // long long -> ll 로 대체 가능
 typedef long long ll;	   
@@ -318,3 +319,104 @@ int main()
 
 #endif
 ```
+
+□ Linked List
+---------------
+ - node 에는 data field + link field
+   + link field 는 배열로도 가질 수 있음. 
+ - 생성 방법
+   + memory pool : 정적 배열을 필요한 만큼 생성하여 순서대로 이용 (구현 편리) 
+     . 초기화 시에도 사용된 배열 위치만 0 으로 옮겨주면 됨. 
+   + 동적 할당 : new 혹은 malloc 으로 필요할 때 동적 할당. 사용 후 delete 또는 free 로 반드시 해제 
+     . 메모리 단편화. 테스트마다 초기화 부담. 구현 복잡. 
+
+ - 설계 시 고려야 할 사항 : singly ? doubly ? / 2. dummy 0 ? 1 ? 2 ? / 3. insert 혹은 erase 는 head only ? random access ? 
+   + Singly / Head access only (Stack style) / Dummy X 
+     . 구현하기 가장 간편. 자주 쓰임. 순서 상관 없이 head 로만. hash chaining 시 주로 쓰임
+   + Singly / Random access / Dummy 1 
+     . random access 할 때는 꼭 dummy node 를 사용하도록.. !
+     . 이 방법보다는 아래 (Doubly / Random) 을 쓰는 방식이 더 많음.  
+   + Doubly / Random access / Dummy 1 
+     . 노드 간 자유로운 이동 / 특정 위치의 삽입, 삭제 시 유용
+
+
+□ [E] 스택
+---------------
+
+```c
+#define THIS_CODE_IS_RUNNING
+#ifdef THIS_CODE_IS_RUNNING
+
+#define MAX (100+5)
+#include <stdio.h>
+int N, bcnt, size;
+
+// struct 는 class 와 비슷한데, default 가 public 인 점이 class 와 다르다 .
+// class 의 default : private
+struct _node
+{
+	int val;
+	_node *next;
+	_node *alloc(int _val, _node* _next) 
+	{
+		val = _val;
+		next = _next;
+		return this;
+	}
+} stack[MAX], *head;
+// head 는 pointer 로 선언 
+
+void push_node()
+{
+	int in;
+	scanf("%d", &in);
+	head = stack[bcnt++].alloc(in, head);
+	size++;
+}
+
+void size_stack()
+{
+	printf("%d\n", size);
+}
+
+void pop_node()
+{
+	if (head == NULL) // NULL 혹은 0 이면 비어져 있는 것
+		printf("empty\n");
+	
+	else
+	{
+		printf("%d\n", head->val);
+		head = head->next;
+		size--;
+	}
+}
+
+void solution()
+{
+	freopen("input.txt", "r", stdin);
+	scanf("%d", &N);
+
+	int val;
+
+	for (int n = 0; n < N; n++)
+	{
+		char cmd;
+		scanf(" %c", &cmd); 
+		// 앞에 한 칸을 띄어주면 enter 나 의미 없는 값을 걸러주게 됨. 
+		
+		if (cmd == 'i')		 push_node();
+		else if (cmd == 'c') size_stack();
+		else if (cmd == 'o') pop_node();
+	}
+}
+
+int main()
+{
+	solution();
+	return 0;
+}
+
+#endif
+```
+
