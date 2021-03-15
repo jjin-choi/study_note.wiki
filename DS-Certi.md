@@ -39,7 +39,7 @@ for (int i = 0; in[i]; i++) // while in[i] is True
 ---------------
  - Horner's method 
    + for 문 수행할 때 앞서 계산한 값을 이용하여 계산하기 ! 
- > <img width="400" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTri0stiCR11hH5NviXIASG9OjWcxfn96h4Fg&usqp=CAU" alt="shift operator" title="Shift Operator"><br/>
+ > <img width="400" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTri0stiCR11hH5NviXIASG9OjWcxfn96h4Fg&usqp=CAU" alt="horner's method" title="Horner's method"><br/>
 
  
 □ [A] 진법 변환 
@@ -197,7 +197,10 @@ int main()
    + 힙 영역 : 사용자 동적 할당 (런 타임에 크기가 결정됨) 
    + 스택 영역 : 지역/매개 변수 (컴파일 타임에 크기가 결정) 
 
- - 자료형 #PICTURE#
+ - 자료형
+ > <img width="700" src="https://lh3.googleusercontent.com/proxy/xM3EyEJfUB4YbYmSpyJelfM9sZOT2iAm0d5K5TG4eMS_Dzk73hQ7xil95hpnuiwEOm_lQmql7cqD0k_qjQYWqD4aDjvZ7S3BeEGS-MP3LBo" alt="type" title="Type"><br/>
+
+
    + 모든 pointer 변수는 8 bytes !
 
  - 아래 코드에서 Node people[100] 이 사용하는 총 메모리 크기는 ? 
