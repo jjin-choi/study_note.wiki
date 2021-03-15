@@ -424,3 +424,59 @@ int main()
 #endif
 ```
 
+
+
+□ [G] 요세푸스
+---------------
+
+```c
+#include <stdio.h>
+#define MAX (int)(1e5 + 5)
+
+int N, K, bcnt;
+
+struct _dnode {
+	
+	int num;
+	_dnode* prev;
+	_dnode* next;
+	_dnode* alloc(int _num, _dnode* _prev, _dnode* _next) {
+		num = _num, prev = _prev, next = _next;
+		if (prev) prev->next = this;
+		if (next) next->prev = this;
+		return this;
+	}
+
+	_dnode* erase()	{
+		if (prev) prev->next = this->next;
+		if (next) next->prev = this->prev;
+		return next;
+	}
+} dbuff[MAX], *head, *dcur;
+
+void my_solution()
+{
+	dcur->next = dcur->prev = dcur = dbuff[bcnt++].alloc(1, 0, 0);
+
+	for (int n = 2; n <= N; n++)
+		dcur = dbuff[bcnt++].alloc(n, dcur, dcur->next);
+
+	for (int n = 0; n < N; n++)
+	{
+		for (int k = 0; k < K; k++)
+			dcur = dcur->next;
+
+		printf("%d ", dcur->num);
+		dcur->erase();
+	}
+	printf("\n");
+}
+
+int main()
+{
+	scanf("%d %d", &N, &K);
+	my_solution();
+
+	return 0;
+}
+```
