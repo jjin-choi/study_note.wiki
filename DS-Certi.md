@@ -23,11 +23,14 @@ scanf("%s%d", in, &B);
 for (int i = 0; in[i]; i++) // while in[i] is True
 ```
 
+ - ctrl + k + c : 선택 영역 주석 처리
+ - ctrl + k + u : 선택 영역 주석 해제
+
 □ Bit-wise Operator 
 ---------------
  - AND (&)
  - Left / Right shift #picture# (>> / <<) 
-   + 
+ - ![](https://www.google.com/url?sa=i&url=http%3A%2F%2Fm.blog.naver.com%2Frnfkclsp89%2F100191987092&psig=AOvVaw2aDKnEXewDzNilCFyULFWD&ust=1615852875351000&source=images&cd=vfe&ved=0CAIQjRxqFwoTCLDp7Nmbse8CFQAAAAAdAAAAABAD)
      . 
 
 □ Base Conversion 
@@ -121,6 +124,10 @@ int main()
 ---------------
  - 포인터가 같은 방향으로 진행하는 경우 
    + ex) 연속된 부분 수열합이 6이 되는 개수 (단, 수열 값이 0 이상인 경우) 
+   + 새로운 값이 왔을 때 전 값이 음수이면 버리자.. ! 
+
+ - 포인터가 다른 방향으로 진행하는 경우
+   + ex) 수열이 정렬되어 있는 경우, 합이 0과 가장 가까운 쌍
 
 □ Sliding Window
 ---------------
@@ -206,8 +213,11 @@ struct Node {
 } people[100];
 ```
 
-
-
+□ [C] 연속 부분합 
+---------------
+ - **```오답노트```**
+   + **N 이 100,000 라고 주어지면 n^2 으로 풀지 말라는 의미 ... ! nlogn 혹은 n 으로 풀자 **
+   + O(n^2) 으로 계산하게 되면 시간 초과 발생 .. ! 
 
 
 
