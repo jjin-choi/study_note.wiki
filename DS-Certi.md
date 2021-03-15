@@ -343,7 +343,6 @@ int main()
    + Doubly / Random access / Dummy 1 
      . 노드 간 자유로운 이동 / 특정 위치의 삽입, 삭제 시 유용
 
-
 □ [E] 스택
 ---------------
 
@@ -424,7 +423,71 @@ int main()
 #endif
 ```
 
+□ [F] 큐
+---------------
 
+```c
+
+#include <stdio.h>
+#define MAX (100 + 5)
+
+int N, bcnt, size;
+
+struct _node {
+	int val;
+	_node* prev;
+	_node* next;
+	_node* alloc(int _val, _node* _prev, _node* _next) {
+		val = _val, prev = _prev, next = _next;
+		if (prev) prev->next = this;
+		if (next) next->prev = this;
+		return this;
+	}
+	_node* erase() {
+		if (prev) prev->next = this->next;
+		if (next) next->prev = this->prev;
+		return prev;
+	}
+} buff[MAX], *head, *cur;
+
+void init() { bcnt = 0; head = cur = buff[bcnt++].alloc(0, 0, 0); }
+void push_node() {
+	int val;
+	scanf("%d", &val);
+
+	cur = buff[bcnt++].alloc(val, cur, cur->next);
+	size++;
+}
+void print_size() { printf("%d\n", size); }
+void pop_node() {
+
+	if (head->next == NULL)
+		printf("empty\n");
+	else {
+		printf("%d\n", head->next->val);
+		head = head->next;
+		size--;
+	}
+}
+
+int main()
+{
+	freopen("input.txt", "r", stdin);
+	scanf("%d", &N);
+	init();
+
+	for (int n = 0; n < N; n++) {
+		char cmd;
+		scanf(" %c", &cmd);
+
+		if (cmd == 'i')	push_node();
+		if (cmd == 'c')	print_size();
+		if (cmd == 'o')	pop_node();
+	}
+
+	return 0;
+}
+```
 
 □ [G] 요세푸스
 ---------------
