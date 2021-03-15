@@ -170,9 +170,41 @@ int main()
 #endif
 ```
 
+□ Time complexity
+---------------
+ - Big-O 표기법 (N의 최고 차수만 고려. 계수 무시) 
+   + 가장 많은 loop 를 필요로 하는 로직이 프로그램의 시간 복잡도 
+   + 대략 O(1억) 정도를 1초로 생각 
+   + ex) O(2n^2 + 3n) ==> O(n^2)
 
+□ Space complexity
+---------------
+ - 1 MB = 1,024 KB = 1,048,576 B 
+ - 1 MB == 1,000 KB 로 편의상 이렇게 계산하자. 
+ - Pro 제한조건 : 256 MB 
+   + 코드 영역 : 실행할 프로그램의 코드. 구조체, CLASS 에서의 함수 등은 코드 영역으로 들어감. 
+   + 데이터 영역 : 전역/정적 변수
+   + 힙 영역 : 사용자 동적 할당 (런 타임에 크기가 결정됨) 
+   + 스택 영역 : 지역/매개 변수 (컴파일 타임에 크기가 결정) 
 
+ - 자료형 #PICTURE#
+   + 모든 pointer 변수는 8 bytes !
 
+ - 아래 코드에서 Node people[100] 이 사용하는 총 메모리 크기는 ? 
+   + 구조체 변수의 함수는 딱 한 번 코드 영역에 들어가기 때문에 함수 제외하고 생각하면 됨. 
+   + 따라서 (100 + 4 + 16 + 80) B * 100 개 = 20,000 B = 대략 20 KB
+
+```c
+struct Node {
+	char name[100];               // 1 B * 100 = 100 B
+	int score;                    // 4 B 
+	Node *prev, *next;            // 8 B * 2 = 16 B
+	Node *child[10];              // 8 B * 10 = 80 B
+
+	int max(int a, int b) { return a > b ? a : b; }
+	int min(int a, int b) { return a < b ? a : b; }
+} people[100];
+```
 
 
 
