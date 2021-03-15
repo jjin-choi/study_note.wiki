@@ -29,15 +29,18 @@ for (int i = 0; in[i]; i++) // while in[i] is True
 □ Bit-wise Operator 
 ---------------
  - AND (&)
- - Left / Right shift 
- - ![shift operator ](https://m.blog.naver.com/rnfkclsp89/100191987092?view=img_1)
-     . 
+ - SHIFT( >> / << ) 
+   + >> : 오른쪽으로 
+   + << : 왼쪽으로 !
+ > <img width="700" src="https://static.javatpoint.com/core/images/unsigned-right-shift-operator-in-java2.png" alt="shift operator" title="Shift Operator"><br/>
+
 
 □ Base Conversion 
 ---------------
  - Horner's method 
-   + #picture#
- 
+   + for 문 수행할 때 앞서 계산한 값을 이용하여 계산하기 ! 
+ > <img width="400" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTri0stiCR11hH5NviXIASG9OjWcxfn96h4Fg&usqp=CAU" alt="shift operator" title="Shift Operator"><br/>
+
  
 □ [A] 진법 변환 
 ---------------
