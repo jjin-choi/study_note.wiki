@@ -1,3 +1,7 @@
+□ 강사 정보 
+ - knox : swc50.sec
+ - 외부메일 : ilbbke@gmail.com
+
 § Day 01 (Bit operator & Linked List) 
 ==============
 
