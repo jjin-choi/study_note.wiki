@@ -480,3 +480,80 @@ int main()
 	return 0;
 }
 ```
+
+
+□ [H] 키로거
+---------------
+ - **```오답노트```**
+   + doubly linked list 일 때에는 곡 dummy node 를 1개 이상 만들자 !
+     . ```head = cur = buff[bcnt++].alloc(0, 0, 0);```
+     . head 의 next 는 항상 첫 시작을 가리키게 된다. 
+   + Test case 가 있는 경우는 반드시 초기화를 해주지 
+     . bcnt = 0 으로 해주고 dummy node 만들어 주면 됨. 
+   + remove 할 때에는 꼭 앞 뒤 상황을 체크해주어야 한다. 
+
+```c
+
+#include <stdio.h>
+#define MAX (int)(1e6 + 5)
+
+int T, bcnt;
+char in[MAX];
+
+struct _node
+{
+	char ch;
+	_node* prev;
+	_node* next;
+
+	_node* alloc(char _ch, _node* _prev, _node* _next)
+	{
+		ch = _ch, prev = _prev, next = _next;
+		if (prev) prev->next = this;
+		if (next) next->prev = this;
+		return this;
+	}
+
+	_node* erase()
+	{
+		if (prev) prev->next = this->next;
+		if (next) next->prev = this->prev;
+		return prev;
+	}
+} buff[MAX], *head, *cur;
+
+
+void init() { bcnt = 0; head = cur = buff[bcnt++].alloc(0, 0, 0); } // init 꼭 해주기 !!! 
+void push_node(char ch) { cur = buff[bcnt++].alloc(ch, cur, cur->next); }
+void pop_node() { if (cur != head) cur = cur->erase(); } // head 와 동일한 경우에 주의 
+void move_left() { if (cur->prev) cur = cur->prev; }
+void move_right() { if (cur->next) cur = cur->next; }
+void print_node() {
+	for (_node *temp = head->next; temp; temp = temp->next)
+		printf("%c", temp->ch);
+	printf("\n");
+}
+
+int main() {
+	freopen("input.txt", "r", stdin);
+	scanf("%d", &T);
+
+	for (int t = 0; t < T; t++)
+	{
+		init();
+		scanf("%s", in);
+
+		for (int i = 0; in[i]; i++)
+		{
+			if (in[i] == '-') pop_node();
+			else if (in[i] == '<') move_left();
+			else if (in[i] == '>') move_right();
+			else push_node(in[i]);
+		}
+		print_node();
+	}
+	
+	return 0;
+}
+```
+
