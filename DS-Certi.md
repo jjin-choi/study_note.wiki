@@ -620,3 +620,144 @@ int main() {
 }
 ```
 
+§ Day 02 (Linked List & Hash) 
+==============
+
+□ [I] 등수 찾기 
+---------------
+```c
+```
+
+□ Hash 
+---------------
+ - key 같으면 같은 정보라는 것을 판별할 수 있는 고유 값
+ - search : 원하는 data 의 실제 저장 위치 (index) 찾아나가는 방법
+ - 종류 : linear search / direct address table / hash O(1+a)
+
+ - 알파벳 (대소문자) 인 경우 a~z : 1~26 + A~Z : 27~52 즉 53 진법으로도 사용 가능.
+   + 두 자리 : aA : 1 * 53 + 27 
+   + 세 자리 : abZ : 1 * 53 ^ 2 + 2 * 53 + 52
+   + 소문자 4자리 (27^4) 이면 531,441 즉 50만 정도라 hash table 없이 direct table 로도 가능. 
+   + 소문자 5자리 (27^5) 이면 15,000,000 B = 15,000 KB = 15MB 정도라 direct table 로도 가능.
+   + 6자리 이상으로 가면 이 때부터는 hash 로 ... (단 데이터 수가 적으면 hash 사용 안하고 linear search 도 가능) 
+
+ - hash table 에서 충돌하는 것은 chaining 적용 
+ > <img width="700" src="#picture#" alt="hash table" title="Hash Table"><br/>
+
+ - 문제 풀이 
+   + hash key 설정 (data 의 고유 값을 나타낼 수 있는 정보로 설정)
+   + hash function 설정 (djb2 함수 / k 진법)
+ > <img width="700" src="#picture#" alt="djb2" title="djb2"><br/> 
+   + collision 처리 방식 설정 (chaining / linear probing - 성능 보장이 안되는 경우 많음.. ) 
+   + hash table size 설정 
+     . chaining 시 들어오는 data 수의 제곱 수 만큼 해도 충분
+
+ - 예시
+   + 1 ~ 100 (hash 안해도 됨)
+   + -100 ~ 100 (hash 안해도 됨)
+   + 0 ~ 2^32-1 (모듈러 해서 hash table) 
+   + 소문자 4자 (hash 안해도 됨. direct addressing 으로도 가능) 
+   + 대,소문자,숫자 4자 (63진법.. 이므로 이 경우는 hash) 
+   + 숫자배열 (1 ~ 100 의 4개짜리 이면 hash func 으로..) 
+   + 2차원 맵
+
+ - hash function
+   + 정수를 해싱할 경우 (division method / multiplication method) 
+   + 문자열을 해싱할 경우 (djb2 함수) 
+
+```c
+// 나눗셈법 hash 함수
+/* 테이블 사이즈를 2 의 제곱수로 정하는 경우 다음과 같은 해시 함수를 사용할 수 있다
+아래
+SIZE = (1<<25) 는 2 의 제곱수의 한 예이다
+*/
+Const
+int SIZE = (1<<25) ; // 해시 테이블 사이즈 2 25 = 33554432 
+// SIZE : 1 0000 0000 0000 0000 0000 0000
+const int MOD = SIZE 1; // 33554432 1 = 33554431
+// MOD  : 0 1111 1111 1111 1111 1111 1111
+
+int hashTable [SIZE];
+unsigned int hashM int n) {
+// n % (2 의 제곱수 ) => n & ((2 의 제곱수) -1) 로 비트 연산을 사용할 수 있다
+return n & MOD; // return n % SIZE; 와 동일 
+}
+```
+
+```c
+// djb2 방식 (http://www.cse.yorku.ca/~oz/hash.html) 
+/// hash = 5381 * 33 ^ n + str [0] * 33 ^ (n 1) + str [0] * 33 ^ (n-2) + … + str[n-1] * 1
+/// 문자열을 5381 을 seed 로 하는 33 진법수로 읽는 것과 같은 의미이다
+unsigned long djb2( unsigned char *str) {
+   unsigned long hash = 5381 ;; // 소수
+   int c;
+   while (c = *str++) {
+      hash = ((hash << 5) + hash) + c; /* hash = hash * 33 + c ;
+      /// hash 는 32bit 정수이므로 문자열이 길어지면 32bit 초과 분은 소멸된다
+      /// 따라서 hash = (hash*33 + c) %(long long)4294967296; 과 같은 의미가 된다
+   }
+   return hash;
+   /// return hash % MOD; 와 같이 바꾸어 사용할 수도 잇다. 
+```
+
+ - collision 충돌 관리
+   + hashing 되는 원소를 모두 하나의 linked list 로 관리. 
+   + 추가적인 linked list 필요
+
+```c
+// chaining 을 이용한 충돌 해결 
+// 정적 배열과 myAssign 멤버 함수 사용 (해시 값이 충돌하는 경우 키를 스택 형식으로 저장) 
+const int MOD = SIZE - 1;
+const int BUFFERSIZE = (int) 16e6 + 5;
+int bcnt;
+struct _node {
+   int key, cnt;
+   _node* next;
+   _node* alloc(int _key, _cnt, _node* _neext) {
+      key = _key, cnt = _cnt, next = _next;
+      return this;
+   }
+} buff[BUFFERSIZE], *hash[SIZE];
+
+void probing (int hidx, int key) {
+   _node *p = hash[hidx];
+   while (p && p->key != key) { p = p->next; }
+   // p->key == key 인 경우
+   if (p && p->key == key) p->cnt++;
+   else // hash[hidx] 의 맨 앞에 새로운 노드 삽입
+      hash[hidx] = buff[bcnt++].alloc(key, 1, hash[hidx]);
+}
+```
+
+
+
+```c
+// chaining 을 이용한 충돌 해결 
+// 정적 배열과 myAssign 멤버 함수 사용 (해시 값이 충돌하는 경우 키를 오름차순으로 저장) 
+const int MOD = SIZE - 1;
+const int BUFFERSIZE = (int) 16e6 + 5;
+int bcnt;
+struct _node {
+   int key, cnt;
+   _node* next;
+   _node* alloc(int _key, _cnt, _node* _neext) {
+      key = _key, cnt = _cnt, next = _next;
+      return this;
+   }
+} buff[BUFFERSIZE], *hash[SIZE];
+
+void probing2(int hidx, int key) {
+   _node *p = hash[hidx], *q = p; // *q 추가 됨 ! 
+   while (p && p->key < key) { q = p, p = p->next; }
+
+   // hash[hidx] == NULL 이거나 hash[hidx]->key > key 인 경우 
+   if (p == hash[hidx]) { hash[hidx] = buff[bcnt++].alloc(key, 1, p); }
+
+   else if (p && p->key == key) p->cnt++;
+
+   // q 와 p 사이에 새로운 노드 삽입
+   else { q->next = buff[bcnt++].alloc(key, 1, p); }
+   
+}
+```
+
