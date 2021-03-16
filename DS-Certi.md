@@ -761,3 +761,86 @@ void probing2(int hidx, int key) {
 }
 ```
 
+
+□ [K] 합이 0이 되는 쌍
+---------------
+
+ - **```오답노트```**
+   + hash 문제 풀이 : key 설정 / function 설정 / collision 처리 - chaining / hash table size 설정 
+   + singly 일 경우의 format : head = buff.alloc(X, head)
+   + stack style 즉 singly 에서는 dummy 노드 필요 없이 맨 앞에 넣어줌. 
+   + probing 을 반드시 해주자.. 그리고 hcnt 와 hidx 를 헷갈리지 않기 ㅠㅠㅠ 
+   + SIZE 는 어떻게 정해지는지.. 아직 잘 모르겠음. 
+
+```c
+
+const int SIZE = 1 << 24;
+const int MASK = SIZE - 1;
+const int MAX = 4003;
+unsigned long long ans;
+
+int N, A[MAX], B[MAX], C[MAX], D[MAX], hcnt;
+
+struct _hash {
+	int key; 
+	int cnt;
+	_hash* next;
+	_hash* alloc(int _key, _hash* _next) {
+		key = _key, next = _next;
+		return this;
+	}
+} hbuff[MAX * MAX], *hash[SIZE]; // hash size 는 24. buff size 는 입력 수 * 입력 수
+
+int hash_func(int x) { return x & MASK; }
+_hash* probing(int key) {
+	int hidx = hash_func(key);
+
+	for (_hash* cur = hash[hidx]; cur; cur = cur->next )
+		if (cur->key == key) return cur;
+	return 0;
+}
+
+void insert_hash()
+{
+	for (int a = 0; a < N; a++) {
+		for (int b = 0; b < N; b++) {
+			int hidx = hash_func(A[a] + B[b]);
+
+			_hash* cur = probing(A[a] + B[b]);
+			if (cur) cur->cnt++;
+			else {
+				hash[hidx] = hbuff[hcnt++].alloc(A[a] + B[b], hash[hidx]);
+				hash[hidx]->cnt++;
+			}
+		}
+	}
+}
+
+void check_hash()
+{
+	for (int c = 0; c < N; c++) {
+		for (int d = 0; d < N; d++) {
+			int hidx = hash_func(-(C[c] + D[d]));
+
+			_hash* cur = probing(-(C[c] + D[d]));
+			if (cur) 
+				ans += cur->cnt;
+		}
+	}
+}
+
+int main()
+{
+	freopen("input.txt", "r", stdin);
+	scanf("%d", &N);
+
+	for (int n = 0; n < N; n++)
+		scanf("%d %d %d %d", A + n, B + n, C + n, D + n);
+
+	insert_hash();
+	check_hash();
+
+	printf("%llu\n", ans);
+	return 0;
+}
+```
