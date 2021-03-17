@@ -1010,3 +1010,7 @@ int main()
    + null 참조 시 Runtime Error:Segmentation fault 발생 !! 
    + 문제 잘 읽기.. :) 특히 조건문 !!! 주의하기 
 
+
+□ [O] 패턴 찾기 
+---------------
+
