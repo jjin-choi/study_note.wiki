@@ -1008,4 +1008,5 @@ int main()
 
  - **```오답노트```**
    + null 참조 시 Runtime Error:Segmentation fault 발생 !! 
+   + 문제 잘 읽기.. :) 특히 조건문 !!! 주의하기 
 
