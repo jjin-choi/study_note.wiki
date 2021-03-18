@@ -515,3 +515,138 @@ struct _priority_queue {
 
 } minpq, maxpq;
 ```
+
+□ [U] 회원 참여도 분석1
+---------------
+
+```c
+#include <stdio.h>
+
+typedef unsigned long long ull;
+const int MAX = (int)(1e5 + 3);
+int N, M;
+
+struct _member { int id; int freq; } mem[MAX];
+
+template <typename _Type> 
+void _swap(_Type &x, _Type &y) { _Type temp = x; x = y; y = temp; }
+
+bool max(_member x, _member y) { 
+	if (x.freq == y.freq) return x.id > y.id; 
+	return x.freq > y.freq; 
+}
+
+bool min(_member x, _member y) {
+	if (x.freq == y.freq) return x.id < y.id;
+	return x.freq < y.freq;
+}
+
+struct _priority_queue {
+	int hn;
+	int pos[MAX]; // id 들의 heap index 기록 
+	_member heap[MAX];
+	bool(*comp)(_member, _member);
+
+	void init(int type) { hn = 0; comp = type ? max : min; }
+	void swap(int x, int y) {
+		_swap(heap[x], heap[y]);
+		_swap(pos[heap[x].id], pos[heap[y].id]);
+	}
+
+	void up(int hidx) {
+		for (int c = hidx; c > 1; c /= 2) {
+			if (comp(heap[c], heap[c / 2])) swap(c, c / 2);
+			else break;
+		}
+	}
+
+	void down(int hidx) {
+		for (int c = hidx * 2; c <= hn; c *= 2) {
+			if (c < hn && !comp(heap[c], heap[c + 1])) c++;
+			if (comp(heap[c], heap[c / 2])) swap(c, c / 2);
+			else break;
+		}
+	}
+
+	void push(_member newbie) {
+		heap[++hn] = newbie;
+		pos[newbie.id] = hn;
+		up(hn);
+	}
+
+	void pop() {
+		swap(1, hn--);
+		down(1);
+	}
+	
+	void erase(_member member) {
+		int hidx = pos[member.id];
+		swap(hidx, hn--);
+		up(hidx), down(hidx);
+	}
+
+	_member top() { return heap[1]; }
+} minpq, maxpq;
+
+ull total_frequency() {
+	ull sum = 0;
+
+	if (minpq.hn <= 2) return 0;
+
+	for (int m = 1; m <= minpq.hn; m++) 
+		sum += minpq.heap[m].freq;
+	
+	int max_freq = maxpq.top().freq;
+	int min_freq = minpq.top().freq;
+	
+	return sum - max_freq - min_freq;
+}
+
+int main()
+{
+	freopen("input.txt", "r", stdin);
+	scanf("%d %d", &N, &M);
+
+	minpq.init(0);
+	maxpq.init(1);
+
+	int cmd, id, freq;
+	
+	for (int m = 0; m < M; m++) {
+		scanf("%d", &cmd);
+
+		if (cmd == 0) {
+			scanf("%d %d", &id, &freq);
+			minpq.push({ id, freq });
+			maxpq.push({ id, freq });
+		}
+
+		if (cmd == 1) {
+			if (minpq.hn) {
+				_member min_mem = minpq.top();
+
+				minpq.pop();
+				maxpq.erase(min_mem);
+				printf("%d\n", min_mem.id);
+			}
+		}
+
+		if (cmd == 2) {
+			if (maxpq.hn) {
+				_member max_mem = maxpq.top();
+
+				maxpq.pop();
+				minpq.erase(max_mem);
+				printf("%d\n", max_mem.id);
+			}
+		}
+
+		if (cmd == 3) {
+			ull ans = total_frequency();
+			printf("%d\n", ans);
+		}
+	}
+	
+	return 0;
+}
+```
