@@ -340,7 +340,6 @@ struct _priority_queue {
 ```
 
 
-
 ```c
 //  lazy  update 
 
@@ -447,4 +446,73 @@ int main()
 
 	return 0;
 }
+```
+
+ - real time 일 때 함수 추가할 내용 
+   + up() : 현재 위치부터 /=2 하면서 조건에 맞으면 swap
+   + down() : 현재 위치가 parent 가 되기 때문에 parent * 2 부터 *=2 하면서 조건에 맞으면 swap
+   + erase() : (pop 형태와 비슷) pos[val] 로 hidx 가져와서 hidx 와 hn-- 에 대해 swap 후 up / down
+   + update() : (push 형태와 비슷) pos[val] 로 hidx 가져와서 up / down 
+   + swap() : heap 과 pos 둘 다 값 변경해주도록 
+
+```c
+struct _priority_queue {
+	int hn;
+	int heap[MAX]; // val 저장. 실제 정보는 S 배열에서 관리. 
+	int pos[MAX];  // val 의 heap index 저장. val 범위만큼 필요  
+
+	bool(*comp)(int, int);
+
+	void init(int type)	{ 
+		hn = 0; comp = type ? max : min; 
+	}
+
+	void swap(int x, int y) { 
+		_swap(heap[x], heap[y]); 
+		_swap(pos[heap[x]], pos[heap[y]]); // pos 에서의 index 는 heap[] 의 값인 것에 주의
+	}
+	
+	void up(int hidx) {
+		for (int c = hidx; c > 1; c /= 2) {
+			if (comp(heap[c], heap[c / 2])) swap(c, c / 2);
+			else break;
+		}
+	}
+
+	void down (int hidx) {
+		// hidx 가 부모이고 그 자식들 입장에서 움직여야 하므로, c 는 hidx * 2 , 즉 왼쪽 자식부터 시작 
+		for (int c = hidx * 2; c <= hn; c *= 2) {
+			if (c < hn && !comp(heap[c], heap[c + 1])) c++;
+			if (comp(heap[c], heap[c / 2])) swap(c, c / 2);
+			else break;
+		}
+	}
+
+	void update(int val) {
+		int hidx = pos[val];
+		up(hidx), down(hidx);
+	}
+
+	void erase(int val) {
+		int hidx = pos[val];
+		swap(hidx, hn--);
+		up(hidx), down(hidx);
+	}
+
+	void push(int val) {
+		heap[++hn] = val;
+		pos[val] = hn;
+		up(hn); down(hn); // up down 할 때에는 현재 hidx 로 하기 때문에 hn 
+	}
+
+	int pop() {
+		int ret = heap[1];
+		swap(1, hn--);
+		up(1); down(1);
+		return ret;
+	}
+
+	int top() { return heap[1]; }
+
+} minpq, maxpq;
 ```
