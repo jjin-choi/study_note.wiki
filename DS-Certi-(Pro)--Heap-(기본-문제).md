@@ -456,6 +456,7 @@ int main()
    + swap() : heap 과 pos 둘 다 값 변경해주도록 
 
 ```c
+
 struct _priority_queue {
 	int hn;
 	int heap[MAX]; // val 저장. 실제 정보는 S 배열에서 관리. 
@@ -502,14 +503,12 @@ struct _priority_queue {
 	void push(int val) {
 		heap[++hn] = val;
 		pos[val] = hn;
-		up(hn); down(hn); // up down 할 때에는 현재 hidx 로 하기 때문에 hn 
+		up(hn); // 할 때에는 현재 hidx 로 하기 때문에 hn 
 	}
 
-	int pop() {
-		int ret = heap[1];
+	void pop() {
 		swap(1, hn--);
-		up(1); down(1);
-		return ret;
+		down(1);
 	}
 
 	int top() { return heap[1]; }
