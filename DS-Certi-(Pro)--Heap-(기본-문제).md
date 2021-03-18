@@ -311,26 +311,26 @@ int main()
 ---------------
 
  - 중간 원소 update
-   + lazy update (erase / update)  
-     . pop 할 때 유효하지 않은 것을 버리는 방식
-     . // erase // 
-     . 중간 원소 erase 될 때, 별도의 배열로 유효한 값인지 표시
-     . top 뽑아낼 때 유효한 값인지 판별 후 유효하지 않으면 pop 하고 유효한 값 나올 때까지 반복
-     . // update /// 
-     . 중간 원소 update 될 때, update 된 정보를 heap 에 push.
-     . 중복해서 들어가기 때문에 실제 정보가 저장되는 별도의 배열이 있어, 
-     . top 뽑아낼 때 실제 정보와 같은지 판별하여 그렇지 않다면 pop 하고 유효한 값 나올 때까지 반복
+   + lazy update (erase / update)       
+     . pop 할 때 유효하지 않은 것을 버리는 방식     
+     . **// erase //**      
+     . 중간 원소 erase 될 때, 별도의 배열로 유효한 값인지 표시     
+     . top 뽑아낼 때 유효한 값인지 판별 후 유효하지 않으면 pop 하고 유효한 값 나올 때까지 반복     
+     . **// update //**      
+     . 중간 원소 update 될 때, update 된 정보를 heap 에 push.     
+     . 중복해서 들어가기 때문에 실제 정보가 저장되는 별도의 배열이 있어,      
+     . top 뽑아낼 때 실제 정보와 같은지 판별하여 그렇지 않다면 pop 하고 유효한 값 나올 때까지 반복     
 
-   + real time update (erase / update) 
-     . 이번 heap 에는 id 만 들어가고 중복되는 값이 없음.
-     . 각 원소들의 heap index 를 기록하는 별도의 배열 (pos[]) 필요.
-     . swap 시 heap 과 pos 둘다 swap 되어야 함. 
-     . 특정 id가 들어왔을 때, pos[id]를 접근하여 heap의 index를 바로 구할 수 있다.
-     . // erase // 
-     . 중간 원소 erase 될 때, 마지막 원소를 해당 위치(pos[id])로 (지울 원소 위치) 갖고 와서 up(), down() 으로 본인 자리를 찾아감. 
-     . 즉, 기존 pop 와 동일한데 pop 에서 heap[1] = heap[hn--] 에서 1 이 아니라 해당 위치로.. 
-     . // update /// 
-     . 중간 원소 update 될 때, 해당 위치 (pos[id]) 값을 update 해주고 up(), down()으로 본인 자리를 찾아간다.
+   + real time update (erase / update)     
+     . 이번 heap 에는 id 만 들어가고 중복되는 값이 없음.     
+     . 각 원소들의 heap index 를 기록하는 별도의 배열 (pos[]) 필요.     
+     . swap 시 heap 과 pos 둘다 swap 되어야 함.      
+     . 특정 id가 들어왔을 때, pos[id]를 접근하여 heap의 index를 바로 구할 수 있다.     
+     . **// erase //**      
+     . 중간 원소 erase 될 때, 마지막 원소를 해당 위치(pos[id])로 (지울 원소 위치) 갖고 와서 up(), down() 으로 본인 자리를 찾아감.      
+     . 즉, 기존 pop 와 동일한데 pop 에서 heap[1] = heap[hn--] 에서 1 이 아니라 해당 위치로..      
+     . **// update //**      
+     . 중간 원소 update 될 때, 해당 위치 (pos[id]) 값을 update 해주고 up(), down()으로 본인 자리를 찾아간다.     
 
 ```c
 ```
