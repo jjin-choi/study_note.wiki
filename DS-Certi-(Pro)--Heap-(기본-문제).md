@@ -333,4 +333,118 @@ int main()
      . 중간 원소 update 될 때, 해당 위치 (pos[id]) 값을 update 해주고 up(), down()으로 본인 자리를 찾아간다.     
 
 ```c
+struct _priority_queue { 
+   int hn;
+   int heap[MAX];
+   int pos[MAX]; // id 범위만큼 필요 ( 이 문제 id 는 배열의 index ) 
+```
+
+
+
+```c
+//  lazy  update 
+
+
+#include <stdio.h>
+
+const int MAX = (int)(1e5 + 3);
+int N, Q, S[MAX];
+
+// lazy 업데이트 할 때에는 id 가 중복되기 때문에 구조체가 필요  
+struct _sequence {
+	int idx;
+	int val;
+} seq[MAX];
+
+template <typename _TYPE>
+void swap(_TYPE &x, _TYPE &y) { _TYPE temp = x;  x = y; y = temp; }
+
+bool max (_sequence x, _sequence y) { 
+	if (x.val == y.val) return x.idx > y.idx;
+	return x.val > y.val;
+}
+
+bool min(_sequence x, _sequence y) {
+	if (x.val == y.val) return x.idx < y.idx;
+	return x.val < y.val;
+}
+
+struct _priority_queue {
+	int hn;
+	_sequence heap[MAX + MAX]; // query 수도 추가해주어야 함.. ! 
+
+	bool (*comp)(_sequence, _sequence);
+	void init(int type) { hn = 0;  comp = type ? max : min; }
+
+	void push(_sequence seq) {
+		heap[++hn] = seq;
+
+		for (int c = hn; c > 1; c /= 2) {
+			if (comp(heap[c], heap[c / 2])) swap(heap[c], heap[c / 2]);
+			else break;
+		}
+	}
+
+	void pop() {
+		heap[1] = heap[hn--];
+
+		for (int c = 2; c <= hn; c *= 2) {
+			if (c < hn && !comp(heap[c], heap[c + 1])) c++;
+			if (comp(heap[c], heap[c / 2])) swap(heap[c], heap[c / 2]);
+			else break;
+		}
+	}
+
+	_sequence top() { 
+		_sequence ret;
+
+		while (1) {
+			ret = heap[1];
+			if (S[ret.idx] != ret.val) pop();
+			else break;
+		}
+		return ret; 
+	}
+} minpq, maxpq;
+
+
+int main()
+{
+	minpq.init(0);
+	maxpq.init(1);
+
+	freopen("input.txt", "r", stdin);
+	scanf("%d %d", &N, &Q);
+
+	for (int n = 1; n <= N; n++) {
+		scanf("%d", S + n);
+		minpq.push({ n, S[n] });
+		maxpq.push({ n, S[n] });
+	}
+
+	int cmd, idx, val;
+
+	for (int q = 0; q < Q; q++) {
+		scanf("%d ", &cmd);
+
+		if (cmd == 1) {
+			scanf("%d %d", &idx, &val);
+			S[idx] = val;
+			minpq.push({ idx, val });
+			maxpq.push({ idx, val });
+		}
+
+		if (cmd == 2) {
+			_sequence min = minpq.top();
+			printf("%d\n", min.idx);
+		}
+
+		if (cmd == 3) {
+			_sequence max = maxpq.top();
+			printf("%d\n", max.idx);
+		}
+	}
+
+	return 0;
+}
 ```
