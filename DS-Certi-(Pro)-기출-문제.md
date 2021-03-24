@@ -1,0 +1,649 @@
+### □ B. 회원 참여도 분석 2 
+
+```c
+/////////// user code ///////////
+const int MAX = (int)(1e5 + 5);
+
+template <typename _type>
+void _swap(_type &x, _type &y) {
+	_type temp = x; x = y; y = temp; 
+}
+
+struct Member {
+	int id, frequency;
+};
+
+bool _comp_0(Member x, Member y) {
+	if (x.frequency == y.frequency) return x.id < y.id;
+	return x.frequency < y.frequency;
+}
+bool _comp_1(Member x, Member y) {
+	if (x.frequency == y.frequency) return x.id < y.id;
+	return x.frequency < y.frequency;
+}
+bool _comp_2(Member x, Member y) {
+	if (x.frequency == y.frequency) 
+		return x.id > y.id;
+	return x.frequency > y.frequency;
+}
+
+struct _priority_queue {
+	int hn;
+	int sum;
+	int pos[MAX + MAX];
+	Member heap[MAX];
+	
+	bool(*comp) (Member, Member);
+	void init(int mode) {
+		hn = 0;
+		sum = 0;
+		if (mode == 0) comp = _comp_0;
+		if (mode == 1) comp = _comp_0;
+		if (mode == 2) comp = _comp_2;
+	}
+	void swap(int x, int y) {
+		_swap(heap[x], heap[y]);
+		_swap(pos[heap[x].id], pos[heap[y].id]);
+	}
+	void up(int h_idx) {
+		for (int c = h_idx; c > 1; c /= 2) {
+			if (comp(heap[c], heap[c / 2])) swap(c, c / 2);
+			else break;
+		}
+	}
+	void down(int h_idx) {
+		for (int c = h_idx * 2; c <= hn; c *= 2) {
+			if (c < hn && !comp(heap[c], heap[c + 1])) c++;
+			if (comp(heap[c], heap[c / 2])) swap(c, c / 2);
+			else break;
+		}
+	}
+	void push(Member newmem) {
+		heap[++hn] = newmem;
+		pos[newmem.id] = hn;
+		up(hn);
+		sum += newmem.frequency;
+	}
+	Member pop() {
+		Member ret = heap[1];
+		swap(1, hn--);
+		down(1);
+		sum -= ret.frequency;
+		return ret;
+	}
+	Member erase(int h_idx) {
+		Member ret = heap[h_idx];
+		swap(h_idx, hn--);
+		up(h_idx), down(h_idx);
+		sum -= ret.frequency;
+		return ret;
+	}
+	Member top() { return heap[1]; }
+} max_pq, min_pq, front_pq, back_pq;
+
+Member median;
+
+// [Note!] 중간중간 median 이 바뀌므로 꼭 shift 를 해주자 
+void shift_median() {
+	if (front_pq.hn > back_pq.hn + 1) {
+		Member out = front_pq.pop();
+		back_pq.push(out);
+	}
+	else if (front_pq.hn < back_pq.hn) {
+		Member out = back_pq.pop();
+		front_pq.push(out);
+	}
+
+	median = front_pq.top();
+}
+
+void push_for_median(Member newmem) {
+	if (_comp_1(newmem, median)) 
+		front_pq.push(newmem);
+	
+	else 
+		back_pq.push(newmem);
+
+	shift_median();
+}
+
+void erase_member(Member obj) {
+	min_pq.erase(min_pq.pos[obj.id]);
+	max_pq.erase(max_pq.pos[obj.id]);
+}
+
+void addMember(Member obj) {
+	max_pq.push(obj);
+	min_pq.push(obj);
+
+	push_for_median(obj);
+}
+
+int removeMembers(int mode) {
+	if (mode == 0) {
+		Member out = min_pq.pop();
+		max_pq.erase(max_pq.pos[out.id]);
+		
+		if (_comp_1(out, median)) 
+			front_pq.erase(front_pq.pos[out.id]);
+		
+		else 
+			back_pq.erase(back_pq.pos[out.id]);
+		
+		shift_median();
+		return out.id;
+	}
+	if (mode == 1) {
+		if (front_pq.hn == back_pq.hn) {
+			Member out_1 = front_pq.pop();
+			Member out_2 = back_pq.pop();
+			erase_member(out_1);
+			erase_member(out_2);
+			shift_median();
+
+			return out_1.id + out_2.id;
+		}
+		else {
+			Member out = front_pq.pop();
+			erase_member(out);
+			shift_median();
+
+			return out.id;
+		}
+	}
+	
+	if (mode == 2) {
+		Member out = max_pq.pop();
+		min_pq.erase(min_pq.pos[out.id]);
+
+		if (_comp_1(out, median)) 
+			front_pq.erase(front_pq.pos[out.id]);
+		
+		else 
+			back_pq.erase(back_pq.pos[out.id]);
+		
+		shift_median();
+		return out.id;
+	}
+}
+
+void getSum(int sum[]) {
+	sum[0] = front_pq.sum;
+	sum[1] = back_pq.sum;
+
+	if (front_pq.hn != back_pq.hn) 
+		sum[0] -= median.frequency;
+}
+
+void userInit(int memberCount, Member members[]) {
+	
+	max_pq.init(2);
+	min_pq.init(0);
+	
+	front_pq.init(2);
+	back_pq.init(0);
+	
+	for (int m = 0; m < memberCount; m++) {
+		max_pq.push(members[m]);
+		min_pq.push(members[m]);
+	}
+
+	front_pq.push(members[0]);
+	median = members[0];
+
+	for (int m = 1; m < memberCount; m++) 
+		push_for_median(members[m]);
+}
+
+/////////// main code ///////////
+#define _CRT_SECURE_NO_WARNINGS 
+#include<stdio.h> 
+
+const int IDLIMIT = (int)1e5;
+const int FREQUENCYLIMIT = IDLIMIT + 1;
+const int RANDMULTI = 0x694F1;
+const int RANDADD = 0x26A29F;
+const int RANDMOD = ~(1 << 31);
+const int REMOVELIMIT = 6;
+const int AVGLIMIT = 4;
+
+struct Member {
+	int id, frequency;
+};
+
+extern void userInit(int memberCount, Member members[]);
+extern void addMember(Member obj);
+extern int removeMembers(int mode);
+extern void getSum(int sum[]);
+
+static int randSeed;
+static int memberCount, orderCount;
+static int idChk[IDLIMIT];
+static int passCount;
+static bool continuous;
+
+static int getRandNum(void) {
+	randSeed = randSeed * RANDMULTI + RANDADD;
+	return randSeed & RANDMOD;
+}
+
+static int getFrequency() {
+	int frequency;
+	do {
+		frequency = getRandNum() % FREQUENCYLIMIT;
+	} while (frequency == FREQUENCYLIMIT - 1);
+
+	return frequency;
+}
+
+static void mainInit(int tc, int n) {
+	Member members[50001];
+
+	for (int i = 0; i < n; ++i) {
+		int id = getRandNum() % IDLIMIT;
+		int frequency = getFrequency();
+		while (idChk[id] == tc) {
+			id = (id + 1) % IDLIMIT;
+		}
+		idChk[id] = tc;
+		members[i].id = id;
+		members[i].frequency = frequency;
+	}
+	userInit(n, members);
+}
+
+static void addFunc(int tc) {
+	Member Member;
+	int id = getRandNum() % IDLIMIT;
+	int frequency = getFrequency();
+
+	while (idChk[id] == tc) {
+		id = (id + 1) % IDLIMIT;
+	}
+	idChk[id] = tc;
+	Member.id = id;
+	Member.frequency = frequency;
+	addMember(Member);
+}
+
+static int run(int tc) {
+	passCount = 0;
+	bool continuous = true;
+
+	mainInit(tc, memberCount);
+	while (orderCount--) {
+		int order = getRandNum() % (REMOVELIMIT + AVGLIMIT);
+		if (continuous  && order < AVGLIMIT) {
+			int sum[2];
+			int ansSum[2];
+			getSum(sum);
+			scanf("%d%d", &ansSum[0], &ansSum[1]);
+			if (sum[0] == ansSum[0] && sum[1] == ansSum[1]) {
+				++passCount;
+			}
+			continuous = false;
+		}
+		else {
+			int K = getRandNum() % 3;
+			int retId, correctId;
+			retId = removeMembers(K);
+			scanf("%d", &correctId);
+			if (retId == correctId) {
+				++passCount;
+			}
+			addFunc(tc);
+			if (K == 1 && memberCount % 2 == 0) {
+				addFunc(tc);
+			}
+			continuous = true;
+		}
+	}
+	return passCount;
+}
+
+int main(void) {
+	freopen("input.txt", "r", stdin);
+
+	int TestCnt;
+	int ansCount, totalScore = 0;
+
+	scanf("%d", &TestCnt);
+	setbuf(stdout, NULL);
+
+	for (int tc = 1; tc <= TestCnt; ++tc) {
+		scanf("%d%d%d%d", &randSeed, &memberCount, &orderCount, &ansCount);
+		if (run(tc) == ansCount) {
+			printf("#%d 100\n", tc);
+			totalScore += 100;
+		}
+		else {
+			printf("#%d 0\n", tc);
+		}
+	}
+	printf("Total Score = %d\n", totalScore / TestCnt);
+	return 0;
+}
+```
+
+### □ C. 도서관
+
+```c
+/////////// user code ///////////
+const int MAX = (int)(1e4 + 5);
+const int SIZE = 1 << 14;
+const int MASK = SIZE - 1;
+int h_cnt, b_cnt;
+
+int strcmp(const char* s, const char* t) {
+	while (*s && *s == *t) ++s, ++t;
+	return *s - *t;
+}
+
+int strlen(const char* s, int len = 0) {
+	while (s[len]) ++len;
+	return len;
+}
+
+void strcpy(char* dest, const char* src) {
+	while ((*dest++ = *src++));
+}
+
+struct _book {
+	char title[25], author[25], genre[25];
+	int cnt, sum;
+} books[MAX];
+
+struct _hash {
+	_book book;
+	_hash* t_next;
+	_hash* a_next;
+	_hash* g_next;
+	_hash* alloc(_book _newbook, _hash* _t_next, _hash* _a_next, _hash* _g_next) {
+		book = _newbook, t_next = _t_next, a_next = _a_next, g_next = _g_next;
+		return this;
+	}
+} h_buff[SIZE], *t_head[SIZE], *a_head[SIZE], *g_head[SIZE];
+
+bool compare_str(_book _x, _book _y, int _type) {
+	
+	char x[25], y[25];
+
+	if (_type == 1) {
+		strcpy(x, _x.author);
+		strcpy(y, _y.author);
+	}
+	if (_type == 2) {
+		strcpy(x, _x.genre);
+		strcpy(y, _y.genre);
+	}
+
+	int x_len = strlen(x);
+	int y_len = strlen(y);
+
+	int max = (x_len > y_len) ? x_len : y_len;
+
+	for (int m = 0; m < max; m++) {
+		if (x[m] < y[m]) return true;
+		else if (x[m] > y[m]) return false;
+	}
+
+	x_len = strlen(_x.title);
+	y_len = strlen(_y.title);
+
+	max = (x_len > y_len) ? x_len : y_len;
+	
+	for (int m = 0; m < max; m++) {
+		if (_x.title[m] < _y.title[m]) return true;
+		else if (_x.title[m] > _y.title[m]) return false;
+	}
+}
+
+struct _priority_queue {
+	int hn;
+	int type; 
+	_book heap[MAX];
+	
+	void init(int _type) { hn = 0, type = _type; }
+	void swap(_book &x, _book &y) { _book temp = x; x = y; y = temp; }
+	bool comp(_book x, _book y) {
+		if (x.sum == y.sum) return compare_str(x, y, type);
+		return x.sum > y.sum;
+	}
+
+	void push(_book newbook) {
+		heap[++hn] = newbook;
+		for (int c = hn; c > 1; c /= 2) {
+			if (comp(heap[c], heap[c / 2])) swap(heap[c], heap[c / 2]);
+			else break;
+		}
+	}
+
+	_book pop() {
+		_book ret = heap[1];
+		swap(heap[1], heap[hn--]);
+		for (int c = 2; c <= hn; c *= 2) {
+			if (c < hn && !comp(heap[c], heap[c + 1]))c++;
+			if (comp(heap[c], heap[c / 2])) swap(heap[c], heap[c / 2]);
+			else break;
+		}
+		return ret;
+	}
+
+} max_pq;
+
+int hash_func(char str[]) {
+	int ret = 0;
+	for (int c = 0; str[c]; c++)
+		ret = (ret * 27 + (str[c] - 'a')) & MASK;
+
+	return ret;
+}
+
+void init() { 
+	b_cnt = 0, h_cnt = 0;
+	for (int s = 0; s < SIZE; s++) 
+		t_head[s] = 0, a_head[s] = 0, g_head[s] = 0;
+}
+
+_hash* probing(char title[]) {
+	int idx = hash_func(title);
+
+	for (_hash* p = t_head[idx]; p; p = p->t_next) 
+		if (!strcmp(p->book.title, title)) return p; 
+	
+	return 0;
+}
+
+void inputBook(char title[], char author[], char genre[], int cnt) {
+
+	int t_idx = hash_func(title);
+	int a_idx = hash_func(author);
+	int g_idx = hash_func(genre);
+
+	_hash* p = probing(title);
+
+	if (!p) {
+		strcpy(books[b_cnt].title, title);
+		strcpy(books[b_cnt].author, author);
+		strcpy(books[b_cnt].genre, genre);
+		books[b_cnt].cnt = cnt;
+
+		t_head[t_idx] = g_head[g_idx] = a_head[a_idx] = h_buff[h_cnt].alloc(books[b_cnt++], t_head[t_idx], a_head[a_idx], g_head[g_idx]);
+		h_cnt++;
+	}
+	else 
+		p->book.cnt += cnt;
+}
+
+void loanBook(char title[], int cnt) {
+	_hash* p = probing(title);
+
+	if (p) {
+		int upper_cnt = (cnt >  p->book.cnt) ? p->book.cnt : cnt;
+		p->book.cnt -= upper_cnt;
+		p->book.sum += upper_cnt;
+	}
+}
+
+int getLoanableCnt(int type, char str[]) {
+	int ret = 0;
+
+	if (type == 0) {
+		int idx = hash_func(str);
+		_hash* p = probing(str);
+		if (!p) return 0;
+		ret = p->book.cnt;
+	}
+
+	if (type == 1) {
+		int idx = hash_func(str);
+		for (_hash* p = a_head[idx]; p; p = p->a_next) 
+			if (!strcmp(p->book.author, str)) ret += p->book.cnt;
+		
+	}
+	if (type == 2) {
+		int idx = hash_func(str);
+		for (_hash* p = g_head[idx]; p; p = p->g_next)
+			if (!strcmp(p->book.genre, str)) ret += p->book.cnt;
+	}
+	return ret;
+}
+
+void recommendBook(int type, char str[], char(*userStr)[22]) {
+	
+	int idx = hash_func(str);
+	max_pq.init(type);
+	if (type == 1) { 
+		for (_hash* p = a_head[idx]; p; p = p->a_next) {
+			// [Note!] hash chaining 을 쓸 때에는 꼭 실제 값과 같은지 비교해야 함. 
+			if (p->book.cnt && !strcmp(p->book.author, str)) max_pq.push(p->book);
+		}
+		
+	}
+	if (type == 2) { 
+		for (_hash* p = g_head[idx]; p; p = p->g_next) {
+			if (p->book.cnt && !strcmp(p->book.genre, str)) max_pq.push(p->book);
+		}
+	}
+
+	_book book = max_pq.pop();
+	strcpy(userStr[0], book.title);
+	strcpy(userStr[1], book.author);
+	strcpy(userStr[2], book.genre);
+}
+
+/////////// main code ///////////
+ _CRT_SECURE_NO_WARNINGS
+#define _CRT_SECURE_NO_WARNINGS
+#endif
+
+#include <stdio.h>
+
+extern void init();
+extern void inputBook(char title[], char author[], char genre[], int cnt);
+extern void loanBook(char title[], int cnt);
+extern int getLoanableCnt(int type, char str[]);
+extern void recommendBook(int type, char str[], char(*userStr)[22]);
+
+static unsigned int SEED;
+static int myrand() {
+	SEED = SEED * 0x694f1 + 0x26a29f;
+	return SEED & 0x7fffffff;
+}
+
+static void genString(int type, char* str) {
+	int maxLen[] = { 20, 10, 10 };
+	int slen = myrand() % (maxLen[type] - 4) + 5;
+	for (int i = 0; i < slen; ++i)
+		str[i] = myrand() % 26 + 'a';
+	str[slen] = 0;
+}
+
+static int mstrcmp(const char* s, const char* t) {
+	while (*s && *s == *t)
+		++s, ++t;
+	return *s - *t;
+}
+
+static int run() {
+	int QN, cmd, score = 100;
+	int type, ans, cnt, ret;
+	char str[3][22];
+	char userStr[3][22];
+
+	scanf("%d", &QN);
+
+	for (int i = 1; i <= QN; ++i) {
+		scanf("%d ", &cmd);
+		switch (cmd) {
+		case 0:
+			init();
+			break;
+		case 1:
+			for (int i = 0; i < 3; ++i) {
+				scanf("%d", &SEED);
+				genString(i, str[i]);
+			}
+			scanf("%d", &cnt);
+			inputBook(str[0], str[1], str[2], cnt);
+			break;
+		case 2:
+			scanf("%d", &SEED);
+			genString(0, str[0]);
+			scanf("%d", &cnt);
+			loanBook(str[0], cnt);
+			break;
+		case 3:
+			scanf("%d %d", &type, &SEED);
+			genString(type, str[type]);
+			scanf("%d", &ans);
+			ret = getLoanableCnt(type, str[type]);
+			if (ret != ans) {
+				score = 0;
+			}
+			break;
+		case 4:
+			scanf("%d", &type);
+			for (int i = 0; i < 3; ++i) {
+				scanf("%d", &SEED);
+				genString(i, str[i]);
+			}
+			recommendBook(type, str[type], userStr);
+			if (mstrcmp(userStr[0], str[0]) != 0
+				|| mstrcmp(userStr[1], str[1]) != 0
+				|| mstrcmp(userStr[2], str[2]) != 0) {
+				score = 0;
+			}
+			break;
+		}
+	}
+
+	return score;
+}
+
+int main() {
+	setbuf(stdout, NULL);
+
+	freopen("input.txt", "r", stdin);
+	int TC, score = 100, totalScore = 0;
+	scanf("%d", &TC);
+
+	for (int tc = 1; tc <= TC; tc++) {
+		score = run();
+		totalScore += score;
+		printf("#Testcase %2d : %d\n", tc, score);
+	}
+	printf("#Total Score : %d\n", totalScore / TC);
+
+	return 0;
+}
+```
+
+### □ D. TS 도서관
+
+```c
+/////////// user code ///////////
+
+/////////// main code ///////////
+
+```
