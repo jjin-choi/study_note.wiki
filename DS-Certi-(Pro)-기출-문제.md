@@ -1,3 +1,7 @@
+### □ hash table 안에는 값
+ - chaining 을 통해서 probing 을 해주어 하기 때문에 이를 담고 있는 정보가 있는 값을 저장 해야 한다. 
+ - 객체 자체를 넣어도 되고, 이를 담고 있는 table 의 index 를 넣어 주어도 됨. 
+
 ### □ 우선순위 구하는 구조
  - linked list 입력 순 (array) ※ worst 와 average 가 차이가 있음 
    + 삽입 삭제 업데이트 : O(1) 
