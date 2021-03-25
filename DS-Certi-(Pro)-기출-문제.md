@@ -24,8 +24,8 @@
  - linked list 정렬 (array) ※ worst 와 average 가 거의 동일 
    + 삽입 업데이트 : O(n) 
    + 쿼리 : O(n) * 쿼리 수
-
  - heap : log n
+ - heap 정렬을 쓰게 되면 구성이 안된 것을 매번 구성해야 하므로 n long n 만큼의 시간이 들기 때문에 linear search 가 낫다. 
 
  - ex) 나튜브 문제 
    + member 수 : 10,000 video 수 : 40,000
