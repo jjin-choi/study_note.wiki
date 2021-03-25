@@ -1,3 +1,11 @@
+### □ 오답 정리
+ - id 값들이 범위가 너무 큰 경우에는 table 을 써보자
+ - hash 와 hash 의 node 를 가리키는 linked list 를 써보자 (LRU 처럼..) 
+ - 위와 같이 쓸 때에는 같은 struct 를 가리키고 있으면 됨. 
+ - str 를 int 로 바꿀 때 늘 주의하자 !! (ex. -'a' + 1) 
+ - dummy 노드가 있을 때에는 for 문의 시작점이 달라지는 것도 주의
+ - hash 에서 chaining 을 써야 하는 경우인지 아닌지에 따라 probing 코드 잘 짜기 
+
 ### □ B. 회원 참여도 분석 2 
 
 ```c
