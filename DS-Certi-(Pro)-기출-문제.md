@@ -4,6 +4,19 @@
  - ex) id 범위가 1 ~ 1,000,000,000 일 경우 SIZE = 1<<16 / MASK = SIZE -1 로 하고 hash table 의 index = id & MASK 로 해주면 됨. 
     * hash 안에서는 겹치는 경우가 당연히 있기 때문에 table 안에는 실제 id 값 저장 
 
+### □ 특정 data(key) 정보를 빠른 시간에 검색할 때
+ - key -> code -> hidx -> probing -> 원하는 정보
+   + indexing (문자열, 큰 자리 수, 숫자 배열 등) 
+     * direct address table : 태니지, 소문자 4자
+     * hash
+     * 배열에 순선대로 저장 : 케이크, 총 100개 이하 
+ - hash key : data 의 고유 값을 나타낼 수 있는 정보로 설정
+ - hash function : code 생성 (unsigned int / long long 혹은 hash index 로 변환. K 진법... ) 
+   + 소문자만 있을 경우 : 27진법. 대소문자일 경우 53진법 
+ - hash size : chaining 시 최소 data 수 혹은 제곱. SIZE = 1 << x. MASK = SIZE - 1
+ - linear search : 나올 수 있는 종류가 적을 때 
+ - direct address table : 소문자 4자리 정도이면 k 진법을 정확히 쓰면 됨. (ex. 27진법) 
+
 ### □ 우선순위 구하는 구조
  - linked list 입력 순 (array) ※ worst 와 average 가 차이가 있음 
    + 삽입 삭제 업데이트 : O(1) 
