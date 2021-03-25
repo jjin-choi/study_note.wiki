@@ -1,6 +1,8 @@
 ### □ hash table 안에는 값
  - chaining 을 통해서 probing 을 해주어 하기 때문에 이를 담고 있는 정보가 있는 값을 저장 해야 한다. 
  - 객체 자체를 넣어도 되고, 이를 담고 있는 table 의 index 를 넣어 주어도 됨. 
+ - ex) id 범위가 1 ~ 1,000,000,000 일 경우 SIZE = 1<<16 / MASK = SIZE -1 로 하고 hash table 의 index = id & MASK 로 해주면 됨. 
+    * hash 안에서는 겹치는 경우가 당연히 있기 때문에 table 안에는 실제 id 값 저장 
 
 ### □ 우선순위 구하는 구조
  - linked list 입력 순 (array) ※ worst 와 average 가 차이가 있음 
