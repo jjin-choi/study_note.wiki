@@ -647,3 +647,249 @@ int main() {
 /////////// main code ///////////
 
 ```
+
+### □ E. 태니지 게임
+
+```c
+/////////// user code ///////////
+#define THIS_CODE_IS_RUNNING
+#ifdef THIS_CODE_IS_RUNNING
+#define MAXLEN (5)
+
+const int MAX_C = (int)(1e5 + 5);
+const int SIZE = (27 * 27 * 27 * 27 + 5);
+const int MAX_U = (int)(3e4 + 5);
+int users[SIZE];
+int h_cnt, u_cnt; 
+
+struct _node {
+	int id, user, server;
+	int tick, point;
+	_node* prev;
+	_node* next;
+	_node* alloc(int _id, int _user, int _server, int _tick, int _point, _node* _prev, _node* _next) {
+		id = _id, user = _user, server = _server, tick = _tick, point = _point;
+		prev = _prev, next = _next;
+		if (prev) prev->next = this;
+		if (next) next->prev = this;
+		return this;
+	}
+	_node* erase() {
+		// [Note!] 실수하지 말자.. this->next, this->prev
+		if (prev) prev->next = this->next;
+		if (next) next->prev = this->prev;
+		return prev;
+	}
+} h_buff[SIZE + SIZE], *u_head[MAX_U], *c_list[MAX_C];
+// u_head 의 index 는 users 테이블을 이용하여 최대 3만까지만 계산하도록 한다. 
+
+int str_to_int(char str[]) {
+	int ret = 0;
+	for (int i = 0; str[i]; i++)
+		// [Note!] 'a' 를 해주어야 원하는 크기 배열 사용 가능 . +1 도 해주어야 중복 제거
+		ret = ret * 27 + (str[i] - 'a') + 1;
+	return ret;
+}
+
+
+void userInit() {
+	h_cnt = 0, u_cnt = 0;
+	for (int c = 0; c < MAX_C; c++) c_list[c] = 0; 
+	for (int u = 0; u < SIZE; u++) users[u] = 0;
+	for (int u = 0; u < MAX_U; u++) u_head[u] = h_buff[h_cnt++].alloc(0, 0, 0, 0, 0, 0, 0);
+}
+
+void create(int tick, char userName[MAXLEN], char serverName[MAXLEN], int charID, int point) {
+	int user = str_to_int(userName);
+	int server = str_to_int(serverName);
+	
+	if (!users[user]) 
+		users[user] = ++u_cnt;
+
+	int u_idx = users[user];
+	c_list[charID] = h_buff[h_cnt++].alloc(charID, user, server, tick, point, u_head[u_idx], u_head[u_idx]->next);
+}
+
+int destroy(int tick, int charID) {
+	int ret = c_list[charID]->point;
+	c_list[charID]->erase();
+	c_list[charID] = 0;
+
+	return ret;
+}
+
+void update_tick(int tick, int charID) {
+	int user = c_list[charID]->user;
+	int server = c_list[charID]->server;
+	int point = c_list[charID]->point;
+	int u_idx = users[user];
+
+	c_list[charID]->erase(); c_list[charID] = 0;
+	c_list[charID] = h_buff[h_cnt++].alloc(charID, user, server, tick, point, u_head[u_idx], u_head[u_idx]->next);
+}
+
+int numToNum(int tick, int giverID, int recieverID, int point) {
+	_node* giver = c_list[giverID];
+	_node* receiver = c_list[recieverID];
+
+	if (!c_list[giverID] || !c_list[recieverID] || giver->point < point) {
+		return -1;
+	}
+	giver->tick = tick, giver->point -= point;
+	receiver->tick = tick, receiver->point += point;
+
+	update_tick(tick, giverID);
+	update_tick(tick, recieverID);
+
+	return receiver->point;
+}
+
+int numToName(int tick, int giverID, char recieverName[MAXLEN], int point) {
+	_node* giver = c_list[giverID];
+
+	int user = str_to_int(recieverName);
+	int u_idx = users[user];
+	_node* receiver = u_head[u_idx]->next;
+
+	if (!c_list[giverID] || !receiver || giver->point < point) {
+		return -1;
+	}
+	giver->tick = tick, giver->point -= point;
+	receiver->tick = tick, receiver->point += point;
+
+	update_tick(tick, giverID);
+	update_tick(tick, receiver->id);
+
+	return receiver->point;
+}
+
+void payBonusPoint(int tick, char serverName[MAXLEN], int point) {
+	int server = str_to_int(serverName);
+
+	for (int u = 0; u <= u_cnt; u++) {
+		// [Note!] dummy node 가 있을 때에는 항상 next 부터 시작 
+		for (_node* p = u_head[u]->next; p; p = p->next) {
+			if (p->server == server) {
+				p->point += point;
+				update_tick(tick, p->id);
+				break;
+			}
+		}
+	}
+}
+
+#endif
+
+/////////// main code ///////////
+#define THIS_CODE_IS_RUNNING
+#ifdef THIS_CODE_IS_RUNNING
+
+#ifndef _CRT_SECURE_NO_WARNINGS
+#define _CRT_SECURE_NO_WARNINGS
+#endif
+
+#include <stdio.h>
+
+#define INIT            1
+#define CREATE          2
+#define DESTROY         3
+#define NUMTONUM        4
+#define NUMTONAME       5
+#define BONUSPOINT      6
+
+#define MAX_LEN 5
+
+
+extern void userInit();
+extern void create(int tick, char userName[MAX_LEN], char serverName[MAX_LEN], int charID, int point);
+extern int destroy(int tick, int charID);
+extern int numToNum(int tick, int giverID, int recieverID, int point);
+extern int numToName(int tick, int giverID, char recieverName[MAX_LEN], int point);
+extern void payBonusPoint(int tick, char serverName[MAX_LEN], int point);
+
+static bool run()
+{
+	int commandCount;
+	int order, charID, giverID, recieverID, point;
+	char userName[MAX_LEN], recieverName[MAX_LEN], serverName[MAX_LEN];
+
+	int ret = 0;
+	int ans = 0;
+	scanf("%d", &commandCount);
+	bool correct = false;
+
+	for (int tick = 0; tick < commandCount; ++tick)
+	{
+		scanf("%d", &order);
+
+		switch (order)
+		{
+		case INIT:
+			userInit();
+			correct = true;
+			break;
+		case CREATE:
+			scanf("%s %s %d %d", userName, serverName, &charID, &point);
+			if (correct)
+				create(tick, userName, serverName, charID, point);
+			break;
+		case DESTROY:
+			scanf("%d", &charID);
+			if (correct)
+				ret = destroy(tick, charID);
+			scanf("%d", &ans);
+			if (ret != ans)
+				correct = false;
+			break;
+		case NUMTONUM:
+			scanf("%d %d %d", &giverID, &recieverID, &point);
+			if (correct)
+				ret = numToNum(tick, giverID, recieverID, point);
+			scanf("%d", &ans);
+			if (ret != ans)
+				correct = false;
+			break;
+		case NUMTONAME:
+			scanf("%d %s %d", &giverID, recieverName, &point);
+			if (correct)
+				ret = numToName(tick, giverID, recieverName, point);
+			scanf("%d", &ans);
+			if (ret != ans)
+				correct = false;
+			break;
+		case BONUSPOINT:
+			scanf("%s %d", serverName, &point);
+			if (correct)
+				payBonusPoint(tick, serverName, point);
+			break;
+		}
+	}
+	return correct;
+}
+
+int main()
+{
+	setbuf(stdout, NULL);
+	freopen("input.txt", "r", stdin);
+
+	int testCase, perfectScore;
+	scanf("%d %d", &testCase, &perfectScore);
+
+	for (int nc = 1; nc <= testCase; nc++)
+	{
+		int ncScore = run() ? perfectScore : 0;
+		printf("#%d %d\n", nc, ncScore);
+	}
+	return 0;
+}
+#endif 
+```
+
+### □ E. 문제 명 
+
+```c
+/////////// user code ///////////
+
+/////////// main code ///////////
+
+```
