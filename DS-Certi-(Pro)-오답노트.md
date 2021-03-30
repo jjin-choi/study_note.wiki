@@ -50,14 +50,10 @@ struct _book {
 	}
 	_book* move(_book* section) {
 		_book* ret = erase();
-		
-		// this->next = sections[sec]->next;
-		// if (sections[sec]->next) sections[sec]->next->prev = this;
+
 		this->next = section->next;
 		if (section->next) section->next->prev = this;
 
-		// this->prev = sections[sec];
-		// sections[sec]->next = this;
 		this->prev = section;
 		section->next = this;
 		return ret;
