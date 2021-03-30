@@ -1,5 +1,8 @@
 ### H2106. 도서관 정리 
 
+#### - 오답 정리
+   + hash func 혹은 str_to_int 할 때 대소문자에 대해서 빼주어야 할 값이 다른 점 주의하기 !! 
+ 
 ```c
 #define MAX_N			5
 #define MAX_NAME_LEN	7
@@ -45,14 +48,18 @@ struct _book {
 		if (next) next->prev = this->prev;
 		return ret;
 	}
-	_book* move(int sec) {
+	_book* move(_book* section) {
 		_book* ret = erase();
 		
-		this->next = sections[sec]->next;
-		if (sections[sec]->next) sections[sec]->next->prev = this;
-		
-		this->prev = sections[sec];
-		sections[sec]->next = this;
+		// this->next = sections[sec]->next;
+		// if (sections[sec]->next) sections[sec]->next->prev = this;
+		this->next = section->next;
+		if (section->next) section->next->prev = this;
+
+		// this->prev = sections[sec];
+		// sections[sec]->next = this;
+		this->prev = section;
+		section->next = this;
 		return ret;
 	}
 	bool comp_type(ull type) {
@@ -126,7 +133,7 @@ int moveType(char mType[MAX_TAG_LEN], int mFrom, int mTo)
 	ull type = str_to_int(mType);
 	for (_book* book = sections[mFrom]->next; book; book = book->next) {
 		if (!book->is_delete && book->comp_type(type)) {
-			book = book->move(mTo);
+			book = book->move(sections[mTo]);
 			cnt++;
 		}
 	}
@@ -136,7 +143,7 @@ int moveType(char mType[MAX_TAG_LEN], int mFrom, int mTo)
 void moveName(char mName[MAX_NAME_LEN], int mSection)
 {
 	_hash* p = probing(mName);
-	if (p) p->book->move(mSection);
+	if (p) p->book->move(sections[mSection]);
 }
 
 void deleteName(char mName[MAX_NAME_LEN])
