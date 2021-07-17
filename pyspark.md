@@ -4,18 +4,37 @@
 ## pyspark 에서 여러 DB 접속하는 방법
 
 
-```
->>> conf = SparkConf().set("spark.jars.packages", "org.mongodb.spark:mongo-spark-connector_2.12-3.0.1")                        
->>> spark = SparkSession.builder.appName('mongoDB').config('spark.mongodb.input.uri', 'mongodb://10.230.74.24:27020/dvlr.sim_log').config('spark.mongodb.output.uri','mongodb://10.230.74.24:27020/dvlr.sim_log').getOrCreate()
->>> df = spark.read.format('mongo').option('uri','mongodb://10.230.74.24:27020/dvlr.sim_log').load()
+```python
+from pyspark.sql import SparkSession
+ 
+# mongo DB              
+spark = SparkSession.builder
+                    .appName('mongoDB')
+                    .config('spark.mongodb.input.uri','mongodb://10.230.74.24:27020/dvlr.sim_log')
+                    .config('spark.mongodb.output.uri','mongodb://10.230.74.24:27020/dvlr.sim_log')
+                    .getOrCreate()
+df = spark.read.format('mongo')
+               .option('uri','mongodb://10.230.74.24:27020/dvlr.sim_log')
+               .load()
 
->>> spark = SparkSession.builder.appName('Pyspark connected with Postgre').config('spark.jars', 'postgresql-42.2.23.jar').getOrCreate()
->>> df = spark.read.format('jdbc').option('url', 'jdbc:postgresql://10.230.74.162:5432/ibuilder').option('dbtable', 'NRE_LICENSE').option('user','jongwoo6969').option('password','fbwhddn77^^').option('driver', 'org.postgresql.Driver').load()
+# postgreSQL
+spark = SparkSession.builder
+                    .appName('Pyspark connected with Postgre')
+                    .config('spark.jars', 'postgresql-42.2.23.jar')
+                    .getOrCreate()
+df = spark.read.format('jdbc')
+               .option('url', 'jdbc:postgresql://10.230.74.162:5432/ibuilder')
+               .option('dbtable', 'NRE_LICENSE')
+               .option('user','jongwoo6969')
+               .option('password','fbwhddn77^^')
+               .option('driver', 'org.postgresql.Driver')
+               .load()
 ```
 
 ## pyspark function
  - collect() : 해당 dataframe 의 모든 row 를 반환
-```
+
+```python
 import pandas as pd
 
 # df : spark DataFrame
