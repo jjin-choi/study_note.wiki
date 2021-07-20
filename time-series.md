@@ -19,3 +19,21 @@
 
  - 쉽게 설명한 prophet : https://gorakgarak.tistory.com/1255
    + (https://peerj.com/preprints/3190.pdf) 
+
+
+>>We are, in effect, framing the forecasting problem as a curve-fitting exercise, which
+is inherently different from time series models that explicitly account for the temporal
+dependence structure in the data. While we give up some important inferential advantages
+of using a generative model such as an ARIMA, this formulation provides a number of
+practical advantages:
+– Flexibility: We can easily accommodate seasonality with multiple periods and let the
+analyst make different assumptions about trends.
+7
+PeerJ Preprints | https://doi.org/10.7287/peerj.preprints.3190v2 | CC BY 4.0 Open Access | rec: 27 Sep 2017, publ: 27 Sep 2017
+– Unlike with ARIMA models, the measurements do not need to be regularly spaced,
+and we do not need to interpolate missing values e.g. from removing outliers.
+– Fitting is very fast, allowing the analyst to interactively explore many model specifications, for example in a Shiny application (Chang et al. 2015).
+– The forecasting model has easily interpretable parameters that can be changed by
+the analyst to impose assumptions on the forecast. Moreover, analysts typically do
+have experience with regression and are easily able to extend the model to include
+new components
