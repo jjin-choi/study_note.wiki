@@ -14,5 +14,8 @@
    + H1 : 정상성을 만족한다. 
    + p-value 가 0.05 넘으면 정상성을 만족하지 못함. 
 
+## Prophet 
+ - 전체 시계열 관련 책 : https://otexts.com/fppkr/tspatterns.html
 
-https://otexts.com/fppkr/tspatterns.html
+ - 쉽게 설명한 prophet : https://gorakgarak.tistory.com/1255
+   + (https://peerj.com/preprints/3190.pdf) 
