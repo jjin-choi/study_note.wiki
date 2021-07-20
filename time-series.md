@@ -37,3 +37,9 @@ and we do not need to interpolate missing values e.g. from removing outliers.
 the analyst to impose assumptions on the forecast. Moreover, analysts typically do
 have experience with regression and are easily able to extend the model to include
 new components
+
+   + 마지막으로 페북 연구원들이 놓치지 않고 친절하게 가르쳐주는 모델 수정법도 보너스로 있습니다.
+     * Baseline 모델과 비교하여 뭔가 떨어져보일때는 trend, seasonality 등을 수정하세요.
+     * 특정 일자에 예측률이 떨어진다면, 아웃라이어를 제거하세요.
+     * 특정 cutoff (연말 등) 에 예측률이 떨어진다면, changepoint를 추가하는 방법이 있습니다.
+
