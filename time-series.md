@@ -43,3 +43,5 @@ new components
      * 특정 일자에 예측률이 떨어진다면, 아웃라이어를 제거하세요.
      * 특정 cutoff (연말 등) 에 예측률이 떨어진다면, changepoint를 추가하는 방법이 있습니다.
 
+
+## multi step : https://coccocbox.tistory.com/5
