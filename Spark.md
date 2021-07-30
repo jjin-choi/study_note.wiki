@@ -66,7 +66,17 @@ Introduction to Spark
 
 
 =============
-§ 
+§ Pandas UDF for pyspark
+
+본론으로 돌아와, Pandas UDF는 인풋과 아웃풋의 형태에 따라 3가지로 분류된다.
+
+Name	Input	Output
+Scalar UDFs	pandas.Series	pandas.Series
+Grouped Map UDFs	pandas.DataFrame	pandas.DataFrame
+Grouped Aggregate UDFs	pandas.Series	scala
+
+https://chioni.github.io/posts/pandasudf/
+
 
  - 
    * 
