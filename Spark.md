@@ -76,7 +76,7 @@ Grouped Map UDFs	pandas.DataFrame	pandas.DataFrame
 Grouped Aggregate UDFs	pandas.Series	scala
 
 https://chioni.github.io/posts/pandasudf/
-
+https://databricks.com/blog/2017/10/30/introducing-vectorized-udfs-for-pyspark.html
 
  - 
    * 
