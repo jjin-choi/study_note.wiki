@@ -1,5 +1,5 @@
 
-## 목적 : Failure 발생할 수 있는 테스트를 cluste 하여, license 및 디버깅 시간 효율화  
+## 목적 : 테스트 간 유사도를 바탕으로 cluster 및 Failure 예측하여 license 및 디버깅 시간 효율화  
 
 ## Abstract
  - SoC 크기가 커짐에 따라 검증 자동화 / 효율화가 필수적이다. 
