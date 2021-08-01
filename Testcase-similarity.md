@@ -18,17 +18,18 @@
  - 가정 2. 에러가 발생한 구성 요소를 파악할 수 있다. 
 
  - Phase 1 : 테스트 로그 파일에서 테스트 구성 요소 파악. 구성요소를 vectorize 하여 cosine distance 계산
- - Phase 1 을 통해서 비슷한 동작을 하는 테스트들을 파악해 낼 수 있다. 
- - Phase 1 결과로 Testcase clustering 을 하여 대표 testcase (centroid) 를 추출해 낼 수 있다. 
+   * Phase 1 을 통해서 비슷한 동작을 하는 테스트들을 파악해 낼 수 있다. 
+   * Phase 1 결과로 Testcase clustering 을 하여 대표 testcase (centroid) 를 추출해 낼 수 있다. 
 
  - Phase 2 : 로그 파일에서 나타난 Error를 분석하여, 해당 error 가 발생한 구성 요소에 대해서 기존 distance 의 weight 조정하여 similarity 다시 계산 
- - Phase 2 를 통해서 에러가 발생한 구성요소를 파악하고 cluster 를 다시 생성한다. 
- - Phase 2 에서 재생성된 cluster 내에 존재하는 테스트들도 동일한 Failure 가 발생할 지 예측할 수 있다. 
+   * Phase 2 를 통해서 에러가 발생한 구성요소를 파악하고 cluster 를 다시 생성한다. 
+   * Phase 2 에서 재생성된 cluster 내에 존재하는 테스트들도 동일한 Failure 가 발생할 지 예측할 수 있다. 
+   
  - 해당 테스트의 디버깅이 완료되어 pass 되면, 그 cluster 에 속한 테스트들도 수행하도록 자동화 가능. 
 
 ## Result
 
-## Futher 
+## Further study 
  - 추후 ML Training 을 통해 Failure prediction 예측 성능 향상 (Proposed method 에 포함시켜도 되고...) 
  - Similarity 가 매우 높은 테스트는 pruning 할 수도 있음
  - Version 변경으로 로그 데이터가 없을 경우에는 기존 분석 결과에서 difference 가 발생한 것을 기반으로 clustering 할 수 있음
