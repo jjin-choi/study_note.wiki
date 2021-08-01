@@ -32,6 +32,8 @@
  - 적용하지 않았을 때와 시간/비용 비교 
  - 테스트 이름 분석한 결과와 비교 
  - phase 1과 phase 2 결과 비교 
+ - weight 방식 여러개 비교 
+ - learning ... 
  - 기타 등등 (다른 similarity 논문들 찾아보고 비교하기) 
 
 ## Discussion
