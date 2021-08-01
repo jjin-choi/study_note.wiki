@@ -78,8 +78,8 @@ Grouped Aggregate UDFs	pandas.Series	scala
 https://chioni.github.io/posts/pandasudf/
 https://databricks.com/blog/2017/10/30/introducing-vectorized-udfs-for-pyspark.html
 
- - 
-   * 
+ - ImportError: PyArrow >= 0.15.1 must be installed; however, it was not found.
+   * Pyarrow 설치하기 
 
  - 
 
