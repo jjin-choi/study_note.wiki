@@ -30,6 +30,8 @@
 
 ## Result
 
+## Discussion
+
 ## Further study 
  - 추후 ML Training 을 통해 Failure prediction 예측 성능 향상 (Proposed method 에 포함시켜도 되고...) 
  - Similarity 가 매우 높은 테스트는 pruning 할 수도 있음
