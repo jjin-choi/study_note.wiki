@@ -323,3 +323,19 @@ __10. 클래스 속성 정의 순서 수집__
    * 즉, __new__ → __init__ 
    * __prepare__ : class 에 대한 정보, 상속 정보에 대한 것들. 이게 __new__를 호출
    * 즉, __prepare__ → __new__ → __init__ (10. 03:41 부터 듣기)
+
+
+__참고__
+
+ - 제너레이터 (generator) : iterator 를 생성해주는 함수 
+   * iterator 는 class 에 __iter__, __next__ 또는 __getitem__ 메서드를 구현해야 하지만, generator 는 함수 안에 yield 키워드만 사용하면 됨. 
+   * iterator 는 __next__ method 안에 직접 return 반환해야 하지만 generator 은 yield 지정한 값이 __next__ 반환값으로 나옴
+   * iterator 는 StopIteration 예외를 직접 발생시키지만 generator 는 함수 끝까지 도달하면 StopIteration 예외가 자동으로 발생. 
+   * 동작은 iterator 와 동일 
+   * 참고로 제너레이터 객체에서 __iter__를 호출하면 self를 반환하므로 같은 객체가 나옴
+     + (제너레이터 함수 호출 > 제너레이터 객체 > __iter__는 self 반환 > 제너레이터 객체).
+   * 그런데 generate라는 키워드를 사용하면 되지 왜 yield라고 이름을 지었을까? 
+     + yield는 생산하다라는 뜻과 함께 양보하다라는 뜻도 가지고 있어, yield를 사용하면 값을 함수 바깥으로 전달하면서 코드 실행을 함수 바깥에 양보. 
+     + 따라서 yield는 현재 함수를 잠시 중단하고 함수 바깥의 코드가 실행되도록 만듭니다.
+   * 메서드 목록은 dir(함수이름) 으로 확인할 수 있음. 
+   * generator 안에서 return 함수를 사용하면 StopIteration 예외 메시지로 return 반환값이 지정됨 
