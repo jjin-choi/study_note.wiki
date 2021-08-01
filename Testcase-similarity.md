@@ -20,6 +20,7 @@
  - Phase 1 : 테스트 로그 파일에서 테스트 구성 요소 파악. 구성요소를 vectorize 하여 cosine distance 계산
    * Phase 1 을 통해서 비슷한 동작을 하는 테스트들을 파악해 낼 수 있다. 
    * Phase 1 결과로 Testcase clustering 을 하여 대표 testcase (centroid) 를 추출해 낼 수 있다. 
+   * 각 cluster 의 centroid 테스트들을 수행한다. (전체 중 10~20%)  
 
  - Phase 2 : 로그 파일에서 나타난 Error를 분석하여, 해당 error 가 발생한 구성 요소에 대해서 기존 distance 의 weight 조정하여 similarity 다시 계산 
    * Phase 2 를 통해서 에러가 발생한 구성요소를 파악하고 cluster 를 다시 생성한다. 
