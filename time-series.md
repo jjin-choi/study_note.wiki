@@ -46,3 +46,7 @@ new components
 
  - 참고로 dataframe 전체 보기 위한 옵션 : pd.set_option('display.max_colwidth', -1)
 ## multi step : https://coccocbox.tistory.com/5
+
+
+## LSTM cross validation 관련 : https://shyu0522.tistory.com/7
+ - attention ? 
