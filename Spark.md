@@ -81,7 +81,7 @@ https://databricks.com/blog/2017/10/30/introducing-vectorized-udfs-for-pyspark.h
  - ImportError: PyArrow >= 0.15.1 must be installed; however, it was not found.
    * Pyarrow 설치하기 
 
- - 
+ - spark 튜닝 : https://gritmind.blog/2020/10/16/spark_tune/ 
 
 
 § 
