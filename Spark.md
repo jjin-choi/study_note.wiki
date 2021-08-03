@@ -82,7 +82,7 @@ https://databricks.com/blog/2017/10/30/introducing-vectorized-udfs-for-pyspark.h
    * Pyarrow 설치하기 
 
  - spark 튜닝 : https://gritmind.blog/2020/10/16/spark_tune/ 
-
+ - pandas UDF : https://chioni.github.io/posts/pandasudf/
 
 § 
 
