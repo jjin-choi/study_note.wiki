@@ -40,6 +40,8 @@
    + Object 는 class 의 한 instance 이다.
    + Class 는 objects 을 생성 (creation) 하는데 사용하는 일종의 틀 (template) 이다. 
 
+> <img width="400" src="https://t1.daumcdn.net/cfile/tistory/2542C23C57166B3135" alt="memory" title="Memory segment"><br/>
+> Link: [Memory_Segment](https://heurinbada.tistory.com/27, "memory segment") 
 
 
 § AAA
