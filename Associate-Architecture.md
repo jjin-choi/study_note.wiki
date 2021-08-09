@@ -32,13 +32,14 @@
    + One object asks another object to perform an operation. 
 
  - Quiz 01. Object 에 대한 다음의 설명 중 올바른 것은? 
-   + object 는 state 와 behavior 중 하나를 가진다.
+   + object 는 state 와 behavior 중 하나를 가진다. 
    + object 의 state 는 시간이 지남에 따라 변하지 않는 상태를 의미한다.
    + object 의 behavior 는 정확하게 하나의 operation 에 의해서 표현된다. 
-   + state 정보가 모두 같더라도 두 objects 는 다른 objects 이다. 
+   + __~~state 정보가 모두 같더라도 두 objects 는 다른 objects 이다.~~__ 
 
  - Quiz 02. Class 에 대한 다음의 설명 중 올바르지 않은 것은?
-   + Class 는 다양한 속성 (Properties) 을 갖는 a set of objects 을 하나로 묶어주는 description 이다.
+   + __~~Class 는 다양한 속성 (Properties) 을 갖는 a set of objects 을 하나로 묶어주는 description 이다.~~__ 
+     * 다양한 속성이 아니라 동일한 속성을 갖는다.
    + Class 는 object 에 대한 abstract definition 이다.
    + Object 는 class 의 한 instance 이다.
    + Class 는 objects 을 생성 (creation) 하는데 사용하는 일종의 틀 (template) 이다. 
