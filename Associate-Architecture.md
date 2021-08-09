@@ -23,6 +23,9 @@
  - __Relationship between class and object__ : A class is an abstract definition of an object.
    + Objects are grouped into classes
    + An object is an instance of a class
+    
+   + Link: [Object_Oriented](https://www.csestack.org/object-oriented-concepts-java-example-code/, "OO Example") 
+   + <img width="400" src="https://www.csestack.org/wp-content/uploads/2017/12/oops-class-concept-example.png" alt="object-oriented" title="OO Example"><br/>
 
  - __Message__ : A specification of a communication between objects. 
    + Conveying information with the expectation that activity will ensue.
@@ -40,10 +43,8 @@
    + Object 는 class 의 한 instance 이다.
    + Class 는 objects 을 생성 (creation) 하는데 사용하는 일종의 틀 (template) 이다. 
 
-> <img width="400" src="https://t1.daumcdn.net/cfile/tistory/2542C23C57166B3135" alt="memory" title="Memory segment"><br/>
-> Link: [Memory_Segment](https://heurinbada.tistory.com/27, "memory segment") 
-
 
 § AAA
 -------------------------------
  - __Coarse-grained test optimization__
+
