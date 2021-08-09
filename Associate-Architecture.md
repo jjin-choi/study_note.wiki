@@ -45,7 +45,36 @@
    + Class 는 objects 을 생성 (creation) 하는데 사용하는 일종의 틀 (template) 이다. 
 
 
-§ AAA
+§ Object-Oriented Principles
 -------------------------------
- - __Coarse-grained test optimization__
+ - __Abstraction__ 
+   + "Any model that includes the most important, essential or distinguishing aspects of something while suppressing or ignoring less important, immaterial, or diversionary details. The result of removing distinctions emphasize commonalities." - Dictionary of Object Technology
+   + Emphasizes relevant characteristics, but suppresses other characteristics.
+
+ - __Encapsulation__
+   + "Design, produce and describe software so that it can be easily used without knowing the details of how it works"
+   + A.k.a. information hiding
+
+ - __Inheritance__
+   + "is a kind of", "is a" relationship
+   + A way of organizing classes
+   + Also known as generalization
+   + Classes with properties in common can be grouped so that their common properties are only defined once. 
+
+ - __Polymorphism__
+   + The ability to hide many different implementation behind a single interface.
+   + The same word or phrase can mean different things in different contexts
+   + Example) In English, a bank can mean side of a river or a place to put money. 문맥 상 다른 의미로 해석
+
+ - __Composition__
+   + Object composition : "has a" relationship between objects
+   + Defined dynamically at runtime by acquiring references to other objects.
+   + Does not break encapsulation, because objects are accessed solely through interfaces.
+   + Any compatible object can be replaced with another at runtime. 
+
+
+< 사진 추가하기 > 
+
+
+ 
 
