@@ -764,3 +764,8 @@ https://astralworld58.tistory.com/58
 
 https://skyil.tistory.com/33
 1) K-means clustering
+
+
+2021.08.10 
+
+tsne : https://lovit.github.io/nlp/representation/2018/09/28/tsne/
