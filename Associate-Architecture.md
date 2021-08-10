@@ -109,7 +109,6 @@
 
    + <img width="400" src="https://blog.kakaocdn.net/dn/crskSS/btqQIW678sr/lkU7xxQinU6R5mXLEwawk0/img.jpg" alt="Agile vs Waterfall" title="Agile vs Waterfall"><br/>
 
-
  
  - Quiz 01. OOAD 에 대한 설명 중 올바르지 않은 것은? → 다 맞는 말이긴 하지만, 정확히는 OOAD 는 개발 방법론은 아니다. 
    + OOP 을 위한 소프트웨어 개발 방법론 중 하나이다. 
@@ -124,6 +123,18 @@
      * 둘 다 동일하게 중요하다. 
    + 모든 단계에서 use cases 가 중요하게 사용된다. 
      * 모든 phase 에서 iterative mini waterfall 내에서 모두 use cases driven 함. 
+
+
+
+
+
+
+   + <img width="400" src="https://slideplayer.com/slide/14574340/90/images/18/Meta+model+hierarchy+of+the+MOF+%28UML-specific%29.jpg" alt="MOF" title="MOF"><br/>
+
+   + <img width="400" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/UML_diagrams_overview.svg/600px-UML_diagrams_overview.svg.png" alt="UML 2.0 Diagrams" title="UML 2.0 Diagrams"><br/>
+
+
+
 
 
 
