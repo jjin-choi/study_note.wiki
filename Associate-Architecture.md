@@ -111,7 +111,7 @@
 
 
  
- - Quiz 01. OOAD 에 대한 설명 중 올바르지 않은 것은? 
+ - Quiz 01. OOAD 에 대한 설명 중 올바르지 않은 것은? → 다 맞는 말이긴 하지만, 정확히는 OOAD 는 개발 방법론은 아니다. 
    + OOP 을 위한 소프트웨어 개발 방법론 중 하나이다. 
    + OOA 는 Domain concepts/objects 를 찾는 단계이다.
    + OOD 단계에서는 Software object 를 정의한다.
@@ -120,9 +120,10 @@
  - Quiz 02. UP 기반 OOAD 방법론에 대한 설명 중 올바르지 않은 것은?
    + Iterative, Incremental 및 Evolutionary 한 소프트웨어 개발 방법론이다.
    + Risk-driven 하고 architecture-centric 한 개발 방법론이다.
-   + Client 보다는 Architecture 관점에서 발생할 수 있는 risk 를 줄이는 것을 중요하게 생각한다.
+   + __~~Client 보다는 Architecture 관점에서 발생할 수 있는 risk 를 줄이는 것을 중요하게 생각한다.~~__
+     * 둘 다 동일하게 중요하다. 
    + 모든 단계에서 use cases 가 중요하게 사용된다. 
-
+     * 모든 phase 에서 iterative mini waterfall 내에서 모두 use cases driven 함. 
 
 
 
