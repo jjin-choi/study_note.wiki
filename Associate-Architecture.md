@@ -76,5 +76,53 @@
 < 사진 추가하기 > 
 
 
+§ Object-Oriented Development
+-------------------------------
+ - __Procedural Programming__ 
+   + Organized with __procedures__ (statements changing value of variables)
+   + Focusing on data structures, algorithm, and sequences of step 
+     * 알고리즘과 데이터 간의 dependency 가 없기 때문에 알고리즘을 어디에든 사용할 수 있음. 
+   + SASD (Structured Analysis & Structured Design) : 구조적 분석 설계 방법론
+     * Top-down divide and conquer
+     * Data Flow Diagram (DFD) 사용
+
+ - __Object-Oriented Programming__
+   + Organized with __objects__ (data and operation)
+   + Object communications : No explicit data flow. only communication sequences among objects
+   + OOAD (OOA + OOD) 
+     * Object-Oriented Analysis : discover the domain concepts/objects, identify requirements (use cases)
+     * Object-Oriented Design : define s/w objects (Static model), define how they collaborate to fulfill the requirements (dynamic models)
+
+ - __Software (Development) Process Model__
+   + Waterfall model : systematic & sequential approach
+   + Iterative model 
+   + Agile development : rapid prototyping, development. 
+     * iterative, incremental, actively involve users to establish requirements
+   + Agile manifesto
+     * individual > processes and tools
+     * working s/w > documentation
+     * customer collaboration > contract negotiation
+     * responding to change > following a plan
+   + Unified Process (UP) : iterative OOAD
+     * Risk driven (client, architecture) 
+     * cycle : inception → elaboration → construction → transition
+
+   + <img width="400" src="https://blog.kakaocdn.net/dn/crskSS/btqQIW678sr/lkU7xxQinU6R5mXLEwawk0/img.jpg" alt="Agile vs Waterfall" title="Agile vs Waterfall"><br/>
+
+
  
+ - Quiz 01. OOAD 에 대한 설명 중 올바르지 않은 것은? 
+   + OOP 을 위한 소프트웨어 개발 방법론 중 하나이다. 
+   + OOA 는 Domain concepts/objects 를 찾는 단계이다.
+   + OOD 단계에서는 Software object 를 정의한다.
+   + OOD 에서는 object 가 서로 어떻게 collaboration 하는지를 정의한다. 
+
+ - Quiz 02. UP 기반 OOAD 방법론에 대한 설명 중 올바르지 않은 것은?
+   + Iterative, Incremental 및 Evolutionary 한 소프트웨어 개발 방법론이다.
+   + Risk-driven 하고 architecture-centric 한 개발 방법론이다.
+   + Client 보다는 Architecture 관점에서 발생할 수 있는 risk 를 줄이는 것을 중요하게 생각한다.
+   + 모든 단계에서 use cases 가 중요하게 사용된다. 
+
+
+
 
