@@ -93,10 +93,66 @@
      * 현재 internet 디자인은 모든 기능적인 메커니즘을 edge 에서 하고 dump core 에서는 단순 전송만 담당하도록.
 
 #### 2. 컴퓨터 네트워크 기본 2
-- Four sources of packet delay: packet 이 중간에 여러 router 을 거쳐서 전송되는데 이 때 router 가 packet 을 받아서 알맞은 방향으로 전달하는 과정에서 delay 가 발생한다. 
+- (Review) Four sources of packet delay: packet 이 중간에 여러 router 을 거쳐서 전송되는데 이 때 router 가 packet 을 받아서 알맞은 방향으로 전달하는 과정에서 delay 가 발생한다. 
    + delay 분류
      * nodal processing delay: packet 을 검사하는데 걸리는 시간 (최종 목적지는 어디인지, 다음 router 는 무엇일지) 
      * queueing delay
      * transmission delay
      * propagation delay
    + 한 번에 동시에 많은 사용자가 router 에 packet 을 보낼 경우에 문제가 발생할 수 있으며 일부는 queue 에 packet 이 쌓이겠지만, queue 보다 더 많은 packet 이 들어오게 되면 packet loss 가 일어난다. 
+
+- 2.1. Principles of network applications
+   + ![OSI-layer](https://media.router-switch.com/media/wysiwyg/Help-Center-FAQ/Router/network-layer-protocols.jpg)
+   + Application (HTTP) -> Transport (TCP, UDP) -> Network (IP) -> Data Link layer  (WiFi, LTE/3G, Ethernet) 
+   + 각 계층에는 다양한 protocol 이 존재하며 각 계층에서 중요한 protocol 에 대해서 알아볼 예정. 
+     * 하위 계층에서 상위 계층에게 service, 기능을 제공한다. 
+     * 즉 Application 은 하위 계층인 Transport 에서 제공하는 기능을 사용할 수 있다. 
+   + Client-Server architecture
+     * 인터넷 상 존재하는 computer 은 고유한 주소 (IP address) 를 갖고 있음.
+     * 그 중에서 server 은 permanent IP address 를 갖고 있어야 한다. 
+     * 반대로 client 는 고정되어 있지 않아도 된다. 
+   + Processing communicating
+     * process: program running within a host. 
+     * 하나의 컴퓨터 내에서 inter-process communication (IPC) 즉 프로세스 간 통신을 위해서 OS 가 system call, 즉 interface 를 만들어 두었다. 
+     * 지금 다루는 내용은 다른 hosts 사이의 프로세스 간 통신을 말하며 이는 exchanging message 로, 즉 Socket (interface) 을 이용하여 통신한다. 
+   + Socket
+     * Host1 과 Host2 의 Process1 그리고 Process2 가 서로 통신하기 위해서는 사전에 Host1 과 Host2 가 연결되어 있어야 한다. 연결시키려면 Process1 이 Process2 의 socket 과 연결하고 싶다는 의사표현을 하기 위해서는 Process2 socket 의 주소를 알고 있어야 한다. Process2 socket 의 주소 역할을 하는 게 바로 IP address + Port number 조합이다.
+     * IP address 는 인터넷 상에 존재하는 Host 의 주소이고 해당 Host 에 여러 Process 가 있을텐데 특정 프로세스를 지칭할 때 Port 가 사용된다.  
+     * 예를 들어 naver 웹 브라우저에 접속하고자 한다면, X.X.X.X:80 이라는 IP address + port 를 입력해야 하지만, 이를 외우기 어렵기 때문에 알파벳 주소인 www.naver.com 으로 접속하고 이렇게 입력될 경우 DNS (IP 주소만 번역해 주고 port number 은 동일한 80 으로 약속) 에 의해서 해당 IP address + port 로 접속된다. 
+     * 모든 웹 서버는 80 번의 port 을 사용한다.
+   + What Transport service does an Application need? 
+     * data integrity: 데이터 무결성 
+     * timing: 시간에 대한 희망 사항
+     * throughput: 1초에 어느정도의 정보량이 도달해야 한다는 의미. (packet 이 특정 시점에 몰아서 한번에 전송되거나 나뉘어 전송되거나 동일. 예를 들어 영화 다운 로드 같은 경우) 
+     * security
+     * 실제 Transfort 에서 제공하는 기능은 data integrity 서비스만 제공하며 (TCP) 나머지 timing, throughput, security 는 현재 제공해주지 않는 기능이다.
+     * 따라서 security 가 제공되지 않기 때문에 Application layer 에서 application 을 통해 구현해야 한다.  
+  
+- 2.2 Web and HTTP (HyperText Transfer Protocol) 
+   + HTTP: Hypertext 을 전달하는 protocol 
+     * Hypertext: 다른 텍스트를 지칭하는 링크가 존재하는 텍스트
+     * request: 원하는 hypertext file 이름 
+     * response: 해당 hypertext file 전달
+     * Application layer 의 HTTP 를 위해서는 Transport layer 의 TCP 를 사용하기 위해 사전에 연결을 해주어야 한다. 
+     * HTTP is "stateless": HTTP 는 정말 단순해서 request 에 해당하는 파일을 읽어 보내는 역할만 한다. 즉 상대방에 대한 상태를 기억하지 않음. 
+     * server maintains no information about past client requests. 
+   + HTTP connections: TCP 를 사용하는 방식에 따라서 2가지로 나누어진다.
+     * TCP connections 을 만들고 HTTP 로 message 을 주고 받은 후 TCP connection 을 재사용하는지, 혹은 끊는지에 따라서 아래와 같이 나누어짐. 
+     * non-persistent HTTP: at most one object sent over TCP connection, then closed. 
+     * persistent HTTP: multiple objects can be sent over single TCP connection between client, server
+   + Non-Persistent HTTP
+     * 어떤 URL 에 text 와 10 개의 jpeg image 에 대한 reference 가 있다고 가정한다면, 
+     * 1) 가장 먼저 TCP connection 을 한다. 
+     * 2) hypertext file 에 대한 request / response 가 일어난다. 
+     * 3) TCP connection 을 closed 한다. 
+     * 4) 그 다음에 10 개의 jpeg image 에 대한 reference 도 읽어서 가져와야 한다. 
+     * 5) 1) ~ 3) 을 다시 반복한다. 
+   + Non-Persistent HTTP: response time
+     * RTT: time for a small packet to travel from client to server and back
+   + 실제로는 1개의 hypertext file 만 주고 받으면 너무 오래 걸리기 때문에 pipeline 처럼 여러개를 한번에 전송하고 한번에 받는 방식으로 진행된다. 
+
+- 2.3 FTP
+- 2.4 Eletronic mail (SMTP, POP3, IMAP) 
+- 2.5 DNS
+- 2.6 P2P application
+- 2.7 Socket programming with UDP and TCP 
