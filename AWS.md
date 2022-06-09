@@ -21,6 +21,7 @@
 
 - 이런 이유로 DevOps 팀이 [마이크로서비스] 아키텍처를 사용하여 소프트웨어를 구축하고 [API] 로 이러한 서비스를 함께 연결하는 경우가 많다. DevOps 팀이 각각의 기능을 더 작은 단위로 구축함으로써 서비스를 보다 신속하게 제공 가능하므로 이러한 서비스와 API가 관리되는 방식에 중점을 두고 이 모두를 통합할 수 있는 애자일 통합과 같은 전략을 수립해야 한다.
 
+
 ### Network
 #### 1. 컴퓨터 네트워크 기본 1
 - network edge 에 사용자가 위치하고 network core 에 라우터가 위치. 
@@ -101,6 +102,7 @@
      * 중간에 있는 router 은 빨리 전송하는 것만을 목적으로 한다. 
      * 현재 internet 디자인은 모든 기능적인 메커니즘을 edge 에서 하고 dump core 에서는 단순 전송만 담당하도록.
 
+
 #### 2. 컴퓨터 네트워크 기본 2
 - (Review) Four sources of packet delay: packet 이 중간에 여러 router 을 거쳐서 전송되는데 이 때 router 가 packet 을 받아서 알맞은 방향으로 전달하는 과정에서 delay 가 발생한다. 
    + delay 분류
@@ -166,11 +168,12 @@
 - 2.6 P2P application
 - 2.7 Socket programming with UDP and TCP 
 
-### 3. Application Layer
+#### 3. Application Layer
 - Socket
    + 현재 OS 에는 Transport Layer 에는 TCP 혹은 UDP 만 구현되어 있다. 둘 중 하나를 선택하여 해당 socket 을 사용하여 Application Layer 는 통신을 하게 된다. 
    + TCP Socket 에 데이터를 쓰면 TCP 를 사용하는 것이고 UDP Socket 에 데이터를 쓰면 UDP 를 사용하는 것. 
    + TCP Socket 은 SOCK_STREAM 이라 불리우고 UDP 는 SOCK_DGRAM 이라고 불리운다. 
+
 - Big picture: Socket functions (API) 
    + TCP Server
      * socket(): web server 가 socket 을 생성한다. 
@@ -182,6 +185,7 @@
      * socket(): socket 을 열고
      * connect(): 원하는 process 에 connect 하겠다는 의미.
    + Connection 을 끊을 때에는 TCP Client 에서 close() 를 하고 TCP Server 가 이를 read() 한 후에 close() 한다. 
+
 - Socket Creation and Setup
    + Function: socket()
      * int socket(int domain, int type, int protocol);
@@ -196,9 +200,12 @@
      * accept is blocking: accept 가 수행되면 blocking 이 되었다가 client 로부터 connection 요청이 들어오면 수행이 되면서 return 이 된다. 
      * return 이 될 때 client ip 와 port 가 저장이 된다. 
 
+- Tearing Down a connection (TCP)
+   + Function: close()
+     * socket 사용이 끝난 이후에 close 할 때 
 
-
-
+- Multiplexing and Demultiplexing 
+   + 컴퓨터 Application layer 에 많은 프로세스들이 있는 상황에 각자 socket 을 갖고 있는 상황에서 Transport layer 은 받은 message 를 segment 로 만들어 아래 layer 로 보내주어야 한다. 
 
 
 
