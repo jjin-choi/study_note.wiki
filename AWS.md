@@ -1,3 +1,12 @@
+### Reference
+- http://www.kocw.net/home/m/cview.do?cid=6166c077e545b736
+- http://www.kmooc.kr/courses/course-v1:SKKUk+SKKU_26+2019_T2/about
+- https://covenant.tistory.com/222
+
+### Interview 
+- https://dearbest.tistory.com/6
+- LP
+
 ### Contents
 - Dev
 - Network
@@ -156,3 +165,40 @@
 - 2.5 DNS
 - 2.6 P2P application
 - 2.7 Socket programming with UDP and TCP 
+
+### 3. Application Layer
+- Socket
+   + 현재 OS 에는 Transport Layer 에는 TCP 혹은 UDP 만 구현되어 있다. 둘 중 하나를 선택하여 해당 socket 을 사용하여 Application Layer 는 통신을 하게 된다. 
+   + TCP Socket 에 데이터를 쓰면 TCP 를 사용하는 것이고 UDP Socket 에 데이터를 쓰면 UDP 를 사용하는 것. 
+   + TCP Socket 은 SOCK_STREAM 이라 불리우고 UDP 는 SOCK_DGRAM 이라고 불리운다. 
+- Big picture: Socket functions (API) 
+   + TCP Server
+     * socket(): web server 가 socket 을 생성한다. 
+     * bind(): 방금 생성한 socket 을 특정 port 에 bind 하겠다는 의미. 
+     * listen(): 이 socket 용도를 listen 하는데 사용하겠다. (server 이므로) 
+     * accept(): client 로부터 요청을 받을 준비가 되었다는 의미. 
+     * 여기까지 수행이 되면 client 로부터 connection 이 올 때까지 server 는 blocking 이 된다. (수동적) 
+   + TCP Client
+     * socket(): socket 을 열고
+     * connect(): 원하는 process 에 connect 하겠다는 의미.
+   + Connection 을 끊을 때에는 TCP Client 에서 close() 를 하고 TCP Server 가 이를 read() 한 후에 close() 한다. 
+- Socket Creation and Setup
+   + Function: socket()
+     * int socket(int domain, int type, int protocol);
+     * type: SOCK_STREAM for TCP, SOCK_DGRAM for UDP
+   + Function: bind()
+     * int bind(int sockfd, struct sockaddr* myaddr, int addrlen);
+   + Function: listen()
+     * int listen(int sockfd, int backlog);   
+     * backlog: 동시에 request 가 여러 개 들어오면 최대 몇 개를 처리할 것인지
+   + Function: accept()
+     * int accept(int sockfd, struct sockaddr* cliaddr, int* addrlen);
+     * accept is blocking: accept 가 수행되면 blocking 이 되었다가 client 로부터 connection 요청이 들어오면 수행이 되면서 return 이 된다. 
+     * return 이 될 때 client ip 와 port 가 저장이 된다. 
+
+
+
+
+
+
+
