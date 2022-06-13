@@ -227,7 +227,7 @@
      * 데이터에 에러가 발생한 경우에는 데이터를 올려보내지 않고 바로 drop. 
      * UDP 를 통해서 message 를 받은 경우에 최소한 데이터 전송 과정에 에러가 발생하지는 않았다는 것을 보장.    
  
-- TCP 이 Reliable 하게 어떻게 동작하는지?
+- TCP 처럼 Reliable 하게 어떻게 동작하는지? Reliable Data Transfer
    + Transport 아래 layers 와 라우터 사이의 통신은 사실 unreliable 한 환경이다.
      * 이로 인해 message error, message loss 두 가지 결과를 초래할 수 있다. 
    + Simple Reliable Data Transfer
@@ -305,10 +305,56 @@
      * Send, Receive 사이에 loss 도 없고 error 도 없고 timeout 도 없다면 window 가 쭉 진행된다. 
    + 즉, 계속 진행이 되다가 (Go) 유실 상황이 발생하여 timeout 이 발생하면 window size N 만큼 돌아와서 (N back) 재전송하고 다시 Go. 
      * Sender 는, window 안에 들어있는 packet 은 buffer 에 들고 있어야 한다. 왜냐면 window 안에 있는 packet 은 아직 receiver 가 받았는지 안 받았는지 확신하지 못한 상황이기 때문이다. 
-     * 
+     * 단점은 1개가 유실되었는데 window size N 만큼이 다시 보내져야 한다. 
+
+- Selective Repeat
+   + Selective 하게 repeat 하는 방식
+     * 이제는 ACK 가 cumulative 하면 안된다. 만약 ACK11 이라면 PKT11 을 잘 받았다는 의미로 봐야 한다. 
+     * 따라서 Receiver 가 자신이 기다리고 있지 않는 PKT 를 받더라도 이를 저장할 수 있도록 Receiver 측에 Buffer 가 필요하다. 
+     * Sender 은 ACK 을 전달 받으면 해당 PKT 의 Timer 을 해제한다. 
+     * Timer 가 해제되지 않은 PKT 는 Timeout 에 도달하고 Sender 는 이를 다시 재전송한다. 
+     * 재전송된 PKT 를 받은 Receiver 가 Buffer 에 저장하고 ACK 를 보낸다. 
+   + Dilemma
+     * Sequence number 가 계속 늘어나면 header 가 계속 커지므로 좋지 않다. 
+     * 그럼 어떻게 최소한의 범위로 사용할 수 있을까? 
+     * window size = 3 이면 sequence number 개수는? 4개로 해보자. 
+     * PKT 순서: 0 1 2 3 0 1 2 3 0 1 2 3
+     * sender 가 0 1 2 를 한 번에 보낼 수 있다. 그런데 Receiver 가 이를 모두 전달 받았고 ACK 를 전송하는 과정에서 ACK0 ACK1 ACK2 가 모두 유실되었다고 하면, Sender 의 PKT0 PKT1 PKT2 의 Timer 가 모두 timeout 되어 0 부터 다시 재전송을 한다. 
+     * Receiver 는 이미 0 ~ 2 까지는 전달 받았기 때문에 3 을 기다리고 있는 상황이고 재전송된 0 ~ 2 가 3 번 다음으로 들어온 PKT 이라고 생각하여 이를 Buffer 에 저장한다. 그런데 사실 이는 Duplicated pkt 이다. 
+     * 따라서 window size = N 일 때 buffer 크기가 N + 1 이면 문제가 생긴다. 
+     * sequence number 범위를 늘리면 해결이 되지만 그럼 새로운 packet 과 duplicate packet 을 구분할 수 있는 최소의 범위는 얼마일까? 
+     * 모든 packet 에 timer 을 달아야 하는 단점. 
+     * 동시에 수행되는 process 개수가 매우 많은데 모두 TCP connection 을 가지고 있고 이게 모두 timer 을 가지고 있다면 실제로 적용이 어려움. 
+
+- 복습
+   + Application layer (message) 
+   + Transport layer - TCP (segment): segment = header (meta data) + data (message) 
+   + Network layer - IP (packet): packet = header + data (segment) 
+   + Link layer: frame = header + data (packet) 
+
+- Connection-Oriented transport: TCP 
+   + Overview
+     * point-to-point: one sender, one receiver. 한 쌍의 sockets (1 개의 socket 과 1 개의 socket) 간 통신을 책임진다. process 1개에 socket 이 여러개 있을 수 있는데 이 중에서도 1 개의 socket 와 1개의 socket 의 통신. 
+     * reliable, in order byte stream: 유실되지 않고 순서대로
+     * pipelined: window size 를 설정하여 사용
+     * send & receive buffers: sender 이면서 receiver. sender buffer 은 재전송하기 위해서. receive buffer 은 out of order 로 들어온 데이터를 순서대로 저장하기 위해. 
+     * full duplex data: 데이터가 양방향으로 진행된다. 즉 sender 만 하는 server 가 있는게 아니라 sender 이면서 receiver 이라는 의미. 
+     * connection-oriented: handshaking
+     * flow controlled: receiver 의 소화 능력에 맞게 보내주어야 한다. 
+     * 내부 네트워크 상황이 받아들일 수 있는 만큼만
+   + TCP Segment Structure - header 
+     * source port number (16 bits), destination port number (16 bits)
+     * sequence number (32 bits)
+     * acknowledgement number (32 bits)
+     * receive window (16 bits): receive buffer 에 얼만큼의 여유가 있는지 알려주기 위한 
+     * checksum (16 bits): 전송되는 동안 에러가 발생했는지 확인하기 위한 용도 
+   + TCP sequence number's and ACKs
+     * Host A 와 Host B 가 있는 상황에서 'C' character 1 byte 을 보내고자 한다. (전송계층2 16:15) 
+ 
+   + Reliable Data Transfer 
+   + Flow control
+   + Connection management 
 
 
 
 
-
-- 
