@@ -218,6 +218,7 @@
      * 즉 connection-oriented 라고 볼 수 있는데 그 이유는 특정 IP address 로부터의 process 는 항상 특정 socket 으로. 
      * UDP 는 어느 누구와 연결된 socket 이 있는게 아니라 destination IP, port 만 맞으면 아무나 다 받을 수 있다. 
      * 따라서 해당 process 의 thread 가 각각의 socket 을 담당한다. 따라서 자원을 많이 소모한다. 
+     * 어쨌든 TCP, UDP 는 multiplexing 과 error checking 을 해준다. 
 
 - UDP (User Datagram Protocol) 
    + Segment header field 는 4 개 밖에 없음. 동작이 단순하다. 
@@ -225,4 +226,89 @@
      * checksum: 실제 담긴 data 를 전송하는 도중에 에러가 있었는지 없었는지 확인해 주는 field. 
      * 데이터에 에러가 발생한 경우에는 데이터를 올려보내지 않고 바로 drop. 
      * UDP 를 통해서 message 를 받은 경우에 최소한 데이터 전송 과정에 에러가 발생하지는 않았다는 것을 보장.    
-   + 
+ 
+- TCP 이 Reliable 하게 어떻게 동작하는지?
+   + Transport 아래 layers 와 라우터 사이의 통신은 사실 unreliable 한 환경이다.
+     * 이로 인해 message error, message loss 두 가지 결과를 초래할 수 있다. 
+   + Simple Reliable Data Transfer
+     * 한 번에 packet 을 1개씩만 보내는 방식. 
+   + Rdt 1.0
+     * 가정: 완벽하게 reliable 하다고 가정 (no packet errors, no packet loss) 한다면 우리가 필요한 mechanisms 이 따로 없다. 
+   + Rdt 2.0
+     * 가정: packet errors (no loss) 상황이라고 가정한다면, 이 에러를 처리하기 위해 어떤 mechanism 이 필요할까? 
+     * Error Detection: add checksum bits 으로 판단. 만약 에러가 있었다면 다시 보내달라고 요청하거나 feedback 을 주어야 한다. 
+     * Feedback: Acknowledgements (ACKs) / Negative Acknowledgements (NAKs). packet 을 받을 때마다 피드백을 줘야 한다. 
+     * Re-transmission: 재전송
+   + Rdt 2.0: Can this completely solve errors? 
+     * feedback packet 에도 checksum 이 있어야 한다. 그래야 feedback 에도 에러가 있는지 알 수 있다. 
+     * feedback 에 에러가 있으면 receiver 가 제대로 받았는지 안 받았는지 알 수 없다. 따라서 재전송을 하게 되면 receiver 입장에서는 제대로 정상 받았는데 중복된 packet 이 전달될 수도 있다. 
+     * receiver 입장에서 새로운 정보인지 duplicate 정보인지 어떻게 알 수 있을까? 
+   + Rdt 2.1: Handling duplicate packets
+     * sender 가 sequence number 을 packet 에 붙여서 보낸다. 
+     * feedback 에 에러가 있을 경우에는 무조건 재전송. 재전송을 하더라도 sequence number 가 있으므로 receiver 는 중복 정보를 처리할 수 있게 된다. 
+     * sequence number 은 부가적인 정보이므로 header 에 적혀서 보내질텐데, 이를 0 부터 순차적으로 증가하도록 하면 무한대로 커질 수 있다. 즉 header 크기가 매우 커질 수 있음. 
+     * field 의 크기는 최소화해야 함. 
+     * sequence number 은 2개로 충분. 번갈아 가면서 사용하면 된다. (1개의 packet 만 보내는 경우에는) 
+     * 요약하자면, error detection, feedback, re-transmission, sequence number 을 이용한다. 
+     * Receiver 은 항상 ACK / NAK 을 전송해야 한다. 
+   + Rdt 2.2: NAK-free protocol
+     * ACK 대신에 가장 마지막으로 정상 수신한 sequence number 을 적어보내준다. 
+     * 즉 PKT(0) 을 받으면 ACK(0) 을 보내고, PKT(1) 을 sender 가 보냈는데 여기서 에러가 발생하여 receiver 가 이를 정상적으로 받지 못하였다면 receiver 은 또 ACK(0) 을 보낸다. 그럼 sender 은 뭔가 잘 못 전송되었다는 것을 알게 되고 PKT(1) 을 재전송한다. 그럼 ACK(1) 을 전송하고 PKT(0) 을 다시 보낼 수 있게 된다. 
+   + Rdt 3.0: channel with "loss" & packet errors
+     * sender 입장에서 message loss 가 발생하면 아무런 response 을 받지 못한다. 
+     * What mechanisms do we need for packet loss? "Timer" !
+     * Sender 은 packet 을 보낼 때마다 timer 을 이용하여 일정 시간이 지나면 유실 되었다고 판단하고 재전송하면 된다. 
+     * 그럼 얼만큼 기다려야 할까? 이는 정답이 없다. "reasonable" amount of time. 
+     * timer 시간이 짧으면 실제로 유실이 잃어날 수 있을 경우에 recovery 가 빠르다. 하지만 단점은 packet 이 다시 전송될 수 있어서 network 에 overhead 를 줄 수 있다. 
+     * timer 시간이 길면 network overhead 를 줄일 수 있지만 loss 가 발생했을 때 반응이 늦어지게 된다. 
+     * timer 을 짧게 잡아서 재전송을 하게 되면 receiver 가 중복된 packet 이라 받지는 않을 거라 receiver 에 문제가 되지는 않고 network 상 overhead 가 발생하는 것. 
+     * sender 로부터의 packet 이 유실되거나 receiver 로부터의 packet 이 유실되거나 sender 입장에서는 동일하다. 
+   + Recap: Principles of Reliable Data Transfer
+     * Unreliable channel 에서는 packet error, packet loss 가 발생할 수 있다. 
+     * Packet error 을 위한 mechanisms 은 Error detection, feedback, re-transmission, sequence number 
+     * Packet loss 을 위한 mechanisms 은 Timeout 이 있다. 
+     * 이를 위한 정보는 TCP header 의 field 로 구성되어 있다. 
+     * TCP 가 제공하는 기능이 reliable 한 것 말고도 많기 때문에 header 에 들어가는 정보가 많을 수 밖에 없다. 
+   + Performance of Rdt 3.0 
+     * 우리가 만든 Rdt 3.0 프로토콜은 너무 단순하다. 한 번에 1개의 packet 만 보내고 결과를 확인하는 식이기 때문에 결과를 받을 때까지 아무것도 하지 않는다. 
+   + Performance of Rdt 3.0
+     * 실제 성능을 보면, 사용할 수 있을 정도는 아니다. 
+     * 전체 시간 중에서 sender 가 network 를 사용하는 비율이 클수록 좋다. 
+     * T (transmit) = L (packet length in bits) / R (transmission rate, bps) 
+     * U (sender utilization) = ( L / R ) / ( RoundTurnTime + L / R ) 
+     * 이를 계산하면 1% 도 안된다. 너무나 비효율적. 
+   + Pipeline protocols
+     * 한 번에 여러 개의 packets 을 보내고 이에 대한 결과를 받는 방식으로 진행된다. 
+     * 이렇게 되면 feedback, sequence number 관리가 복잡해진다. 
+     * 실제로 사용하는 프로토콜은 당연히 pipelining 을 하고 있다. 
+     * Two generic forms of pipelined protocols: go-Back-N, selective repeat
+
+- Go-Back-N
+   + Sender
+     * window size 가 한 번에 보낼 수 있는 packet 의 양
+     * 각각 packet 에 대하여 timer 가 달려 있다. feedback 받기 전에 (ACK 를 받기 전에) timeout 에 도달하면 window 안에 들어있는 본인 보다 큰 packet 을 포함하여 모두 다 재전송. 
+     * ACK(n): cumulative ACK.
+     * ex) ACK(11): 11 번째까지 packet 을 잘 전송 받았다는 의미. 12 번째 packet 을 기다리고 있다는 의미.
+   + Receiver
+     * receiver 은 buffer 도 없고 단순히 자신이 받아야 할 sequence number 만 기다린다. 
+     * PKT(0) 이 도달하면 이를 Application layer 에 넘겨주고 ACK(0) 을 전송하고 이제 1 번째 PKT을 기다린다. 
+     * 만약 PKT(1) 보다 PKT(2) 가 먼저 도착하면 원하는 게 아니므로 ACK(0) 을 전송한다. 
+     * PKT(1) 이 오면 ACK(1) 을 보내고 이제 2 번째 PKT을 기다린다. 
+   + GBN in action (window size = 4 일 경우) 
+     * PKT0 ~ PKT3 까지를 Sender 가 전송하고 Receiver 가 PKT0, PKT1 은 잘 받았으니 PKT2 가 loss 된 경우 PKT3 은 discard 하고 ACK1 을 전송한다. 
+     * Sender 은 PKT3 까지 전송한 이후 wait 상태로 있다. 
+     * PKT0, PKT1 은 잘 전송되었으므로 더 이상 window 내에 있을 필요가 없다. 
+     * 다음 PCK4, PCK5 을 전송하지만 Receiver 은 계속 PCK2 을 기다리고 있으므로 PCK4, PCK5 도 받지 않는다. 
+     * PCK2 의 Timer 는 ACK 이 전달받지 않지 못하였으므로 조만간 Timer 가 timeout 에 도달한다. 
+     * PCK2 부터 모두 재전송 (PCK2 ~ PCK5) 
+     * Receiver 은 PCK2 를 받았으므로 ACK2 를 보낸다. 
+     * Send, Receive 사이에 loss 도 없고 error 도 없고 timeout 도 없다면 window 가 쭉 진행된다. 
+   + 즉, 계속 진행이 되다가 (Go) 유실 상황이 발생하여 timeout 이 발생하면 window size N 만큼 돌아와서 (N back) 재전송하고 다시 Go. 
+     * Sender 는, window 안에 들어있는 packet 은 buffer 에 들고 있어야 한다. 왜냐면 window 안에 있는 packet 은 아직 receiver 가 받았는지 안 받았는지 확신하지 못한 상황이기 때문이다. 
+     * 
+
+
+
+
+
+- 
