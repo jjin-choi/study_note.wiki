@@ -205,7 +205,24 @@
      * socket 사용이 끝난 이후에 close 할 때 
 
 - Multiplexing and Demultiplexing 
-   + 컴퓨터 Application layer 에 많은 프로세스들이 있는 상황에 각자 socket 을 갖고 있는 상황에서 Transport layer 은 받은 message 를 segment 로 만들어 아래 layer 로 보내주어야 한다. 
+   + 컴퓨터 Application layer 에 많은 프로세스들이 있는 상황에 각자 socket 을 갖고 있는 상황에서 Transport layer 은 Application layer 로부터 받은 message 를 segment 로 만들어 아래 layer 로 보내주어야 한다. 이를 Multiplexing 이라고 한다. 
+   + Receiver 측면의 Transport layer 에서 segment 를 Application layer 의 여러 socket 중에 받아야 할 socket 으로 보내주는 것이 Demultiplexing 이다. 
+   + Segment 는 data + header 로 구성된다. header 내에 field 가 있고 이 중에 source port #, dest port # 이 나와있다. (각각 16 bits) 
+   + UDP 의 경우 demultiplexing 부터 살펴보자. Connectionless demux (UDP) 이므로 모두 UDP socket 을 열어둔 상태이다.
+     * Transport layer 에서의 segment 의 header 에는 source port, dest port 가 적히고 Network layer 에서의 packet 의 header 에 목적지의 IP address 가 적힌다. 
+     * 서로 다른 server 에서 오더라도 모두 같은 port, socket 으로 들어간다. (같은 process 로 들어간다는 의미) 
+     * UDP 를 사용하는 경우에는 demultiplexing 이 destination IP + destination Port 만을 사용해서 어떤 socket 으로 올릴지 demultiplexing 이 이루어진다. 
+   + TCP 의 경우 demultiplexing 을 살펴보자. Connection-oriented demux (TCP) 
+     * source IP, source port, destination IP, destination port 4 개의 값을 기반으로 어떤 socket 으로 올릴지 demultiplexing 이 이루어진다. 이 4 개 값 중 1개라도 다를 경우에는 다른 socket 으로 전송된다. 
+     * destination IP, destination port 가 동일하다고 할지라도 demultiplexing 의 결과로 모두 다른 socket 으로 전송될 수 있다. 
+     * 즉 connection-oriented 라고 볼 수 있는데 그 이유는 특정 IP address 로부터의 process 는 항상 특정 socket 으로. 
+     * UDP 는 어느 누구와 연결된 socket 이 있는게 아니라 destination IP, port 만 맞으면 아무나 다 받을 수 있다. 
+     * 따라서 해당 process 의 thread 가 각각의 socket 을 담당한다. 따라서 자원을 많이 소모한다. 
 
-
-
+- UDP (User Datagram Protocol) 
+   + Segment header field 는 4 개 밖에 없음. 동작이 단순하다. 
+     * fields: source port number (16 bits), dest port number (16 bits), length (16 bits), checksum (16 bits)
+     * checksum: 실제 담긴 data 를 전송하는 도중에 에러가 있었는지 없었는지 확인해 주는 field. 
+     * 데이터에 에러가 발생한 경우에는 데이터를 올려보내지 않고 바로 drop. 
+     * UDP 를 통해서 message 를 받은 경우에 최소한 데이터 전송 과정에 에러가 발생하지는 않았다는 것을 보장.    
+   + 
